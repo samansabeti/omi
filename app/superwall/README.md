@@ -11,6 +11,21 @@ The full-screen "Try free for 7 days" paywall, built with Superwall Framework. I
 | `paywalls/omi-pro-trial-android/` | The Android copy: same screen and source, its own settings. **Ready, not decided** |
 | `editor-backup/background.mp4` | The same motion as a video, for the visual editor. Only needed if the account can't use Framework paywalls |
 
+## Handoff
+
+| Asked for | Where it is |
+|---|---|
+| Code | React, TypeScript and plain CSS. No other libraries. Don't rebuild it in the visual editor |
+| Finished screen | [All pictures](../../.agent-artifacts/ui-evidence/superwall-trial-paywall), and [Android](preview/android.png) |
+| Fonts | None bundled. It uses the phone's own font: SF Pro on iOS, Roboto on Android |
+| Images | None. Omi's ring, the demo and the grain are drawn in code |
+| Reduced motion | Built in. The same code shows the finished screen, still. No separate file |
+| Hidden preload | Handled in `lib/motion.ts`: the first frame holds until Superwall sends `paywall_open` |
+| Prices | No amount is in the code. `lib/offer.ts` reads the `omi_*` values the app already sends |
+| Buy button | `lib/buy.ts`: a purchase of `omi_pro_yearly` or `omi_pro_monthly` on iOS, the actions `omi_buy_yearly` or `omi_buy_monthly` on Android |
+
+Prices and the buy button are already connected, from reading the app code. Neither has run against Omi's Superwall project, so check both. To change either, those two files are the only places.
+
 ## Launch
 
 Omi's bot does these steps in Omi's own Superwall project, once Nik has approved the design and freed the slot: the agency's three-design test holds campaign 124075 today.
@@ -23,7 +38,7 @@ Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/
 4. In the dashboard, open the paywall on a test iPhone and run the phone checks below.
 5. `npx superwall promote --id omi-pro-trial` makes that version the paywall's live one.
 6. Add the audience filters below.
-7. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control. **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
+7. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control: proposed, a frozen copy of "Omi Pro · Native trial · v1". **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
 
 ### Audience filters
 

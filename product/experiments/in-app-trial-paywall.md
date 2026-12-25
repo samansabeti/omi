@@ -22,7 +22,7 @@ in-app paywall?
 shares the placement `omi_paywall`, so one design covers all of them without an app release.
 
 **Arms** (Superwall campaign 124075, inside the `superwall-paywalls` share):
-- `control`: one named design that runs today. Superwall ran several; pick one and pause the rest.
+- `control`: proposed, a frozen copy of "Omi Pro · Native trial · v1", the control in the agency's test. Nik confirms.
 - `treatment`: paywall `omi-pro-trial`, source in [`app/superwall/`](../../app/superwall/README.md). Same prices, same
   7-day trial, same Stripe checkout. Yearly is selected and shown per month first.
 
@@ -71,7 +71,7 @@ checkout, failed Pro grants, or trial starts below the baseline with the 95% int
    US$269.91" in small type. [`superwall-paywalls.md`](superwall-paywalls.md) keeps the billed amount most prominent for
    App Review 3.1.2, so this needs an explicit yes. A version with only the billed line larger is
    ready: `BILLED_LINE` in `app/superwall/paywalls/omi-pro-trial/lib/options.ts`.
-4. Which current design is control.
+4. The control: a frozen copy of "Omi Pro · Native trial · v1", as Omi's bot suggests.
 
 **Android: ready, not decided.** The plan above is iOS only. Omi's bot suggests Android first, because no test holds its
 in-app slot. The Android copy is built (`app/superwall/paywalls/omi-pro-trial-android`), same design. If it goes ahead:
