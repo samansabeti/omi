@@ -10,7 +10,7 @@ audience and the trial and price in the sheet, with each screen shown first.
 | | |
 |---|---|
 | Key | `home-balance-card`, assigned by the server ([how](README.md#start-a-server-assigned-experiment)) |
-| Audience | free accounts with an Omi, new and existing, on iOS. Android code is ready; leave it out of the rule |
+| Audience | free accounts with an Omi, new and existing, on iOS, whose phone does not already transcribe for itself. Android code is ready; leave it out of the rule |
 | `control` | today's Home, today's limit sheet, no limit push |
 | `test` | the card between the Home/Tasks tabs and Today, at every balance from the full month to 0; its sheet at the limit; a push at the limit |
 | Split | 90% `test`, 10% `control`, the [shared rule](README.md#shared-rules) |
@@ -48,7 +48,8 @@ audience and the trial and price in the sheet, with each screen shown first.
   loaded it opens the usual paywall.
 - **Not shown** to paid plans, accounts with a payment issue, unlimited cloud from a first pairing or a
   credit, or a plan without monthly cloud minutes.
-- Home's "Transcribing on this phone" notice stays away while the card shows.
+- Today's rows step aside while the card shows: "150 of 300 free minutes used" and "Transcribing on this
+  phone". `control` keeps both.
 
 ## Why
 
@@ -67,15 +68,29 @@ audience and the trial and price in the sheet, with each screen shown first.
 
 ## Open
 
-- **The free minutes themselves.** #28347 and #29768 prepare a free plan without monthly cloud minutes. An
-  account the server moves to it (`monthly_cloud_minutes: false`) sees no card, so the test only makes
-  sense while the 300 minutes exist. Settle this before the start.
-- **People already on phone transcription.** The phone choice outlives the monthly reset, so their card shows
-  a full balance that does not move. Proposed: leave them out of both arms. Not built, because the server
-  assigns the arm and does not know the phone's setting.
+- **The free minutes themselves.** The code that ends the 300 free cloud minutes is merged and off (#28351,
+  `CLOUD_ADMISSION_GATE_ENABLED`; copy in #28347 and #29768). Once it is on, an account without monthly cloud
+  minutes (`monthly_cloud_minutes: false`) sees no card. The test depends on Nik keeping the minutes while it
+  runs. Settle this before the start.
+- **Order.** The new paywall test runs first. The two do not overlap.
+- **The US$199 first-year offer popup.** People who see it are left out of the read or read separately: it
+  changes the price they compare with. The rule cannot leave them out, so this happens in the analysis.
 - **Who `--audience owners` reaches.** It means an Omi pairing or an Omi recording on the account. It leaves
   out people who reach the limit with no device connected, and can leave out owners of other brands'
   devices.
+
+## People already on phone transcription
+
+They are in neither arm. The phone choice outlives the monthly reset, so their balance would stay full and
+never move. The server does not know the phone's setting, so the app decides (`HomeBalanceExperiment.mayJoin`):
+a phone that transcribes for itself, by that choice or with the reader's own provider, does not ask for an
+arm. No arm is stored and no exposure is recorded.
+
+- An account that already has an arm keeps it when its phone takes over at the limit. That happens in both
+  arms and is part of the result.
+- A phone that goes back to Omi's cloud joins the next time the app asks.
+- The setting is per phone. An account that also uses a second phone on the cloud joins from that one.
+- `experiment-preview` counts accounts on the server, so it includes these people and reads high.
 
 ## Payload of `test`
 
@@ -110,10 +125,11 @@ audience and the trial and price in the sheet, with each screen shown first.
 
 ```bash
 python scripts/omi_flags.py --project based-hardware --database omi-flags experiment-start home-balance-card \
-  --arms control=10 test=90 --audience owners --plans free --platforms ios --min-build ios=<first build with the card> \
+  --arms control=10 test=90 --audience owners --plans free --min-build ios=<first build with the card> \
   --data-project based-hardware --data-database omi-uc1 \
   --accept-not-live "the app reads this key through ServerExperiments" --reason "<who approved, why>"
 ```
 
-The push needs the backend deployed before the rule exists. `--min-build` matters: the push would otherwise
-enrol builds that cannot show the sheet.
+The push needs the backend deployed before the rule exists. `--min-build` keeps the test on iOS: with only
+`ios` in it, no Android account is assigned. `--platforms` is refused for this key, because the backend reads it
+too. It also matters for the push, which would otherwise enrol builds that cannot show the sheet.

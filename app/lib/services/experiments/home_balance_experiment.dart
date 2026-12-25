@@ -1,6 +1,7 @@
 // The arm of the free-minutes balance test on Home and the settings its server rule may send, each
 // with the default this build shows without one.
 
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/services/experiments/server_experiments.dart';
 
 /// Home's free-minutes balance card, and its sheet at the free limit, against today's Home and limit
@@ -16,6 +17,12 @@ abstract final class HomeBalanceExperiment {
 
   static const defaultLowMinutes = 30;
   static const defaultFullSeconds = 3;
+
+  /// Whether this phone may join. A phone that already transcribes for itself, by the free plan's phone
+  /// choice or the reader's own provider, uses no cloud minutes: its balance would never move. It asks
+  /// for no arm, so it is in neither. An account that already has an arm keeps it when its phone takes
+  /// over later ([ServerExperiments]).
+  static bool get mayJoin => !SharedPreferencesUtil().customSttConfig.isEnabled;
 
   static bool get showsCard =>
       ServerExperiments.instance.arm(enabledFlag, fallback: control, known: const {control, test}) == test;

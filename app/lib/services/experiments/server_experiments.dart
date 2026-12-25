@@ -33,6 +33,12 @@ final class ServerExperiments {
   /// cannot show an experiment never joins it. Add the key in the change that adds its reader.
   static const List<String> shown = [HomeBalanceExperiment.enabledFlag];
 
+  /// What only this phone knows about who may join. An account whose phone answers false does not ask
+  /// for the key until it has an arm; one that has an arm keeps asking for it.
+  static final Map<String, bool Function()> _mayJoin = {
+    HomeBalanceExperiment.enabledFlag: () => HomeBalanceExperiment.mayJoin,
+  };
+
   static const refreshEvery = Duration(minutes: 15);
   static const _storeKey = 'server_experiments.v1';
   static const _debugKeys = String.fromEnvironment('OMI_DEBUG_EXPERIMENT_KEYS');
@@ -101,9 +107,17 @@ final class ServerExperiments {
       _owner = session.ownerUid;
       _arms.value = kept;
     }
+    final keys = [
+      for (final key in _keys)
+        if (_arms.value.containsKey(key) || (_mayJoin[key]?.call() ?? true)) key,
+    ];
+    if (keys.isEmpty) {
+      _inFlightFor = null;
+      return;
+    }
     ApiResult<List<GeneratedExperimentAssignment>>? result;
     try {
-      result = await _fetch(_keys);
+      result = await _fetch(keys);
     } catch (_) {}
     // Retired or replaced while waiting, or the session ended: the answer is not this session's.
     if (!_same(_inFlightFor, session)) return;

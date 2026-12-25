@@ -8,8 +8,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/http/api/experiments.dart';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/schema/gen/experiments_wire.g.dart';
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/models/custom_stt_config.dart';
+import 'package:omi/models/stt_provider.dart';
 import 'package:omi/services/auth/auth_token_result.dart' show AuthSessionSnapshot;
+import 'package:omi/services/capture/phone_transcription_choice.dart';
+import 'package:omi/services/experiments/home_balance_experiment.dart';
 import 'package:omi/services/experiments/server_experiments.dart';
 
 class _Env implements EnvFields {
@@ -156,6 +161,68 @@ void main() {
     await pumpEventQueue();
     expect(experiments.listenable.value, isEmpty);
     expect(asked, hasLength(2), reason: 'the new session asks for its own arms at sign-in');
+  });
+
+  group('the free-minutes balance leaves out phones that transcribe for themselves', () {
+    const balance = HomeBalanceExperiment.enabledFlag;
+    const onPhone = CustomSttConfig(provider: SttProvider.onDeviceWhisper, language: 'en');
+
+    setUp(() async {
+      await SharedPreferencesUtil.init();
+      await SharedPreferencesUtil().saveCustomSttConfig(CustomSttConfig.defaultConfig);
+      answer = () async => const ApiSuccess([GeneratedExperimentAssignment(arm: 'test', key: balance)]);
+      configure(keys: const [balance]);
+    });
+
+    Future<void> read() async {
+      now = now.add(ServerExperiments.refreshEvery);
+      experiments.refreshIfDue();
+      await pumpEventQueue();
+    }
+
+    test('a phone on phone transcription never asks, so it joins neither arm', () async {
+      await PhoneTranscriptionChoice.adopt(onPhone, SharedPreferencesUtil());
+      await read();
+      await read();
+      expect(asked, isEmpty);
+      expect(HomeBalanceExperiment.showsCard, isFalse);
+    });
+
+    test("a phone on the reader's own provider never asks", () async {
+      await SharedPreferencesUtil().saveCustomSttConfig(const CustomSttConfig(provider: SttProvider.deepgram));
+      await read();
+      expect(asked, isEmpty);
+    });
+
+    test('other experiments are still asked for', () async {
+      configure(keys: const [key, balance]);
+      await PhoneTranscriptionChoice.adopt(onPhone, SharedPreferencesUtil());
+      await read();
+      expect(asked, [
+        [key]
+      ]);
+    });
+
+    test('it joins once it is back on the cloud', () async {
+      await PhoneTranscriptionChoice.adopt(onPhone, SharedPreferencesUtil());
+      await read();
+      await PhoneTranscriptionChoice.release(SharedPreferencesUtil());
+      await read();
+      expect(asked, [
+        [balance]
+      ]);
+      expect(HomeBalanceExperiment.showsCard, isTrue);
+    });
+
+    test('an account with an arm keeps it when its phone takes over, also after a cold start', () async {
+      await read();
+      await PhoneTranscriptionChoice.adopt(onPhone, SharedPreferencesUtil());
+      await read();
+      configure(keys: const [balance]);
+      await read();
+      expect(asked, hasLength(3));
+      expect(HomeBalanceExperiment.showsCard, isTrue);
+    });
   });
 
   test('the request posts the keys and reads the assignments', () async {

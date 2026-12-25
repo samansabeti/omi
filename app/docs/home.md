@@ -26,7 +26,8 @@ Behind the server-assigned `home-balance-card` test, `HomeBalanceSlot` puts a fr
 minutes left this month above Today, at every balance from the full month to 0
 ([test](../../product/experiments/home-balance-card.md)). It is not a prompt: it never takes the slot.
 It opens full and shrinks to a thin bar after a few seconds or a swipe, and the bar stays. While it
-shows, the slot leaves out "Transcribing on this phone", which it already says.
+shows, the slot leaves out the free-minutes row and "Transcribing on this phone", which it already says.
+A phone that already transcribes for itself never asks for an arm (`HomeBalanceExperiment.mayJoin`).
 At the monthly limit its sheet replaces the cap offer in the same place: it waits for the app to be on
 screen and stays due until seen that month, and `/free-limit` opens it from the push.
 

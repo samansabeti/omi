@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/gen/experiments_wire.g.dart' show GeneratedExperimentAssignment;
 import 'package:omi/models/custom_stt_config.dart';
 import 'package:omi/models/home_balance.dart';
@@ -76,6 +77,7 @@ void main() {
     PlanType? plan,
     TranscriptionAllowanceSnapshot? allowance,
     bool prices = true,
+    FreeMinutesWarningSnapshot? warning,
   }) =>
       withClock(Clock.fixed(now), () {
         final provider = UsageProvider()
@@ -86,6 +88,7 @@ void main() {
             wordsTranscribedUsed: 0,
             insightsGainedUsed: 0,
             trialEligible: trial,
+            freeMinutesWarning: warning,
             transcriptionAllowance: allowance ??
                 (secondsLeft > 0
                     ? TranscriptionAllowanceSnapshot(
@@ -204,6 +207,29 @@ void main() {
       await captureRenderFrameWithShadows(tester, slug);
     });
   }
+
+  testWidgets("the card replaces today's row of used free minutes, which control keeps", (tester) async {
+    final row = find.byKey(const ValueKey('free_minutes_row'));
+    await SharedPreferencesUtil().btDeviceAdd(BtDevice(name: 'Omi', id: 'AA:BB', type: DeviceType.omi, rssi: 0));
+    int seconds(DateTime time) => time.millisecondsSinceEpoch ~/ 1000;
+    for (final arm in ['control', 'test']) {
+      await tester.runAsync(() => assign(arm));
+      await home(
+        tester,
+        usage(
+          90 * 60,
+          warning: FreeMinutesWarningSnapshot(
+            usedSeconds: 210 * 60,
+            limitSeconds: 300 * 60,
+            periodEnd: seconds(DateTime.utc(2027, 1, 1)),
+            asOf: seconds(now),
+          ),
+        ),
+      );
+      expect(row, arm == 'control' ? findsOneWidget : findsNothing, reason: arm);
+      expect(card, arm == 'control' ? findsNothing : findsOneWidget, reason: arm);
+    }
+  });
 
   for (final brightness in Brightness.values) {
     final theme = brightness.name;
