@@ -32,7 +32,10 @@ readers, not opens: returning from checkout can log a second open.
 audience. In-app volume is too low for a true A/B test. The 10% `control` is a live check: if it moves too, something
 other than the paywall changed. The baseline is in the test spec, not in this public repo.
 
-**Decision rule.** Paid above the baseline, and `control` did not rise with it: ship to everyone, as the shared rules
+**Watch.** What else can move the read: the sign-up paywall without a close button changes who reaches the in-app one,
+holiday sign-ups differ, and the baseline mixes several paywall designs.
+
+**Decision rule.** Paid above the baseline, and `control` did not rise as much: ship to everyone, as the shared rules
 say. Equal or lower: keep today's paywall. Stop early only for harm: broken checkout, failed Pro grants, or trial starts
 below the baseline with the 95% interval entirely below zero.
 
