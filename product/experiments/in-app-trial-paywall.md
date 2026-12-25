@@ -26,11 +26,10 @@ Not the paywall after sign-up, which test 7 owns.
 **Exposure.** `Superwall Paywall Shown` with `experiment_id` and `variant_id`, kept in full. No new events. Count
 readers, not opens: returning from checkout can log a second open.
 
-**Split and duration.** 90% `treatment`, 10% `control`, the shared rule. Enrol 30 days and read paid on day 39, about 6
-weeks in all, for direction. A reliable read on trial starts takes 4 to 5 months, and paid takes longer. The baseline is
-in the test spec, not in this public repo.
+**Split.** 50/50 proposed, because an even split gives the clearest read. The shared rule is 90/10. Nik decides. The
+baseline is in the test spec, not in this public repo.
 
-**Decision rule.** Read once, on day 39. Paid higher than control: ship to everyone, as the shared rules say. Equal or
+**Decision rule.** Paid higher than control: ship to everyone, as the shared rules say. Equal or
 lower: keep control. Stop early only for harm: broken checkout, failed Pro grants, or trial starts below control with
 the 95% interval entirely below zero.
 
@@ -40,7 +39,8 @@ the 95% interval entirely below zero.
 1. The design and the price layout. "US$0 due today" is the largest line, then US$22.49/month, then "Billed yearly at
    US$269.91" in small type. [`superwall-paywalls.md`](superwall-paywalls.md) keeps the billed amount most prominent for
    App Review 3.1.2, so this needs an explicit yes.
-2. Which current design is control.
-3. The agency's slot in campaign 124075, so two tests don't share it.
+2. The split: 50/50 proposed, 90/10 is the shared rule.
+3. Which current design is control.
+4. The agency's slot in campaign 124075, so two tests don't share it.
 
 **Owner.** Goal: Conversion. Created 2026-12-25.
