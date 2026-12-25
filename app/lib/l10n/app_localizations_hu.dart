@@ -15466,6 +15466,66 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceReady => 'Kész';
 
   @override
+  String get homeBalanceFreePlan => 'Ingyenes csomag';
+
+  @override
+  String homeBalanceMinutesLeft(int minutes) {
+    return '$minutes perc maradt';
+  }
+
+  @override
+  String get homeBalanceOnBasic => 'Alapszintű átírás';
+
+  @override
+  String homeBalanceOfFreeMinutes(int limit, String date) {
+    return 'a $limit ingyenes percből. Megújul: $date.';
+  }
+
+  @override
+  String get homeBalanceSpeakerNames => 'Beszélők nevei';
+
+  @override
+  String homeBalanceKeepGoing(String date) {
+    return 'Válaszd ki, hogyan folytatódjon az átírás. Újraindul: $date.';
+  }
+
+  @override
+  String get homeBalanceTryUnlimited => 'Korlátlan kipróbálása ingyen';
+
+  @override
+  String homeBalanceTrialPrice(int days, String price) {
+    return '$days nap ingyen, utána $price';
+  }
+
+  @override
+  String get homeBalanceUnlimited => 'Korlátlan';
+
+  @override
+  String get homeBalanceAtZero => 'At 0 minutes';
+
+  @override
+  String get homeBalanceBasic => 'Basic';
+
+  @override
+  String get homeBalanceExampleFirstName => 'Maya';
+
+  @override
+  String get homeBalanceExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get homeBalanceExampleSecondName => 'Leo';
+
+  @override
+  String get homeBalanceExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get homeBalanceExampleThirdLine => 'Great. I’ll tell the team.';
+
+  @override
+  String get homeBalanceExampleBasic =>
+      'let’s ship the better on Friday I’ll have the fix is in by Thursday great I’ll tell a team';
+
+  @override
   String cloudMinutesLeft(int left, int limit, String date) {
     return '$left/$limit perc maradt · újraindul: $date';
   }

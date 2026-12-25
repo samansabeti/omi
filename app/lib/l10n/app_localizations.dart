@@ -27159,6 +27159,108 @@ abstract class AppLocalizations {
   /// **'Ready'**
   String get onDeviceReady;
 
+  /// Home balance card, or the sheet it opens. Title of the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get homeBalanceFreePlan;
+
+  /// Home balance card, or the sheet it opens. Free cloud minutes left this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min left'**
+  String homeBalanceMinutesLeft(int minutes);
+
+  /// Home balance card, or the sheet it opens. The minutes are used up and this phone transcribes.
+  ///
+  /// In en, this message translates to:
+  /// **'On basic transcription'**
+  String get homeBalanceOnBasic;
+
+  /// Home balance card, or the sheet it opens. Follows '30 min left'.
+  ///
+  /// In en, this message translates to:
+  /// **'of {limit} free minutes. Resets {date}.'**
+  String homeBalanceOfFreeMinutes(int limit, String date);
+
+  /// Home balance card, or the sheet it opens. Omi Pro benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker names'**
+  String get homeBalanceSpeakerNames;
+
+  /// Home balance sheet at 0 minutes, under the title, over Omi Pro and this phone. The date is when the free minutes reset; two sentences are fine.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to keep transcribing until {date}.'**
+  String homeBalanceKeepGoing(String date);
+
+  /// Home balance sheet. Primary button that starts the free trial of Omi Pro; the line under it says how long it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Unlimited Free'**
+  String get homeBalanceTryUnlimited;
+
+  /// Home balance sheet. Under the trial button, e.g. '7 days free, then US$22.49/mo, US$269.91 billed yearly'.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days free, then {price}'**
+  String homeBalanceTrialPrice(int days, String price);
+
+  /// Home balance card, or the sheet it opens. Value of the Omi Cloud row for Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get homeBalanceUnlimited;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'At 0 minutes'**
+  String get homeBalanceAtZero;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get homeBalanceBasic;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Maya'**
+  String get homeBalanceExampleFirstName;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s ship the beta on Friday.'**
+  String get homeBalanceExampleFirstLine;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Leo'**
+  String get homeBalanceExampleSecondName;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll have the fixes in by Thursday.'**
+  String get homeBalanceExampleSecondLine;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Great. I’ll tell the team.'**
+  String get homeBalanceExampleThirdLine;
+
+  /// Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'let’s ship the better on Friday I’ll have the fix is in by Thursday great I’ll tell a team'**
+  String get homeBalanceExampleBasic;
+
   /// Cloud transcription minutes left this month and the reset date, e.g. '258 of 300 min left · resets Dec 1'
   ///
   /// In en, this message translates to:

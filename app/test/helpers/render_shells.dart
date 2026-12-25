@@ -244,3 +244,20 @@ Future<void> pumpSheetOnShell(
   openSheet(context);
   await settleRenderFrames(tester, frames: settleFrames);
 }
+
+/// [captureRenderFrame] with shadows drawn as a phone draws them; tests otherwise draw hard shapes.
+Future<void> captureRenderFrameWithShadows(WidgetTester tester, String name) async {
+  void repaint(RenderObject object) {
+    object.markNeedsPaint();
+    object.visitChildren(repaint);
+  }
+
+  debugDisableShadows = false;
+  try {
+    repaint(tester.binding.rootElement!.renderObject!);
+    await tester.pump();
+    await captureRenderFrame(tester, name);
+  } finally {
+    debugDisableShadows = true;
+  }
+}

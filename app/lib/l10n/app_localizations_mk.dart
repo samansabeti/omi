@@ -15473,6 +15473,66 @@ class AppLocalizationsMk extends AppLocalizations {
   String get onDeviceReady => 'Подготвено';
 
   @override
+  String get homeBalanceFreePlan => 'Бесплатен план';
+
+  @override
+  String homeBalanceMinutesLeft(int minutes) {
+    return 'Остануваат $minutes мин';
+  }
+
+  @override
+  String get homeBalanceOnBasic => 'На основна транскрипција';
+
+  @override
+  String homeBalanceOfFreeMinutes(int limit, String date) {
+    return 'од $limit бесплатни минути. Се обновува на $date.';
+  }
+
+  @override
+  String get homeBalanceSpeakerNames => 'Имиња на говорниците';
+
+  @override
+  String homeBalanceKeepGoing(String date) {
+    return 'Изберете како да продолжи транскрипцијата. Се обновува на $date.';
+  }
+
+  @override
+  String get homeBalanceTryUnlimited => 'Пробај неограничено бесплатно';
+
+  @override
+  String homeBalanceTrialPrice(int days, String price) {
+    return '$days дена бесплатно, потоа $price';
+  }
+
+  @override
+  String get homeBalanceUnlimited => 'Неограничено';
+
+  @override
+  String get homeBalanceAtZero => 'At 0 minutes';
+
+  @override
+  String get homeBalanceBasic => 'Basic';
+
+  @override
+  String get homeBalanceExampleFirstName => 'Maya';
+
+  @override
+  String get homeBalanceExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get homeBalanceExampleSecondName => 'Leo';
+
+  @override
+  String get homeBalanceExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get homeBalanceExampleThirdLine => 'Great. I’ll tell the team.';
+
+  @override
+  String get homeBalanceExampleBasic =>
+      'let’s ship the better on Friday I’ll have the fix is in by Thursday great I’ll tell a team';
+
+  @override
   String cloudMinutesLeft(int left, int limit, String date) {
     return 'Преостануваат $left од $limit мин · се обновува на $date';
   }

@@ -15,6 +15,7 @@ import 'package:omi/gen/fonts.gen.dart';
 /// corresponding iOS light and dark system variants, and each has one meaning:
 ///
 /// - [OmiPalette.danger]: failed, destructive, or data lost. The only red. Never a recording mark.
+/// - [OmiPalette.dangerMuted]: a limit is reached and nothing failed. Text only.
 /// - [OmiPalette.warning]: the person must act, or something will be lost. Rare by design.
 /// - [OmiPalette.success]: a confirmation the person just caused (saved, connected, learned).
 /// - [OmiPalette.live]: the recording or live mark. It is the accent, never red.
@@ -57,6 +58,7 @@ class OmiPalette {
       required this.warning,
       required this.danger,
       required this.dangerSurface,
+      required this.dangerMuted,
       required this.live,
       required this.highlight});
 
@@ -83,6 +85,9 @@ class OmiPalette {
   final Color warning;
   final Color danger;
   final Color dangerSurface;
+
+  /// Text of a limit that is reached while nothing failed: [danger] would read as an error.
+  final Color dangerMuted;
 
   /// The recording or live mark: the accent, so a recording never reads as an error.
   final Color live;
@@ -112,6 +117,7 @@ class OmiPalette {
     warning: Color(0xFFFF9F0A),
     danger: Color(0xFFFF453A),
     dangerSurface: Color(0x26FF453A),
+    dangerMuted: Color(0xFFE5877F),
     live: Color(0xFFFFFFFF),
     highlight: Color(0x4DFFD60A),
   );
@@ -138,6 +144,7 @@ class OmiPalette {
     warning: Color(0xFFFF9500),
     danger: Color(0xFFFF3B30),
     dangerSurface: Color(0x26FF3B30),
+    dangerMuted: Color(0xFFA8332B),
     live: Color(0xFF000000),
     highlight: Color(0x61FFD60A),
   );
@@ -165,6 +172,7 @@ class OmiPalette {
     successSurface: Color(0x2634C759),
     warning: Color(0xFFFF9500),
     danger: Color(0xFFFF3B30),
+    dangerMuted: Color(0xFFA8332B),
     dangerSurface: Color(0x26FF3B30),
     live: Color(0xFF0E0E0E),
     highlight: Color(0x61FFD60A),
@@ -209,6 +217,7 @@ abstract final class OmiColors {
   static Color get warning => active.warning;
   static Color get danger => active.danger;
   static Color get dangerSurface => active.dangerSurface;
+  static Color get dangerMuted => active.dangerMuted;
   static Color get live => active.live;
   static Color get highlight => active.highlight;
 
@@ -222,6 +231,29 @@ abstract final class OmiColors {
     Color(0xFFA2845E), // brown
     Color(0xFF8E8E93), // grey
   ];
+}
+
+/// The lit surface behind an Omi Pro offer: near black with a blue light in the top corner. The same in
+/// both appearances, like [OmiColors.categorical]; everything on it takes [OmiPalette.dark] or these.
+abstract final class OmiLit {
+  static const Color surface = Color(0xFF050609);
+
+  /// The same surface with the light out.
+  static const Color unlit = Color(0xFF1C1C1F);
+
+  static const Color light = Color(0xFF3462E2);
+  static const Color lightEdge = Color(0xFF182D6E);
+  static const Color shadow = Color(0x2E0A143C);
+
+  static const Color textSecondary = Color(0xFFB9BDC9);
+  static const Color warningText = Color(0xFFFFB340);
+  static const Color limitText = Color(0xFFFF9D94);
+
+  static const Color meterTrack = Color(0x2EFFFFFF);
+  static const List<Color> meter = [Color(0xFF4C7DFF), Color(0xFFB4C9FF)];
+  static const Color meterGlow = Color(0x996E96FF);
+  static const List<Color> meterWarning = [Color(0xFFFF9500), Color(0xFFFFBF5E)];
+  static const Color meterWarningGlow = Color(0x8CFF9F0A);
 }
 
 /// The omi.me look: headlines in Electrolize, text in Geist, blue for the reader's own choice and for

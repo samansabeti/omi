@@ -1224,6 +1224,16 @@ def payment_recovery_notification_claimed(uid: str, invoice_id: str) -> bool:
     return bool(r.exists(f'users:{uid}:payment_recovery_notification:{invoice_id}'))
 
 
+FREE_LIMIT_NOTIFICATION_TTL_SECONDS = 32 * 24 * 60 * 60
+
+
+def claim_free_limit_notification(uid: str, month: str) -> bool:
+    """Atomically claim the one free-limit push an account gets per UTC month. Errors propagate."""
+    return bool(
+        r.set(f'users:{uid}:free_limit_notification:{month}', '1', nx=True, ex=FREE_LIMIT_NOTIFICATION_TTL_SECONDS)
+    )
+
+
 TRIAL_ENDING_NOTIFICATION_TTL_SECONDS = 60 * 24 * 60 * 60
 
 

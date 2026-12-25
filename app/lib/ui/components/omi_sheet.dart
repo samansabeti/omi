@@ -142,6 +142,7 @@ class OmiSheetScaffold extends StatelessWidget {
     super.key,
     required this.child,
     this.title,
+    this.titleStyle,
     this.showCloseButton = true,
     this.onClose,
     this.padding = const EdgeInsets.symmetric(horizontal: OmiSpacing.md),
@@ -151,6 +152,9 @@ class OmiSheetScaffold extends StatelessWidget {
 
   /// Sheet title (Title Case). Without a title and without a close button, no header is drawn.
   final String? title;
+
+  /// Replaces [OmiType.headline] when the title carries a state.
+  final TextStyle? titleStyle;
 
   final bool showCloseButton;
 
@@ -188,7 +192,7 @@ class OmiSheetScaffold extends StatelessWidget {
                                 header: true,
                                 child: Text(
                                   title!,
-                                  style: OmiType.headline,
+                                  style: titleStyle ?? OmiType.headline,
                                   maxLines: largeText ? null : 2,
                                   overflow: largeText ? null : TextOverflow.ellipsis,
                                 ),

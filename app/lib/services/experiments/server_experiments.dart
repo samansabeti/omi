@@ -10,6 +10,7 @@ import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/schema/gen/experiments_wire.g.dart' show GeneratedExperimentAssignment;
 import 'package:omi/services/auth/auth_token_result.dart' show AuthSessionSnapshot;
 import 'package:omi/services/auth_service.dart';
+import 'package:omi/services/experiments/home_balance_experiment.dart';
 
 /// One assigned arm: its name and the values the server sent with it (empty when it sent none).
 /// Read through [ServerExperiments.arm] and [ServerExperiments.value].
@@ -30,7 +31,13 @@ final class ServerExperiments {
 
   /// The experiments this build can show. The server assigns only the keys asked for, so a build that
   /// cannot show an experiment never joins it. Add the key in the change that adds its reader.
-  static const List<String> shown = [];
+  static const List<String> shown = [HomeBalanceExperiment.enabledFlag];
+
+  /// What only this phone knows about who may join. An account whose phone answers false does not ask
+  /// for the key until it has an arm; one that has an arm keeps asking for it.
+  static final Map<String, bool Function()> _mayJoin = {
+    HomeBalanceExperiment.enabledFlag: () => HomeBalanceExperiment.mayJoin,
+  };
 
   static const refreshEvery = Duration(minutes: 15);
   static const _storeKey = 'server_experiments.v1';
@@ -100,9 +107,17 @@ final class ServerExperiments {
       _owner = session.ownerUid;
       _arms.value = kept;
     }
+    final keys = [
+      for (final key in _keys)
+        if (_arms.value.containsKey(key) || (_mayJoin[key]?.call() ?? true)) key,
+    ];
+    if (keys.isEmpty) {
+      _inFlightFor = null;
+      return;
+    }
     ApiResult<List<GeneratedExperimentAssignment>>? result;
     try {
-      result = await _fetch(_keys);
+      result = await _fetch(keys);
     } catch (_) {}
     // Retired or replaced while waiting, or the session ended: the answer is not this session's.
     if (!_same(_inFlightFor, session)) return;

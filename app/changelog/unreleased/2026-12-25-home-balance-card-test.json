@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "Default-off test: without a home-balance-card rule every account sees today's Home and limit sheet. When on, the test arm of free Omi owners sees the month's free minutes on Home and a new sheet at the limit."
+}

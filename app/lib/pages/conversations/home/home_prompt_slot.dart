@@ -14,6 +14,9 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/models/subscription.dart';
+import 'package:omi/models/home_balance.dart';
+import 'package:omi/services/experiments/home_balance_experiment.dart';
+import 'package:omi/services/experiments/server_experiments.dart';
 import 'package:omi/pages/conversations/home/home_setup_reminder.dart';
 import 'package:omi/pages/conversations/home/home_row_render_observer.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/interactive_device_onboarding_wrapper.dart';
@@ -247,8 +250,12 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
-    // The phone-only card also follows the capture monitor, on-device transcription and its snooze.
-    return ListenableBuilder(listenable: phoneOnlyAlertListenable, builder: (context, _) => _buildSlot(context));
+    // The phone-only card also follows the capture monitor, on-device transcription and its snooze;
+    // the experiment arms can arrive after the first frame, and the balance card replaces two of these prompts.
+    return ListenableBuilder(
+      listenable: Listenable.merge([phoneOnlyAlertListenable, ServerExperiments.instance.listenable]),
+      builder: (context, _) => _buildSlot(context),
+    );
   }
 
   Widget _buildSlot(BuildContext context) {
@@ -278,7 +285,11 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
     final review = context.select<ReviewProvider?, bool>((r) => r != null && r.isOn && r.items.isNotEmpty);
     final minutes = context.select<UsageProvider?, FreeMinutesWarning?>(FreeMinutesWarning.of);
     final newOwner = context.select<UsageProvider?, NewOwnerReminder?>(newOwnerReminderOf);
-    final choice = context.select<UsageProvider?, PlanChoice?>(PlanChoice.of);
+    // The balance card already states the month's minutes and that this phone transcribes.
+    final balanceShown =
+        HomeBalanceExperiment.showsCard && context.select<UsageProvider?, bool>((u) => HomeBalance.of(u) != null);
+    final asked = context.select<UsageProvider?, PlanChoice?>(PlanChoice.of);
+    final choice = balanceShown && asked?.kind == PlanChoiceKind.onPhone ? null : asked;
     final cloudWindow = context.select<UsageProvider?, CloudWindowEnding?>(CloudWindowEnding.of);
     _watchMonthEnd(minutes?.expiresAt);
     _watchWindowEnd(cloudWindow?.endsAt);
@@ -297,7 +308,7 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
       planChoiceFirst: choice != null && choice.kind == PlanChoiceKind.choose && choice.trialChargeDeclined,
       voiceProfileMissing: voiceMissing,
       deviceGuideDue: guide != null,
-      freeMinutesWarning: minutes != null && minutes.due(ownsOmi: ownsOmi),
+      freeMinutesWarning: !balanceShown && minutes != null && minutes.due(ownsOmi: ownsOmi),
       newOwnerReminder: newOwner != null,
       lockedToday: widget.lockedToday,
       reviewWaiting: review,

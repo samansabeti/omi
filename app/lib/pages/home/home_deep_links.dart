@@ -42,6 +42,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/share_links.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
+import 'package:omi/widgets/freemium_switch_dialog.dart';
 
 /// One entry of an `/items` link: its kind (`conversation`, `task`, `memory`) and server id.
 typedef ItemLinkRef = ({String kind, String id});
@@ -152,6 +153,7 @@ class HomeDeepLink {
         'search' ||
         'conversations' ||
         'conversation' ||
+        'free-limit' ||
         'items' =>
           HomeProvider.homeTab,
         _ => null,
@@ -337,6 +339,8 @@ Future<bool> openHomeDeepLink(
         date: '', // Not in the link; the detail page loads it.
       );
       unawaited(routeToPage(context, DailySummaryDetailPage(summaryId: id)));
+    case 'free-limit':
+      await FreemiumSwitchHandler.openFreeLimit(context);
     case 'wrapped':
       unawaited(routeToPage(context, const Wrapped2025Page()));
     default:
