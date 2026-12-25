@@ -18870,6 +18870,108 @@
     "@onDeviceReady": {
         "description": "Status: this phone can transcribe now"
     },
+    "homeBalanceFreePlan": "Free plan",
+    "@homeBalanceFreePlan": {
+        "description": "Home balance card, or the sheet it opens. Title of the card."
+    },
+    "homeBalanceMinutesLeft": "{minutes} min left",
+    "@homeBalanceMinutesLeft": {
+        "description": "Home balance card, or the sheet it opens. Free cloud minutes left this month.",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "homeBalanceOnBasic": "On basic transcription",
+    "@homeBalanceOnBasic": {
+        "description": "Home balance card, or the sheet it opens. The minutes are used up and this phone transcribes."
+    },
+    "homeBalanceOfFreeMinutes": "of {limit} free minutes. Resets {date}.",
+    "@homeBalanceOfFreeMinutes": {
+        "description": "Home balance card, or the sheet it opens. Follows '30 min left'.",
+        "placeholders": {
+            "limit": {
+                "type": "int"
+            },
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "homeBalanceSpeakerNames": "Speaker names",
+    "@homeBalanceSpeakerNames": {
+        "description": "Home balance card, or the sheet it opens. Omi Pro benefit."
+    },
+    "homeBalanceKeepGoing": "Choose how to keep transcribing until {date}.",
+    "@homeBalanceKeepGoing": {
+        "description": "Home balance sheet at 0 minutes, under the title, over Omi Pro and this phone. The date is when the free minutes reset; two sentences are fine.",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "homeBalanceTryUnlimited": "Try Unlimited Free",
+    "@homeBalanceTryUnlimited": {
+        "description": "Home balance sheet. Primary button that starts the free trial of Omi Pro; the line under it says how long it is."
+    },
+    "homeBalanceTrialPrice": "{days} days free, then {price}",
+    "@homeBalanceTrialPrice": {
+        "description": "Home balance sheet. Under the trial button, e.g. '7 days free, then US$22.49/mo, US$269.91 billed yearly'.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            },
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "homeBalanceUnlimited": "Unlimited",
+    "@homeBalanceUnlimited": {
+        "description": "Home balance card, or the sheet it opens. Value of the Omi Cloud row for Omi Pro."
+    },
+    "homeBalanceAtZero": "At 0 minutes",
+    "@homeBalanceAtZero": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceBasic": "Basic",
+    "@homeBalanceBasic": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleFirstName": "Maya",
+    "@homeBalanceExampleFirstName": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleFirstLine": "Let’s ship the beta on Friday.",
+    "@homeBalanceExampleFirstLine": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleSecondName": "Leo",
+    "@homeBalanceExampleSecondName": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleSecondLine": "I’ll have the fixes in by Thursday.",
+    "@homeBalanceExampleSecondLine": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleThirdLine": "Great. I’ll tell the team.",
+    "@homeBalanceExampleThirdLine": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "homeBalanceExampleBasic": "let’s ship the better on Friday I’ll have the fix is in by Thursday great I’ll tell a team",
+    "@homeBalanceExampleBasic": {
+        "description": "Home balance card, or the sheet it opens. English example of one conversation shown with Omi Pro and with basic transcription; shown to English readers only.",
+        "allowEnglishFallback": true
+    },
     "cloudMinutesLeft": "{left} of {limit} min left · resets {date}",
     "@cloudMinutesLeft": {
         "description": "Cloud transcription minutes left this month and the reset date, e.g. '258 of 300 min left · resets Dec 1'",

@@ -36,6 +36,7 @@ import 'package:omi/pages/conversations/home/home_sample_conversation.dart';
 import 'package:omi/pages/conversations/home/home_row_shell.dart';
 import 'package:omi/pages/conversations/home_rows_health.dart';
 import 'package:omi/pages/conversations/widgets/conversation_list_item.dart';
+import 'package:omi/pages/home/widgets/home_balance_card.dart';
 import 'package:omi/pages/conversations/widgets/date_list_item.dart';
 import 'package:omi/pages/conversations/widgets/day_summary_link.dart';
 import 'package:omi/pages/conversations/widgets/empty_conversations.dart';
@@ -1121,6 +1122,7 @@ class _ConversationsPageState extends State<ConversationsPage>
           controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            if (defaultView) const SliverToBoxAdapter(child: HomeBalanceSlot()),
             // Keep the one prompt under Today, after live/finishing and before saved conversations.
             if (defaultView)
               SliverToBoxAdapter(

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-ios-home-300-min.png",
+      "platform": "mobile-ios",
+      "description": "Home with 300 of 300 minutes left",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "002-mobile-ios-home-190-min.png",
+      "platform": "mobile-ios",
+      "description": "Home with 190 minutes left",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "003-mobile-ios-home-30-min.png",
+      "platform": "mobile-ios",
+      "description": "Home with 30 minutes left",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-ios-home-0-min.png",
+      "platform": "mobile-ios",
+      "description": "Home with 0 minutes left, on basic transcription",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "005-mobile-ios-sheet-before-limit.png",
+      "platform": "mobile-ios",
+      "description": "Sheet at 30 minutes",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "006-mobile-ios-sheet-after-limit.png",
+      "platform": "mobile-ios",
+      "description": "Sheet at 0 minutes, phone transcribing",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "007-mobile-ios-sheet-used-up-no-phone.png",
+      "platform": "mobile-ios",
+      "description": "Sheet at 0 minutes, reader's own transcription provider",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "008-mobile-ios-sheet-no-trial.png",
+      "platform": "mobile-ios",
+      "description": "Sheet without a trial",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "009-mobile-ios-home-190-min-dark.png",
+      "platform": "mobile-ios",
+      "description": "Home, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "010-mobile-ios-sheet-before-limit-dark.png",
+      "platform": "mobile-ios",
+      "description": "Sheet at 30 minutes, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "011-mobile-ios-sheet-after-limit-dark.png",
+      "platform": "mobile-ios",
+      "description": "Sheet at 0 minutes, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "012-mobile-ios-limit-sheet.png",
+      "platform": "mobile-ios",
+      "description": "Sheet that opens by itself at the limit",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "013-mobile-ios-limit-sheet-dark.png",
+      "platform": "mobile-ios",
+      "description": "Sheet that opens by itself at the limit, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "014-mobile-ios-today-home-190-min.png",
+      "platform": "mobile-ios",
+      "description": "Before: today's Home with 190 minutes left, no balance shown",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "015-mobile-ios-today-home-0-min.png",
+      "platform": "mobile-ios",
+      "description": "Before: today's Home at 0 minutes once the phone has taken over",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "016-mobile-ios-today-limit-sheet.png",
+      "platform": "mobile-ios",
+      "description": "Before: today's sheet at the limit",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "017-mobile-ios-home-thin-190-min.png",
+      "platform": "mobile-ios",
+      "description": "The thin bar at 190 minutes",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "018-mobile-ios-home-thin-30-min.png",
+      "platform": "mobile-ios",
+      "description": "The thin bar at 30 minutes",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "019-mobile-ios-home-thin-0-min.png",
+      "platform": "mobile-ios",
+      "description": "The thin bar at 0 minutes",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "020-mobile-ios-home-thin-190-min-dark.png",
+      "platform": "mobile-ios",
+      "description": "The thin bar at 190 minutes, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}

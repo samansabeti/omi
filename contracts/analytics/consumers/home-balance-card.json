@@ -1,0 +1,20 @@
+{
+  "id": "home-balance-card",
+  "kind": "question",
+  "owner": "Subscription",
+  "question": "In the test arm of home-balance-card, how many free owners see Home's balance card before the low threshold, at it and at 0 minutes, and what do they choose in the sheet it opens? Shown emits once per app session per account and state, only with the card in front of the reader (Home's tab, app in the foreground, no page over Home). Choice emits when the sheet closes: start_trial or upgrade when a checkout was started, transcribe_on_phone, or dismissed. The same sheet opened at the free limit counts as Free Cap Sheet Choice instead, as today's limit sheet does in control. Tapping the card is Paywall Opened with source home_balance. None of them proves a purchase: read Checkout Opened, Billing Subscription Started and Stripe for that. Both events are sampled at the 2% default until contracts/analytics/posthog.json lists them.",
+  "query": "contracts/analytics/consumers/home-balance-card-presence.sql",
+  "events": [
+    "planBalanceCardShown",
+    "planBalanceSheetChoice"
+  ],
+  "namespace_property": "$app_namespace",
+  "dimensions": [
+    "git_sha",
+    "build_number",
+    "state",
+    "choice"
+  ],
+  "zero_policy": "Zero is expected before this build and while the home-balance-card rule is absent, inactive or at 0%.",
+  "outcomes_query": "contracts/analytics/consumers/home-balance-card.sql"
+}

@@ -14,6 +14,8 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/models/subscription.dart';
+import 'package:omi/models/home_balance.dart';
+import 'package:omi/services/experiments/home_balance_experiment.dart';
 import 'package:omi/pages/conversations/home/home_setup_reminder.dart';
 import 'package:omi/pages/conversations/home/home_row_render_observer.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/interactive_device_onboarding_wrapper.dart';
@@ -278,7 +280,11 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
     final review = context.select<ReviewProvider?, bool>((r) => r != null && r.isOn && r.items.isNotEmpty);
     final minutes = context.select<UsageProvider?, FreeMinutesWarning?>(FreeMinutesWarning.of);
     final newOwner = context.select<UsageProvider?, NewOwnerReminder?>(newOwnerReminderOf);
-    final choice = context.select<UsageProvider?, PlanChoice?>(PlanChoice.of);
+    // The balance card already says that this phone transcribes.
+    final balanceShown =
+        HomeBalanceExperiment.showsCard && context.select<UsageProvider?, bool>((u) => HomeBalance.of(u) != null);
+    final asked = context.select<UsageProvider?, PlanChoice?>(PlanChoice.of);
+    final choice = balanceShown && asked?.kind == PlanChoiceKind.onPhone ? null : asked;
     final cloudWindow = context.select<UsageProvider?, CloudWindowEnding?>(CloudWindowEnding.of);
     _watchMonthEnd(minutes?.expiresAt);
     _watchWindowEnd(cloudWindow?.endsAt);

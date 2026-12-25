@@ -1909,6 +1909,19 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'holdOnPreparingForm',
     'home',
     'homeAgentCardTitle',
+    'homeBalanceAtZero',
+    'homeBalanceBasic',
+    'homeBalanceExampleBasic',
+    'homeBalanceExampleFirstLine',
+    'homeBalanceExampleFirstName',
+    'homeBalanceExampleSecondLine',
+    'homeBalanceExampleSecondName',
+    'homeBalanceExampleThirdLine',
+    'homeBalanceFreePlan',
+    'homeBalanceOnBasic',
+    'homeBalanceSpeakerNames',
+    'homeBalanceTryUnlimited',
+    'homeBalanceUnlimited',
     'homeFinishingOpensWhenReady',
     'homeListeningHintMessage',
     'homeLockedSubtitle',
@@ -4829,6 +4842,10 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'heresWhatWeDiscussed': ['link'],
     'hints': ['text'],
     'homeBackgroundLine': ['items'],
+    'homeBalanceKeepGoing': ['date'],
+    'homeBalanceMinutesLeft': ['minutes'],
+    'homeBalanceOfFreeMinutes': ['limit', 'date'],
+    'homeBalanceTrialPrice': ['days', 'price'],
     'homeRowCouldNotFinish': ['title'],
     'importErrorGeneric': ['error'],
     'importErrorOpeningFilePicker': ['message'],
@@ -13217,6 +13234,75 @@ mixin RemoteCopyOverrides on AppLocalizations {
   @override
   String homeBackgroundLine(String items) =>
       RemoteCopy.active?.format('homeBackgroundLine', localeName, [items]) ?? super.homeBackgroundLine(items);
+
+  @override
+  String get homeBalanceAtZero => RemoteCopy.active?.text('homeBalanceAtZero', localeName) ?? super.homeBalanceAtZero;
+
+  @override
+  String get homeBalanceBasic => RemoteCopy.active?.text('homeBalanceBasic', localeName) ?? super.homeBalanceBasic;
+
+  @override
+  String get homeBalanceExampleBasic =>
+      RemoteCopy.active?.text('homeBalanceExampleBasic', localeName) ?? super.homeBalanceExampleBasic;
+
+  @override
+  String get homeBalanceExampleFirstLine =>
+      RemoteCopy.active?.text('homeBalanceExampleFirstLine', localeName) ?? super.homeBalanceExampleFirstLine;
+
+  @override
+  String get homeBalanceExampleFirstName =>
+      RemoteCopy.active?.text('homeBalanceExampleFirstName', localeName) ?? super.homeBalanceExampleFirstName;
+
+  @override
+  String get homeBalanceExampleSecondLine =>
+      RemoteCopy.active?.text('homeBalanceExampleSecondLine', localeName) ?? super.homeBalanceExampleSecondLine;
+
+  @override
+  String get homeBalanceExampleSecondName =>
+      RemoteCopy.active?.text('homeBalanceExampleSecondName', localeName) ?? super.homeBalanceExampleSecondName;
+
+  @override
+  String get homeBalanceExampleThirdLine =>
+      RemoteCopy.active?.text('homeBalanceExampleThirdLine', localeName) ?? super.homeBalanceExampleThirdLine;
+
+  @override
+  String get homeBalanceFreePlan =>
+      RemoteCopy.active?.text('homeBalanceFreePlan', localeName) ?? super.homeBalanceFreePlan;
+
+  @override
+  String homeBalanceKeepGoing(String date) =>
+      RemoteCopy.active?.format('homeBalanceKeepGoing', localeName, [date]) ?? super.homeBalanceKeepGoing(date);
+
+  @override
+  String homeBalanceMinutesLeft(int minutes) =>
+      RemoteCopy.active?.format('homeBalanceMinutesLeft', localeName, [minutes]) ??
+      super.homeBalanceMinutesLeft(minutes);
+
+  @override
+  String homeBalanceOfFreeMinutes(int limit, String date) =>
+      RemoteCopy.active?.format('homeBalanceOfFreeMinutes', localeName, [limit, date]) ??
+      super.homeBalanceOfFreeMinutes(limit, date);
+
+  @override
+  String get homeBalanceOnBasic =>
+      RemoteCopy.active?.text('homeBalanceOnBasic', localeName) ?? super.homeBalanceOnBasic;
+
+  @override
+  String get homeBalanceSpeakerNames =>
+      RemoteCopy.active?.text('homeBalanceSpeakerNames', localeName) ?? super.homeBalanceSpeakerNames;
+
+  @override
+  String homeBalanceTrialPrice(int days, String price) =>
+      RemoteCopy.active?.format('homeBalanceTrialPrice', localeName, [days, price]) ??
+      super.homeBalanceTrialPrice(days, price);
+
+  @override
+  String get homeBalanceTryUnlimited =>
+      RemoteCopy.active?.text('homeBalanceTryUnlimited', localeName) ?? super.homeBalanceTryUnlimited;
+
+  @override
+  String get homeBalanceUnlimited =>
+      RemoteCopy.active?.text('homeBalanceUnlimited', localeName) ?? super.homeBalanceUnlimited;
 
   @override
   String get homeFinishingOpensWhenReady =>

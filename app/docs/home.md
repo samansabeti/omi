@@ -22,6 +22,14 @@ the slot may hold the quiet-payer row ("No recordings in 5 days", `QuietPayerRow
 decides for itself. Behind `mobile-home-quiet-owner-row-v2` the same row also shows to half of the other
 owners in the same situation ([test](../../product/experiments/home-quiet-owner-row.md)).
 
+Behind the server-assigned `home-balance-card` test, `HomeBalanceSlot` puts a free Omi owner's cloud
+minutes left this month above Today, at every balance from the full month to 0
+([test](../../product/experiments/home-balance-card.md)). It is not a prompt: it never takes the slot.
+It opens full and shrinks to a thin bar after a few seconds or a swipe, and the bar stays. While it
+shows, the slot leaves out "Transcribing on this phone", which it already says.
+At the monthly limit its sheet replaces the cap offer in the same place: it waits for the app to be on
+screen and stays due until seen that month, and `/free-limit` opens it from the push.
+
 The free-minutes row (`FreeMinutesRow`, "150 of 300 free minutes used") shows to a free Omi
 owner at 50% and again at 70% of the month's cloud minutes. It is a plain row on the page, not a
 card. The server decides who sees it and what it says: the subscription read carries an optional

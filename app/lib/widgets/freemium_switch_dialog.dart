@@ -13,6 +13,8 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/models/subscription.dart';
+import 'package:omi/models/home_balance.dart';
+import 'package:omi/pages/home/widgets/home_balance_sheet.dart';
 import 'package:omi/pages/home/widgets/payment_issue_row.dart';
 import 'package:omi/pages/home/widgets/plan_choice_row.dart';
 import 'package:omi/pages/on_device/free_cap_sheet.dart';
@@ -31,6 +33,7 @@ import 'package:omi/services/capture/freemium_threshold_tracker.dart';
 import 'package:omi/services/capture/phone_transcription_choice.dart';
 import 'package:omi/services/capture/stt_mode_resolver.dart';
 import 'package:omi/services/experiments/free_tier_on_device_stt_gate.dart';
+import 'package:omi/services/experiments/home_balance_experiment.dart';
 import 'package:omi/services/experiments/on_device_overflow_gate.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
@@ -43,6 +46,13 @@ import 'package:omi/utils/other/temp.dart';
 
 /// Prompt id of the plans sheet offered when the Plus meter runs low.
 const String kFreemiumPlansPromptId = 'freemium-plans';
+
+/// Prompt id of the balance sheet at the free limit, in the `test` arm of [HomeBalanceExperiment].
+const String kFreeLimitPromptId = 'free-limit';
+
+/// Right after device safety and before announcements: a sheet the reader missed is the first thing
+/// they see on the next open.
+const int kFreeLimitPriority = PromptPriority.normal + 1;
 
 /// Handler for freemium transcription switching
 /// Decides when to offer the plans sheet; the sheet itself goes through [PromptQueue].
@@ -78,6 +88,7 @@ class FreemiumSwitchHandler {
   /// the sheet is queued, and [PromptQueue] holds it until capture stops. Returns true when it was
   /// queued.
   bool checkAndShowPaywall(BuildContext context, CaptureProvider captureProvider) {
+    if (_balanceAtLimit(context.read<UsageProvider>())) return _queueFreeLimit(context.read<UsageProvider>());
     final eligible = _eligible(context, captureProvider);
     final usage = context.read<UsageProvider>();
     final subscription = usage.subscription?.subscription;
@@ -143,17 +154,62 @@ class FreemiumSwitchHandler {
     if (!freeCapEligible(usage)) return false;
     // Killed since the last read: fall through to the ordinary plans offer.
     if (await FreeTierOnDeviceSttFlag.killed()) return false;
+    // The arm can arrive with this prompt already open: the balance sheet has its own place in the queue.
+    if (_balanceAtLimit(usage)) {
+      _queueFreeLimit(usage);
+      return true;
+    }
     // Once a month per account: the cap sheet replaces the locked-row paywall, so it must not nag.
-    final prefs = SharedPreferencesUtil();
-    final now = DateTime.now().toUtc();
-    final monthKey = 'freeCapSheetShown:${prefs.uid}';
-    final month = '${now.year}-${now.month}';
-    if (prefs.getString(monthKey) == month) return true;
+    if (_shownThisMonth) return true;
     if (!context.mounted) return true;
     // Marked only now, with the sheet about to open in this frame: nothing above can burn the month.
-    unawaited(prefs.saveString(monthKey, month));
+    markLimitSheetShown();
     await _showFreeCapSheet(context, usage, source: 'free_cap');
     return true;
+  }
+
+  static String get _monthKey => 'freeCapSheetShown:${SharedPreferencesUtil().uid}';
+  static String get _month {
+    final now = DateTime.now().toUtc();
+    return '${now.year}-${now.month}';
+  }
+
+  static bool get _shownThisMonth => SharedPreferencesUtil().getString(_monthKey) == _month;
+  static void markLimitSheetShown() => unawaited(SharedPreferencesUtil().saveString(_monthKey, _month));
+
+  /// The balance sheet replaces today's free-cap sheet: the `test` arm, with the month's minutes spent.
+  static bool _balanceAtLimit(UsageProvider usage) =>
+      HomeBalanceExperiment.showsCard && freeCapEligible(usage) && HomeBalance.of(usage)?.minutesLeft == 0;
+
+  static bool get _appOnScreen => switch (WidgetsBinding.instance.lifecycleState) {
+        null || AppLifecycleState.resumed => true,
+        _ => false,
+      };
+
+  /// Keeps the balance sheet waiting until it has really been on screen this month. The limit is mostly
+  /// reached with the phone in a pocket: the queue holds the sheet until the app is open.
+  bool _queueFreeLimit(UsageProvider usage) {
+    if (_shownThisMonth) return false;
+    bool due() => _appOnScreen && !_shownThisMonth && _balanceAtLimit(usage);
+    return _queue.enqueue(
+      kFreeLimitPromptId,
+      kFreeLimitPriority,
+      canShowNow: due,
+      show: (context) async {
+        if (await FreeTierOnDeviceSttFlag.killed() || !context.mounted || !due()) return;
+        await _showFreeCapSheet(context, usage, source: 'free_cap');
+      },
+    );
+  }
+
+  /// A tap on the limit push (`/free-limit`): the sheet, whether or not it was seen this month.
+  /// Nothing opens when the limit no longer applies.
+  static Future<void> openFreeLimit(BuildContext context) async {
+    final usage = context.read<UsageProvider>();
+    // A cold start has no plan yet, and one read before the limit does not know about it.
+    if (!freeCapEligible(usage)) await usage.fetchSubscription(fresh: true);
+    if (!freeCapEligible(usage) || await FreeTierOnDeviceSttFlag.killed()) return;
+    if (context.mounted) unawaited(_showFreeCapSheet(context, usage, source: 'free_limit_push'));
   }
 
   static NavigatorState? _activeUpgradeNavigator;
@@ -187,6 +243,7 @@ class FreemiumSwitchHandler {
     UsageProvider usage, {
     required String source,
   }) async {
+    if (_balanceAtLimit(usage)) return _showBalanceSheet(context, source: source);
     PaywallPacing.markShown();
     PlatformManager.instance.analytics
         .paywallOpened(source, currentPlan: usage.subscription?.subscription.plan.wireName ?? 'unknown');
@@ -214,10 +271,32 @@ class FreemiumSwitchHandler {
         if (!context.mounted) return;
         await showPlansSheetPrompt(context, source: source, trackOpen: false);
       case FreeCapChoice.transcribeOnPhone:
-        await routeToPage(context, const TranscriptionSettingsPage(choosePhone: true));
-        // The reader's own choice answers Home's plan-choice row for good.
-        if (PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil())) await PlanChoice.markMade();
+        await choosePhone(context);
     }
+  }
+
+  /// The balance sheet wherever today's free-cap sheet would open. It counts the reader's choice as
+  /// that sheet does, so both arms read the same.
+  static Future<void> _showBalanceSheet(BuildContext context, {required String source}) async {
+    final choice = await openHomeBalanceSheet(context, source: source);
+    const TypedEvents().emit(FreeCapSheetChoice(
+      choice: switch (choice) {
+        HomeBalanceChoice.startTrial || HomeBalanceChoice.upgrade => FreeCapSheetChoiceChoice.upgrade,
+        HomeBalanceChoice.transcribeOnPhone => FreeCapSheetChoiceChoice.transcribeOnPhone,
+        null => FreeCapSheetChoiceChoice.dismissed,
+      },
+    ));
+    if (choice == HomeBalanceChoice.transcribeOnPhone && context.mounted) await choosePhone(context);
+  }
+
+  /// "Transcribe on this phone", from either limit sheet.
+  static Future<void> choosePhone(BuildContext context) async {
+    // Already transcribing here after the automatic switch: nothing left to set up.
+    if (!PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil())) {
+      await routeToPage(context, const TranscriptionSettingsPage(choosePhone: true));
+    }
+    // The reader's own choice answers Home's plan-choice row for good.
+    if (PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil())) await PlanChoice.markMade();
   }
 
   /// Home's plan-choice row: the free-cap sheet (Omi Pro first, this phone second) whenever the phone
@@ -342,6 +421,7 @@ class FreemiumSwitchHandler {
   void dispose() {
     _freemiumService.onAutoSwitch = null;
     _queue.remove(kFreemiumPlansPromptId);
+    _queue.remove(kFreeLimitPromptId);
   }
 
   /// Reset for new session (call when recording starts)

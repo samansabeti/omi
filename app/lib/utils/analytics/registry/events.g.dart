@@ -2849,7 +2849,9 @@ enum PaywallOpenedSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  homeBalance("home_balance"),
+  freeLimitPush("free_limit_push");
   const PaywallOpenedSource(this.wireName);
   final String wireName;
 }
@@ -2943,7 +2945,9 @@ enum UpgradePlanSelectedSource {
   heldRecording("held_recording"),
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
-  heldAudio("held_audio");
+  heldAudio("held_audio"),
+  homeBalance("home_balance"),
+  freeLimitPush("free_limit_push");
   const UpgradePlanSelectedSource(this.wireName);
   final String wireName;
 }
@@ -3015,7 +3019,9 @@ enum CheckoutOpenedSource {
   freeMinutesWarning("free_minutes_warning"),
   settings("settings"),
   mobileChat("mobile_chat"),
-  onDeviceOverflow("on_device_overflow");
+  onDeviceOverflow("on_device_overflow"),
+  homeBalance("home_balance"),
+  freeLimitPush("free_limit_push");
   const CheckoutOpenedSource(this.wireName);
   final String wireName;
 }
@@ -3589,7 +3595,9 @@ enum PaywallVariantShownSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  homeBalance("home_balance"),
+  freeLimitPush("free_limit_push");
   const PaywallVariantShownSource(this.wireName);
   final String wireName;
 }
@@ -4235,6 +4243,51 @@ final class PlanMinutesWarningDismissed extends RegisteredEvent {
   String get wireName => "Plan Minutes Warning Dismissed";
   @override
   Map<String, Object> get properties => {"threshold": threshold};
+}
+
+enum PlanBalanceCardShownState {
+  available("available"),
+  low("low"),
+  usedUp("used_up");
+  const PlanBalanceCardShownState(this.wireName);
+  final String wireName;
+}
+
+final class PlanBalanceCardShown extends RegisteredEvent {
+  const PlanBalanceCardShown({required this.state, required this.remainingMinutes});
+  final PlanBalanceCardShownState state;
+  final int remainingMinutes;
+  @override
+  String get wireName => "Plan Balance Card Shown";
+  @override
+  Map<String, Object> get properties => {"state": state.wireName, "remaining_minutes": remainingMinutes};
+}
+
+enum PlanBalanceSheetChoiceChoice {
+  startTrial("start_trial"),
+  upgrade("upgrade"),
+  transcribeOnPhone("transcribe_on_phone"),
+  dismissed("dismissed");
+  const PlanBalanceSheetChoiceChoice(this.wireName);
+  final String wireName;
+}
+
+enum PlanBalanceSheetChoiceState {
+  available("available"),
+  low("low"),
+  usedUp("used_up");
+  const PlanBalanceSheetChoiceState(this.wireName);
+  final String wireName;
+}
+
+final class PlanBalanceSheetChoice extends RegisteredEvent {
+  const PlanBalanceSheetChoice({required this.choice, required this.state});
+  final PlanBalanceSheetChoiceChoice choice;
+  final PlanBalanceSheetChoiceState state;
+  @override
+  String get wireName => "Plan Balance Sheet Choice";
+  @override
+  Map<String, Object> get properties => {"choice": choice.wireName, "state": state.wireName};
 }
 
 final class MobileDeviceHealthDailyRingRead extends RegisteredEvent {
