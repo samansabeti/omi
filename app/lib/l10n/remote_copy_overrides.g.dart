@@ -1808,6 +1808,17 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'freeCapProUnlimited',
     'freeCapProWaiting',
     'freeForEveryone',
+    'freeLimitExampleFirstLine',
+    'freeLimitExampleFirstName',
+    'freeLimitExamplePhoneLine',
+    'freeLimitExampleSecondLine',
+    'freeLimitExampleSecondName',
+    'freeLimitKeepGoing',
+    'freeLimitPhoneDetail',
+    'freeLimitProDetail',
+    'freeLimitThisMonth',
+    'freeLimitWaitDetail',
+    'freeLimitWithoutIt',
     'freePlan',
     'freePlanPhoneOnlyDesc',
     'freemiumLimitsIntro',
@@ -4815,6 +4826,10 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'firmwareUpdateAvailableDescription': ['version'],
     'firmwareUpdateNotInstalledCv1Message': ['version'],
     'firmwareUpdateNotInstalledMessage': ['version'],
+    'freeLimitDaysFree': ['days'],
+    'freeLimitStartTrial': ['days'],
+    'freeLimitThenPrice': ['price'],
+    'freeLimitUsed': ['used', 'limit'],
     'freeMinutesResets': ['date'],
     'gattError': ['code'],
     'generatedBy': ['appName'],
@@ -12817,6 +12832,66 @@ mixin RemoteCopyOverrides on AppLocalizations {
 
   @override
   String get freeForEveryone => RemoteCopy.active?.text('freeForEveryone', localeName) ?? super.freeForEveryone;
+
+  @override
+  String freeLimitDaysFree(int days) =>
+      RemoteCopy.active?.format('freeLimitDaysFree', localeName, [days]) ?? super.freeLimitDaysFree(days);
+
+  @override
+  String get freeLimitExampleFirstLine =>
+      RemoteCopy.active?.text('freeLimitExampleFirstLine', localeName) ?? super.freeLimitExampleFirstLine;
+
+  @override
+  String get freeLimitExampleFirstName =>
+      RemoteCopy.active?.text('freeLimitExampleFirstName', localeName) ?? super.freeLimitExampleFirstName;
+
+  @override
+  String get freeLimitExamplePhoneLine =>
+      RemoteCopy.active?.text('freeLimitExamplePhoneLine', localeName) ?? super.freeLimitExamplePhoneLine;
+
+  @override
+  String get freeLimitExampleSecondLine =>
+      RemoteCopy.active?.text('freeLimitExampleSecondLine', localeName) ?? super.freeLimitExampleSecondLine;
+
+  @override
+  String get freeLimitExampleSecondName =>
+      RemoteCopy.active?.text('freeLimitExampleSecondName', localeName) ?? super.freeLimitExampleSecondName;
+
+  @override
+  String get freeLimitKeepGoing =>
+      RemoteCopy.active?.text('freeLimitKeepGoing', localeName) ?? super.freeLimitKeepGoing;
+
+  @override
+  String get freeLimitPhoneDetail =>
+      RemoteCopy.active?.text('freeLimitPhoneDetail', localeName) ?? super.freeLimitPhoneDetail;
+
+  @override
+  String get freeLimitProDetail =>
+      RemoteCopy.active?.text('freeLimitProDetail', localeName) ?? super.freeLimitProDetail;
+
+  @override
+  String freeLimitStartTrial(int days) =>
+      RemoteCopy.active?.format('freeLimitStartTrial', localeName, [days]) ?? super.freeLimitStartTrial(days);
+
+  @override
+  String freeLimitThenPrice(String price) =>
+      RemoteCopy.active?.format('freeLimitThenPrice', localeName, [price]) ?? super.freeLimitThenPrice(price);
+
+  @override
+  String get freeLimitThisMonth =>
+      RemoteCopy.active?.text('freeLimitThisMonth', localeName) ?? super.freeLimitThisMonth;
+
+  @override
+  String freeLimitUsed(int used, int limit) =>
+      RemoteCopy.active?.format('freeLimitUsed', localeName, [used, limit]) ?? super.freeLimitUsed(used, limit);
+
+  @override
+  String get freeLimitWaitDetail =>
+      RemoteCopy.active?.text('freeLimitWaitDetail', localeName) ?? super.freeLimitWaitDetail;
+
+  @override
+  String get freeLimitWithoutIt =>
+      RemoteCopy.active?.text('freeLimitWithoutIt', localeName) ?? super.freeLimitWithoutIt;
 
   @override
   String freeMinutesResets(String date) =>

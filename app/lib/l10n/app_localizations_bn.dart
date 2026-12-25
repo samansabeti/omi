@@ -15334,6 +15334,59 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used ঘণ্টার মধ্যে $limit ঘণ্টা ব্যবহৃত';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'এই মাসে';
+
+  @override
+  String get freeLimitKeepGoing => 'Omi Pro দিয়ে ট্রান্সক্রিপশন চালিয়ে যান';
+
+  @override
+  String get freeLimitProDetail => 'কে কী বলেছে তা জানে। বেশি শব্দ ধরে।';
+
+  @override
+  String get freeLimitPhoneDetail => 'কণ্ঠ আলাদা করতে পারে না। বেশি শব্দ বাদ পড়ে।';
+
+  @override
+  String get freeLimitWithoutIt => 'এটি ছাড়া';
+
+  @override
+  String get freeLimitWaitDetail => 'আপগ্রেড না করা পর্যন্ত নতুন রেকর্ডিং অপেক্ষা করবে।';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days দিন বিনামূল্যে';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'তারপর $price।';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'আপনার $days দিনের ফ্রি ট্রায়াল শুরু করুন';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'আপনার বিনামূল্যের ক্লাউড ট্রান্সক্রিপশন সাময়িকভাবে বন্ধ আছে।';
 
   @override

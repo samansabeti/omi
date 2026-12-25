@@ -173,4 +173,102 @@ void main() {
     });
     expect((result as ApiSuccess<List<GeneratedExperimentAssignment>>).data.single.arm, 'test');
   });
+
+  group('an experiment joined at a moment', () {
+    const later = 'at-the-limit';
+    void configureLater({List<String> keys = const []}) => experiments.debugConfigure(
+          keys: keys,
+          joinedLater: const [later],
+          session: () => session,
+          fetch: (keys) {
+            asked.add(keys);
+            return answer();
+          },
+          sessionChanges: () => sessionChanges.stream,
+          now: () => now,
+        );
+    String laterArm() => experiments.arm(later, fallback: 'control', known: arms);
+    ApiResult<List<GeneratedExperimentAssignment>> laterServed(String arm) =>
+        ApiSuccess([GeneratedExperimentAssignment(arm: arm, key: later)]);
+
+    setUp(() {
+      answer = () async => laterServed('test');
+      configureLater();
+    });
+
+    test('is not asked for when the app opens', () async {
+      laterArm();
+      await pumpEventQueue();
+      expect(asked, isEmpty);
+      configureLater(keys: const [key]);
+      laterArm();
+      await pumpEventQueue();
+      expect(asked, [
+        [key]
+      ]);
+    });
+
+    test('is asked for once at that moment, then refreshed with the others', () async {
+      answer = () async => served('test');
+      configureLater(keys: const [key]);
+      laterArm();
+      await pumpEventQueue();
+      answer = () async => laterServed('test');
+      expect(await experiments.join(later), isTrue);
+      expect(laterArm(), 'test');
+      expect(await experiments.join(later), isTrue);
+      expect(asked, [
+        [key],
+        [key, later]
+      ]);
+      now = now.add(ServerExperiments.refreshEvery);
+      laterArm();
+      await pumpEventQueue();
+      expect(asked, hasLength(3));
+      expect(asked.last, [key, later]);
+    });
+
+    test('a kept arm answers after a restart, also offline', () async {
+      await experiments.join(later);
+      configureLater();
+      asked.clear();
+      answer = () async => throw StateError('offline');
+      expect(await experiments.join(later), isTrue);
+      expect(laterArm(), 'test');
+      expect(asked, hasLength(1), reason: 'the ordinary refresh of a kept arm');
+    });
+
+    test('an account outside it is settled by the answer and not asked for again', () async {
+      answer = () async => const ApiSuccess([]);
+      expect(await experiments.join(later), isTrue);
+      expect(await experiments.join(later), isTrue);
+      expect(laterArm(), 'control');
+      expect(asked, hasLength(1));
+    });
+
+    test('a failed request is retried after a minute, not on every call', () async {
+      answer = () async => throw StateError('offline');
+      expect(await experiments.join(later), isFalse);
+      expect(await experiments.join(later), isFalse);
+      expect(asked, hasLength(1));
+      now = now.add(const Duration(minutes: 1));
+      answer = () async => laterServed('test');
+      expect(await experiments.join(later), isTrue);
+      expect(asked, hasLength(2));
+    });
+
+    test('signed out and unknown keys join nothing, and an arm stays with its account', () async {
+      expect(await experiments.join('other'), isFalse);
+      session = null;
+      expect(await experiments.join(later), isFalse);
+      expect(asked, isEmpty);
+      session = const AuthSessionSnapshot(ownerUid: 'a', generation: 1);
+      await experiments.join(later);
+      expect(laterArm(), 'test');
+      session = const AuthSessionSnapshot(ownerUid: 'b', generation: 2);
+      expect(laterArm(), 'control');
+      await pumpEventQueue();
+      expect(asked, hasLength(1));
+    });
+  });
 }

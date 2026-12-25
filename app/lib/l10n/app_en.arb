@@ -18810,6 +18810,94 @@
             }
         }
     },
+    "freeLimitUsed": "{used}h of {limit}h used",
+    "@freeLimitUsed": {
+        "description": "Free limit sheet (free-limit-sheet test). Bold start of the header, e.g. \"5h of 5h used\". Hours of cloud transcription.",
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "limit": {
+                "type": "int"
+            }
+        }
+    },
+    "freeLimitThisMonth": "this month",
+    "@freeLimitThisMonth": {
+        "description": "Free limit sheet (free-limit-sheet test). Follows \"5h of 5h used\" on the same line."
+    },
+    "freeLimitKeepGoing": "Keep transcribing with Omi Pro",
+    "@freeLimitKeepGoing": {
+        "description": "Free limit sheet (free-limit-sheet test). Title when only Omi Pro is offered. Also a Home row."
+    },
+    "freeLimitProDetail": "Knows who said what. Catches more words.",
+    "@freeLimitProDetail": {
+        "description": "Free limit sheet (free-limit-sheet test). Under Omi Pro."
+    },
+    "freeLimitPhoneDetail": "Can’t tell voices apart. Misses more words.",
+    "@freeLimitPhoneDetail": {
+        "description": "Free limit sheet (free-limit-sheet test). Under This phone."
+    },
+    "freeLimitWithoutIt": "Without it",
+    "@freeLimitWithoutIt": {
+        "description": "Free limit sheet (free-limit-sheet test). Heading of what happens without Omi Pro."
+    },
+    "freeLimitWaitDetail": "New recordings wait until you upgrade.",
+    "@freeLimitWaitDetail": {
+        "description": "Free limit sheet (free-limit-sheet test). Under Without it. Also a Home row."
+    },
+    "freeLimitDaysFree": "{days} days free",
+    "@freeLimitDaysFree": {
+        "description": "Free limit sheet (free-limit-sheet test). Pill on Omi Pro.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "freeLimitThenPrice": "Then {price}.",
+    "@freeLimitThenPrice": {
+        "description": "Free limit sheet (free-limit-sheet test). Price after the trial, e.g. \"Then US$269.91/year.\" Followed by \"Cancel anytime.\"",
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "freeLimitStartTrial": "Start my {days}-day free trial",
+    "@freeLimitStartTrial": {
+        "description": "Free limit sheet (free-limit-sheet test). Primary button.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "freeLimitExampleFirstName": "Maya",
+    "@freeLimitExampleFirstName": {
+        "description": "Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "freeLimitExampleFirstLine": "Let’s ship the beta on Friday.",
+    "@freeLimitExampleFirstLine": {
+        "description": "Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "freeLimitExampleSecondName": "Leo",
+    "@freeLimitExampleSecondName": {
+        "description": "Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "freeLimitExampleSecondLine": "I’ll have the fixes in by Thursday.",
+    "@freeLimitExampleSecondLine": {
+        "description": "Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.",
+        "allowEnglishFallback": true
+    },
+    "freeLimitExamplePhoneLine": "let’s ship the better on Friday I’ll have the fix is in by Thursday",
+    "@freeLimitExamplePhoneLine": {
+        "description": "Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.",
+        "allowEnglishFallback": true
+    },
     "freeCapBody": "Your free cloud transcription has paused.",
     "@freeCapBody": {
         "description": "Explain that free cloud transcription has paused. Do not imply recording is active."

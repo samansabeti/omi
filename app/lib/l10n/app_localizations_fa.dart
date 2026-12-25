@@ -15336,6 +15336,59 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used ساعت از $limit ساعت استفاده شده';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'این ماه';
+
+  @override
+  String get freeLimitKeepGoing => 'رونویسی را با Omi Pro ادامه دهید';
+
+  @override
+  String get freeLimitProDetail => 'می‌داند چه کسی چه گفت. کلمات بیشتری را ثبت می‌کند.';
+
+  @override
+  String get freeLimitPhoneDetail => 'صداها را از هم تشخیص نمی‌دهد. کلمات بیشتری را از دست می‌دهد.';
+
+  @override
+  String get freeLimitWithoutIt => 'بدون آن';
+
+  @override
+  String get freeLimitWaitDetail => 'ضبط‌های جدید تا زمان ارتقا منتظر می‌مانند.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days روز رایگان';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'سپس $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'آزمایش رایگان $days روزه را شروع کنید';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'رونویسی رایگان شما در فضای ابری موقتاً متوقف شده است.';
 
   @override

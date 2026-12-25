@@ -41,6 +41,7 @@ from routers.listen.local_preview import renew_local_preview, restore_non_previe
 from utils.observability.background_transport import record_teardown as record_background_transport_teardown
 from utils.async_tasks import WebSocketTaskSupervisor, drain_tasks, wait_for_event
 from utils.byok import get_byok_keys
+from utils import free_limit_push
 from utils.client_device import resolve_client_device_from_headers
 from utils.journey_metrics_contract import resolve_client_kind_from_headers
 from config.listen_finalization import pushd_endpoint, pushd_mirror_endpoint
@@ -951,6 +952,7 @@ class ListenSessionRuntime:
         self.user_has_credits = remaining is None or remaining > 0
         if self.user_has_credits and (remaining is None or remaining > FREEMIUM_THRESHOLD_SECONDS):
             self.state.freemium_threshold_sent = False
+        await self._notify_free_limit(subscription, remaining)
         if not subscription or subscription.plan == PlanType.basic:
             last_words = self.state.last_transcript_time or self.state.first_audio_byte_timestamp
             if (
@@ -962,6 +964,27 @@ class ListenSessionRuntime:
                     await send_silent_user_notification(self.request.uid)
                 except Exception as error:
                     logger.error('Silent-user notification refresh failed type=%s', type(error).__name__)
+
+    async def _notify_free_limit(self, subscription: Any, remaining: Optional[float]) -> None:
+        """Free minutes just ran out on this recording: the push of the free-limit-sheet test."""
+        if remaining is None or remaining > 0 or self.state.free_limit_push_settled:
+            return
+        if not subscription or subscription.plan != PlanType.basic or getattr(self, 'use_custom_stt', False):
+            return
+        now = time.time()
+        if now - self.state.free_limit_push_asked_ts < free_limit_push.RETRY_SECONDS or not free_limit_push.enabled():
+            return
+        self.state.free_limit_push_asked_ts = now
+        headers = self.request.websocket.headers
+        try:
+            self.state.free_limit_push_settled = await self.persistence.call(
+                free_limit_push.notify_free_limit,
+                self.request.uid,
+                platform=(headers.get('x-app-platform') or '').strip().lower() or None,
+                build=headers.get('x-app-build'),
+            )
+        except Exception as error:
+            logger.error('Free-limit push failed type=%s', type(error).__name__)
 
     async def _flush_usage(self, *, final: bool) -> int:
         scope = getattr(self, 'allowance_operation', None)

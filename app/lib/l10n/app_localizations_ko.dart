@@ -15121,6 +15121,59 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used시간 중 $limit시간 사용';
+  }
+
+  @override
+  String get freeLimitThisMonth => '이번 달';
+
+  @override
+  String get freeLimitKeepGoing => 'Omi Pro로 전사 이어가기';
+
+  @override
+  String get freeLimitProDetail => '누가 무슨 말을 했는지 알아요. 더 많은 단어를 잡아내요.';
+
+  @override
+  String get freeLimitPhoneDetail => '목소리를 구분하지 못해요. 놓치는 단어가 더 많아요.';
+
+  @override
+  String get freeLimitWithoutIt => 'Omi Pro 없이';
+
+  @override
+  String get freeLimitWaitDetail => '새 녹음은 업그레이드할 때까지 대기해요.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days일 무료';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return '이후 $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return '$days일 무료 체험 시작하기';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => '무료 클라우드 전사가 일시 중지되었습니다.';
 
   @override

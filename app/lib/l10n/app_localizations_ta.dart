@@ -15444,6 +15444,59 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used மணிநேரத்தில் $limit மணிநேரம் பயன்படுத்தப்பட்டது';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'இந்த மாதம்';
+
+  @override
+  String get freeLimitKeepGoing => 'Omi Pro உடன் எழுத்துப்படியைத் தொடருங்கள்';
+
+  @override
+  String get freeLimitProDetail => 'யார் என்ன சொன்னார்கள் என்று தெரியும். அதிக சொற்களைப் பிடிக்கும்.';
+
+  @override
+  String get freeLimitPhoneDetail => 'குரல்களை வேறுபடுத்த முடியாது. அதிக சொற்களைத் தவறவிடும்.';
+
+  @override
+  String get freeLimitWithoutIt => 'இது இல்லாமல்';
+
+  @override
+  String get freeLimitWaitDetail => 'நீங்கள் மேம்படுத்தும் வரை புதிய பதிவுகள் காத்திருக்கும்.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days நாட்கள் இலவசம்';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'பிறகு $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return '$days நாள் இலவச சோதனையைத் தொடங்குங்கள்';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'உங்கள் இலவசக் கிளவுட் எழுத்துப்படி தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.';
 
   @override

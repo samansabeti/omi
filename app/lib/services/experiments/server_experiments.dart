@@ -10,6 +10,7 @@ import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/schema/gen/experiments_wire.g.dart' show GeneratedExperimentAssignment;
 import 'package:omi/services/auth/auth_token_result.dart' show AuthSessionSnapshot;
 import 'package:omi/services/auth_service.dart';
+import 'package:omi/services/experiments/free_limit_sheet_experiment.dart';
 
 /// One assigned arm: its name and the values the server sent with it (empty when it sent none).
 /// Read through [ServerExperiments.arm] and [ServerExperiments.value].
@@ -32,7 +33,14 @@ final class ServerExperiments {
   /// cannot show an experiment never joins it. Add the key in the change that adds its reader.
   static const List<String> shown = [];
 
+  /// Experiments an account joins at a moment, not when it opens the app: asked for only after
+  /// [join]. Asking for one earlier would enrol every account that opens the app.
+  static const List<String> joinedLater = [FreeLimitSheetExperiment.enabledFlag];
+
   static const refreshEvery = Duration(minutes: 15);
+
+  /// How soon [join] asks again after a request that failed.
+  static const _joinRetry = Duration(minutes: 1);
   static const _storeKey = 'server_experiments.v1';
   static const _debugKeys = String.fromEnvironment('OMI_DEBUG_EXPERIMENT_KEYS');
 
@@ -42,12 +50,17 @@ final class ServerExperiments {
   AuthSessionSnapshot? _askedFor;
   DateTime? _askedAt;
   AuthSessionSnapshot? _inFlightFor;
+  Future<void>? _request;
+  final Set<String> _joined = {};
+  final Set<String> _answered = {};
+  DateTime? _joinAskedAt;
 
   List<String> _keys = [
     ...shown,
     // Development builds only: `--dart-define=OMI_DEBUG_EXPERIMENT_KEYS=a,b` asks for test keys.
     if (!kReleaseMode && _debugKeys.isNotEmpty) ..._debugKeys.split(','),
   ];
+  List<String> _joinedLater = joinedLater;
   AuthSessionSnapshot? Function() _capture = _authSession;
   bool Function(AuthSessionSnapshot session) _isCurrent = _authSessionCurrent;
   Future<ApiResult<List<GeneratedExperimentAssignment>>> Function(List<String> keys) _fetch = _fetchArms;
@@ -75,7 +88,7 @@ final class ServerExperiments {
   /// running. Called when the app starts, when it returns to the foreground, on sign-in and by
   /// every read, so an account joins when it opens the app, not when one screen is drawn.
   void refreshIfDue() {
-    if (_keys.isEmpty) return;
+    if (_keys.isEmpty && _joinedLater.isEmpty) return;
     _sessionEvents ??= _sessionChanges().listen((_) {
       _retire();
       refreshIfDue();
@@ -87,10 +100,40 @@ final class ServerExperiments {
     final now = _now();
     final askedAt = _askedAt;
     if (_same(_askedFor, session) && askedAt != null && now.difference(askedAt) < refreshEvery) return;
+    _start(session);
+  }
+
+  /// The account reached the moment of [key], one of [joinedLater]: asks the server for its arm,
+  /// which enrols it. True once the server has answered, also when the account is not in the
+  /// experiment, so [arm] can be trusted; false when signed out or the request failed. An arm kept
+  /// from an earlier answer needs no request.
+  Future<bool> join(String key) async {
+    if (!_joinedLater.contains(key)) return false;
+    refreshIfDue();
+    while (_request != null) {
+      await _request;
+    }
+    final session = _capture();
+    if (session == null || !_same(_askedFor, session)) return false;
+    _joined.add(key);
+    if (_arms.value.containsKey(key) || _answered.contains(key)) return true;
+    final last = _joinAskedAt;
+    final now = _now();
+    if (last != null && now.difference(last) < _joinRetry) return false;
+    _joinAskedAt = now;
+    await _start(session);
+    return _answered.contains(key);
+  }
+
+  Future<void> _start(AuthSessionSnapshot session) {
     _askedFor = session;
-    _askedAt = now;
+    _askedAt = _now();
     _inFlightFor = session;
-    unawaited(_ask(session));
+    late final Future<void> request;
+    request = _ask(session).whenComplete(() {
+      if (identical(_request, request)) _request = null;
+    });
+    return _request = request;
   }
 
   Future<void> _ask(AuthSessionSnapshot session) async {
@@ -98,11 +141,17 @@ final class ServerExperiments {
       final kept = await _readKept(session.ownerUid);
       if (!_same(_inFlightFor, session)) return;
       _owner = session.ownerUid;
+      _joined.addAll(kept.keys.where(_joinedLater.contains));
       _arms.value = kept;
+    }
+    final keys = [..._keys, ..._joined];
+    if (keys.isEmpty) {
+      _inFlightFor = null;
+      return;
     }
     ApiResult<List<GeneratedExperimentAssignment>>? result;
     try {
-      result = await _fetch(_keys);
+      result = await _fetch(keys);
     } catch (_) {}
     // Retired or replaced while waiting, or the session ended: the answer is not this session's.
     if (!_same(_inFlightFor, session)) return;
@@ -112,9 +161,10 @@ final class ServerExperiments {
     if (result case ApiSuccess(:final data)) {
       final arms = <String, ServerArm>{
         for (final row in data)
-          if (_keys.contains(row.key)) row.key: (arm: row.arm, payload: _payload(row.payloadJson)),
+          if (keys.contains(row.key)) row.key: (arm: row.arm, payload: _payload(row.payloadJson)),
       };
       _arms.value = Map.unmodifiable(arms);
+      _answered.addAll(keys);
       await _keep(session.ownerUid, arms);
     }
   }
@@ -125,6 +175,10 @@ final class ServerExperiments {
     _askedFor = null;
     _askedAt = null;
     _inFlightFor = null;
+    _request = null;
+    _joined.clear();
+    _answered.clear();
+    _joinAskedAt = null;
     _arms.value = const {};
   }
 
@@ -145,7 +199,10 @@ final class ServerExperiments {
       if (kept is! Map || kept['uid'] != uid || kept['arms'] is! Map) return const {};
       return Map.unmodifiable({
         for (final MapEntry(:key, :value) in (kept['arms'] as Map).entries)
-          if (key is String && _keys.contains(key) && value is Map && value['arm'] is String)
+          if (key is String &&
+              (_keys.contains(key) || _joinedLater.contains(key)) &&
+              value is Map &&
+              value['arm'] is String)
             key: (arm: value['arm'] as String, payload: _payload(value['payload'] as String?)),
       });
     } catch (_) {
@@ -200,6 +257,7 @@ final class ServerExperiments {
   @visibleForTesting
   void debugConfigure({
     required List<String> keys,
+    List<String> joinedLater = const [],
     required AuthSessionSnapshot? Function() session,
     required Future<ApiResult<List<GeneratedExperimentAssignment>>> Function(List<String> keys) fetch,
     bool Function(AuthSessionSnapshot session)? isCurrent,
@@ -210,6 +268,7 @@ final class ServerExperiments {
     _sessionEvents = null;
     _retire();
     _keys = keys;
+    _joinedLater = joinedLater;
     _capture = session;
     _isCurrent = isCurrent ?? (_) => true;
     _fetch = fetch;

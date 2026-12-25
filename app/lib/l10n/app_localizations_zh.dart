@@ -15090,6 +15090,59 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '已用 $used 小时，共 $limit 小时';
+  }
+
+  @override
+  String get freeLimitThisMonth => '本月';
+
+  @override
+  String get freeLimitKeepGoing => '使用 Omi Pro 继续转录';
+
+  @override
+  String get freeLimitProDetail => '知道谁说了什么。识别更多词语。';
+
+  @override
+  String get freeLimitPhoneDetail => '无法区分说话人。漏掉更多词语。';
+
+  @override
+  String get freeLimitWithoutIt => '不使用 Omi Pro';
+
+  @override
+  String get freeLimitWaitDetail => '新录音会等待，直到你升级。';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days 天免费';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return '之后 $price。';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return '开始 $days 天免费试用';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => '免费云端转录已暂停。';
 
   @override

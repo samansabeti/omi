@@ -156,6 +156,9 @@ class ListenSessionState:
     last_transcript_time: Optional[float] = None
     current_conversation_id: Optional[str] = None
     freemium_threshold_sent: bool = False
+    # Free-limit push (utils/free_limit_push.py): settled for this session, and when it last asked.
+    free_limit_push_settled: bool = False
+    free_limit_push_asked_ts: float = 0.0
     remaining_seconds_cache: Optional[int] = None
     remaining_seconds_cache_ts: float = 0.0
     remaining_seconds_cache_initialized: bool = False

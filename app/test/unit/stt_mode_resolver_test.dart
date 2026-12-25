@@ -262,6 +262,37 @@ void main() {
 
     final atCap = _allowance('on_device', reason: 'plan_allowance_exhausted');
 
+    test('the limit sheet arm without the phone keeps the recording on the server', () async {
+      final asked = <int>[];
+      Future<SttModeDecision> decide(TranscriptionAllowanceSnapshot allowance,
+              {required bool phone, CustomSttConfig? persisted}) =>
+          SttModeResolver(
+            flagReader: () => true,
+            killSwitchReader: () async => false,
+            allowanceReader: () => allowance,
+            readinessReader: ({String? language}) async => FreemiumReadiness.ready,
+            onDeviceConfigBuilder: _onDevice,
+            phoneTakesOverReader: () async {
+              asked.add(1);
+              return phone;
+            },
+          ).decide(persistedCustomStt: persisted ?? _default, codec: BleAudioCodec.opus);
+
+      final waits = await decide(atCap, phone: false);
+      expect(waits.path, SttResolvedPath.managed);
+      expect(waits.reason, SttModeResolver.reasonWaitsForPro);
+      expect(waits.blockSocket, isFalse);
+      expect(PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil()), isFalse);
+      expect((await decide(atCap, phone: true)).path, SttResolvedPath.onDevice);
+      expect(asked, hasLength(2));
+
+      // Only at the limit, and never over a Custom STT the reader set up.
+      await decide(_allowance('managed', reason: 'plan_within_allowance'), phone: false);
+      final custom = await decide(atCap, phone: false, persisted: _custom);
+      expect(custom.reason, isNot(SttModeResolver.reasonWaitsForPro));
+      expect(asked, hasLength(2));
+    });
+
     test('the local flag defaults on', () {
       expect(FreeTierOnDeviceSttFlag.isEnabled(environment: const {}), isTrue);
     });

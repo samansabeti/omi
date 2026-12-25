@@ -15415,6 +15415,59 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used h de $limit h utilitzades';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'aquest mes';
+
+  @override
+  String get freeLimitKeepGoing => 'Continua transcrivint amb Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'Sap qui ha dit què. Capta més paraules.';
+
+  @override
+  String get freeLimitPhoneDetail => 'No distingeix les veus. Es perd més paraules.';
+
+  @override
+  String get freeLimitWithoutIt => 'Sense ell';
+
+  @override
+  String get freeLimitWaitDetail => 'Les gravacions noves esperen fins que milloris el pla.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days dies gratis';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Després, $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Comença la prova gratuïta de $days dies';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'La transcripció gratuïta al núvol s’ha posat en pausa.';
 
   @override

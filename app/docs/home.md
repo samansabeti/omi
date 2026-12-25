@@ -54,6 +54,10 @@ offer waits for a later session, except the offer at the cap. A checkout opened 
 reader leaves, or that fails, closes the plans sheet back to Home
 (`PaywallCheckout.singleOfferSources`). At the limit the locked row and the cap offer take over.
 
+Behind the server-assigned `free-limit-sheet` test, a new sheet replaces the cap offer in the same place.
+It waits for the app to be on screen and stays due until seen that month; `/free-limit` opens it from the
+push ([test](../../product/experiments/free-limit-sheet.md)).
+
 ## Rules
 
 - Days are newest first; rows within a day are newest first by start time.

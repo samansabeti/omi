@@ -15335,6 +15335,59 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return 'Kasutatud $used t / $limit t';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'sel kuul';
+
+  @override
+  String get freeLimitKeepGoing => 'Jätka transkribeerimist Omi Proga';
+
+  @override
+  String get freeLimitProDetail => 'Teab, kes mida ütles. Tabab rohkem sõnu.';
+
+  @override
+  String get freeLimitPhoneDetail => 'Ei erista hääli. Jätab rohkem sõnu vahele.';
+
+  @override
+  String get freeLimitWithoutIt => 'Ilma selleta';
+
+  @override
+  String get freeLimitWaitDetail => 'Uued salvestised ootavad, kuni uuendad paketti.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days päeva tasuta';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Seejärel $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Alusta $days-päevast tasuta proovi';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'Tasuta transkribeerimine pilves on peatatud.';
 
   @override

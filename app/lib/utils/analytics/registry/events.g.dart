@@ -2849,7 +2849,8 @@ enum PaywallOpenedSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  freeLimitPush("free_limit_push");
   const PaywallOpenedSource(this.wireName);
   final String wireName;
 }
@@ -2943,7 +2944,8 @@ enum UpgradePlanSelectedSource {
   heldRecording("held_recording"),
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
-  heldAudio("held_audio");
+  heldAudio("held_audio"),
+  freeLimitPush("free_limit_push");
   const UpgradePlanSelectedSource(this.wireName);
   final String wireName;
 }
@@ -3015,7 +3017,8 @@ enum CheckoutOpenedSource {
   freeMinutesWarning("free_minutes_warning"),
   settings("settings"),
   mobileChat("mobile_chat"),
-  onDeviceOverflow("on_device_overflow");
+  onDeviceOverflow("on_device_overflow"),
+  freeLimitPush("free_limit_push");
   const CheckoutOpenedSource(this.wireName);
   final String wireName;
 }
@@ -3589,7 +3592,8 @@ enum PaywallVariantShownSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  freeLimitPush("free_limit_push");
   const PaywallVariantShownSource(this.wireName);
   final String wireName;
 }

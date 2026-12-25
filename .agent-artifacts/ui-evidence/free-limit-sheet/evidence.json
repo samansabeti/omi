@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-ios-two-ways.png",
+      "platform": "mobile-ios",
+      "description": "New sheet with Omi Pro and this phone",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "002-mobile-ios-pro-only.png",
+      "platform": "mobile-ios",
+      "description": "New sheet with Omi Pro only",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "003-mobile-ios-no-trial.png",
+      "platform": "mobile-ios",
+      "description": "New sheet for a reader without a trial left",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-ios-two-ways-dark.png",
+      "platform": "mobile-ios",
+      "description": "New sheet with Omi Pro and this phone, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "005-mobile-ios-pro-only-dark.png",
+      "platform": "mobile-ios",
+      "description": "New sheet with Omi Pro only, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}

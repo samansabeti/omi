@@ -15340,6 +15340,59 @@ class AppLocalizationsNo extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used t av $limit t brukt';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'denne måneden';
+
+  @override
+  String get freeLimitKeepGoing => 'Fortsett å transkribere med Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'Vet hvem som sa hva. Får med seg flere ord.';
+
+  @override
+  String get freeLimitPhoneDetail => 'Skiller ikke stemmer. Går glipp av flere ord.';
+
+  @override
+  String get freeLimitWithoutIt => 'Uten det';
+
+  @override
+  String get freeLimitWaitDetail => 'Nye opptak venter til du oppgraderer.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days dager gratis';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Deretter $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Start din gratis prøveperiode på $days dager';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'Gratis transkribering i skyen er satt på pause.';
 
   @override

@@ -15404,6 +15404,59 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used h din $limit h folosite';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'luna aceasta';
+
+  @override
+  String get freeLimitKeepGoing => 'Continuă transcrierea cu Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'Știe cine ce a spus. Prinde mai multe cuvinte.';
+
+  @override
+  String get freeLimitPhoneDetail => 'Nu deosebește vocile. Pierde mai multe cuvinte.';
+
+  @override
+  String get freeLimitWithoutIt => 'Fără Omi Pro';
+
+  @override
+  String get freeLimitWaitDetail => 'Înregistrările noi așteaptă până faci upgrade.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days zile gratuit';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Apoi $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Începe perioada gratuită de $days zile';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'Transcrierea gratuită în cloud este întreruptă temporar.';
 
   @override

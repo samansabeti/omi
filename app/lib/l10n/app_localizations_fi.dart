@@ -15344,6 +15344,59 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used t / $limit t käytetty';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'tässä kuussa';
+
+  @override
+  String get freeLimitKeepGoing => 'Jatka litterointia Omi Prolla';
+
+  @override
+  String get freeLimitProDetail => 'Tietää, kuka sanoi mitä. Tavoittaa enemmän sanoja.';
+
+  @override
+  String get freeLimitPhoneDetail => 'Ei erota ääniä toisistaan. Missaa enemmän sanoja.';
+
+  @override
+  String get freeLimitWithoutIt => 'Ilman sitä';
+
+  @override
+  String get freeLimitWaitDetail => 'Uudet tallenteet odottavat, kunnes päivität.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days päivää ilmaiseksi';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Sitten $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Aloita $days päivän ilmainen kokeilu';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'Maksuton litterointi pilvessä on tauolla.';
 
   @override

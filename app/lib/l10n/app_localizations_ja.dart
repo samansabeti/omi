@@ -15108,6 +15108,59 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return '$used時間中$limit時間を使用';
+  }
+
+  @override
+  String get freeLimitThisMonth => '今月';
+
+  @override
+  String get freeLimitKeepGoing => 'Omi Proで文字起こしを続ける';
+
+  @override
+  String get freeLimitProDetail => '誰が何を言ったかわかります。より多くの言葉を聞き取ります。';
+
+  @override
+  String get freeLimitPhoneDetail => '声を区別できません。聞き逃す言葉が増えます。';
+
+  @override
+  String get freeLimitWithoutIt => 'Omi Proなし';
+
+  @override
+  String get freeLimitWaitDetail => '新しい録音はアップグレードするまで保留されます。';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days日間無料';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'その後は$price。';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return '$days日間の無料トライアルを始める';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => '無料のクラウド文字起こしは一時停止中です。';
 
   @override

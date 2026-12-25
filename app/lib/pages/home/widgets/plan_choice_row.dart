@@ -14,6 +14,7 @@ import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/services/capture/free_tier_on_device_stt_flag.dart';
 import 'package:omi/services/capture/phone_transcription_choice.dart';
 import 'package:omi/services/capture/stt_mode_resolver.dart';
+import 'package:omi/services/experiments/free_limit_sheet_experiment.dart';
 import 'package:omi/services/experiments/free_tier_on_device_stt_gate.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -128,8 +129,18 @@ class _PlanChoiceRowState extends State<PlanChoiceRow> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final onPhone = widget.choice.kind == PlanChoiceKind.onPhone;
-    final title = onPhone ? l10n.transcribingOnThisPhone : l10n.planChoiceRowTitle;
-    final subtitle = onPhone ? l10n.freeCapPhoneSubtitle : l10n.planChoiceRowSubtitle;
+    // The arm without the phone: its sheet offers Omi Pro only, and recordings wait meanwhile.
+    final proOnly = !onPhone && !widget.choice.trialChargeDeclined && !FreeLimitSheetExperiment.offersPhone;
+    final title = onPhone
+        ? l10n.transcribingOnThisPhone
+        : proOnly
+            ? l10n.freeLimitKeepGoing
+            : l10n.planChoiceRowTitle;
+    final subtitle = onPhone
+        ? l10n.freeCapPhoneSubtitle
+        : proOnly
+            ? l10n.freeLimitWaitDetail
+            : l10n.planChoiceRowSubtitle;
     final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.6;
     return HomeRowShell(
       key: const ValueKey('plan_choice_row'),

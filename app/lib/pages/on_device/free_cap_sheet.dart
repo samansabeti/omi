@@ -80,10 +80,12 @@ Future<FreeCapChoice?> showFreeCapSheet(
 /// routed to Superwall; Google Play: Play's verified trial for the yearly plan); Superwall-routed
 /// readers keep the plain catalog price and `"Upgrade to Omi Pro"` because Superwall's remote
 /// paywall terms are not verified here. Null until those prices have loaded.
+/// [ownCheckout]: the opener starts Omi's checkout itself, so no routed paywall decides the terms.
 typedef FreeCapOffer = ({PaywallPrice price, int? trialDays});
 
 FreeCapOffer? freeCapUpgradeOffer(
   UsageProvider usage, {
+  bool ownCheckout = false,
   @visibleForTesting bool? superwallPlatformSupported,
   @visibleForTesting bool Function(String key)? readSuperwallCached,
   @visibleForTesting ValueListenable<String?>? settledIdentity,
@@ -123,10 +125,9 @@ FreeCapOffer? freeCapUpgradeOffer(
           readCached: readSuperwallCached,
           identity: settledIdentity,
         );
-    trialDays = !routesToSuperwall &&
-            eligible &&
+    trialDays = eligible &&
             price.interval == 'year' &&
-            PaywallExperiment.current.variant == PaywallVariant.trial
+            (ownCheckout || (!routesToSuperwall && PaywallExperiment.current.variant == PaywallVariant.trial))
         ? TrialPaywallPage.trialDays
         : null;
   }

@@ -27021,6 +27021,96 @@ abstract class AppLocalizations {
   /// **'Resets {date}'**
   String freeMinutesResets(String date);
 
+  /// Free limit sheet (free-limit-sheet test). Bold start of the header, e.g. "5h of 5h used". Hours of cloud transcription.
+  ///
+  /// In en, this message translates to:
+  /// **'{used}h of {limit}h used'**
+  String freeLimitUsed(int used, int limit);
+
+  /// Free limit sheet (free-limit-sheet test). Follows "5h of 5h used" on the same line.
+  ///
+  /// In en, this message translates to:
+  /// **'this month'**
+  String get freeLimitThisMonth;
+
+  /// Free limit sheet (free-limit-sheet test). Title when only Omi Pro is offered. Also a Home row.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep transcribing with Omi Pro'**
+  String get freeLimitKeepGoing;
+
+  /// Free limit sheet (free-limit-sheet test). Under Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Knows who said what. Catches more words.'**
+  String get freeLimitProDetail;
+
+  /// Free limit sheet (free-limit-sheet test). Under This phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t tell voices apart. Misses more words.'**
+  String get freeLimitPhoneDetail;
+
+  /// Free limit sheet (free-limit-sheet test). Heading of what happens without Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Without it'**
+  String get freeLimitWithoutIt;
+
+  /// Free limit sheet (free-limit-sheet test). Under Without it. Also a Home row.
+  ///
+  /// In en, this message translates to:
+  /// **'New recordings wait until you upgrade.'**
+  String get freeLimitWaitDetail;
+
+  /// Free limit sheet (free-limit-sheet test). Pill on Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days free'**
+  String freeLimitDaysFree(int days);
+
+  /// Free limit sheet (free-limit-sheet test). Price after the trial, e.g. "Then US$269.91/year." Followed by "Cancel anytime."
+  ///
+  /// In en, this message translates to:
+  /// **'Then {price}.'**
+  String freeLimitThenPrice(String price);
+
+  /// Free limit sheet (free-limit-sheet test). Primary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my {days}-day free trial'**
+  String freeLimitStartTrial(int days);
+
+  /// Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Maya'**
+  String get freeLimitExampleFirstName;
+
+  /// Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s ship the beta on Friday.'**
+  String get freeLimitExampleFirstLine;
+
+  /// Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'Leo'**
+  String get freeLimitExampleSecondName;
+
+  /// Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll have the fixes in by Thursday.'**
+  String get freeLimitExampleSecondLine;
+
+  /// Free limit sheet (free-limit-sheet test). English example conversation, shown to English readers only.
+  ///
+  /// In en, this message translates to:
+  /// **'let’s ship the better on Friday I’ll have the fix is in by Thursday'**
+  String get freeLimitExamplePhoneLine;
+
   /// Explain that free cloud transcription has paused. Do not imply recording is active.
   ///
   /// In en, this message translates to:

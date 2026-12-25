@@ -15270,6 +15270,59 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return 'ใช้ไป $used ชม. จาก $limit ชม.';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'เดือนนี้';
+
+  @override
+  String get freeLimitKeepGoing => 'ถอดเสียงต่อด้วย Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'รู้ว่าใครพูดอะไร จับคำได้มากกว่า';
+
+  @override
+  String get freeLimitPhoneDetail => 'แยกเสียงคนไม่ได้ พลาดคำมากกว่า';
+
+  @override
+  String get freeLimitWithoutIt => 'หากไม่มี Omi Pro';
+
+  @override
+  String get freeLimitWaitDetail => 'การบันทึกใหม่จะรอจนกว่าคุณจะอัปเกรด';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return 'ฟรี $days วัน';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'จากนั้น $price';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'เริ่มทดลองใช้ฟรี $days วัน';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'การถอดเสียงฟรีบนคลาวด์ของคุณหยุดชั่วคราว';
 
   @override

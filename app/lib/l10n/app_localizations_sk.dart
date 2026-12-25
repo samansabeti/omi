@@ -15336,6 +15336,59 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return 'Využité $used h z $limit h';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'tento mesiac';
+
+  @override
+  String get freeLimitKeepGoing => 'Pokračujte v prepise s Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'Vie, kto čo povedal. Zachytí viac slov.';
+
+  @override
+  String get freeLimitPhoneDetail => 'Nerozlíši hlasy. Vynechá viac slov.';
+
+  @override
+  String get freeLimitWithoutIt => 'Bez neho';
+
+  @override
+  String get freeLimitWaitDetail => 'Nové nahrávky čakajú, kým neprejdete na vyšší plán.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days dní zadarmo';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'Potom $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'Začnite skúšobné obdobie $days dní zadarmo';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'Bezplatný prepis v cloude je pozastavený.';
 
   @override

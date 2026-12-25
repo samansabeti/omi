@@ -7,6 +7,7 @@ import 'package:omi/services/capture/free_tier_on_device_stt_flag.dart';
 import 'package:omi/services/capture/on_device_stt_preparer.dart';
 import 'package:omi/services/capture/phone_transcription_choice.dart';
 import 'package:omi/services/capture/transcription_allowance_cache.dart';
+import 'package:omi/services/experiments/free_limit_sheet_experiment.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
@@ -74,6 +75,9 @@ class SttModeResolver {
   static const reasonConfigUnavailable = 'on_device_config_unavailable';
   static const reasonAllowanceUnknown = 'allowance_unknown';
 
+  /// The account's arm of the free-limit sheet test leaves the phone out: the server holds the audio.
+  static const reasonWaitsForPro = 'free_limit_waits_for_pro';
+
   /// Server reasons that mean "the lookup could not be trusted", not "the minutes are spent".
   /// Mirrors backend TRANSCRIPTION_ALLOWANCE_TRANSIENT_REASONS.
   static const transientAllowanceReasons = {'allowance_unavailable', 'usage_invalid'};
@@ -93,6 +97,9 @@ class SttModeResolver {
   /// Persists the automatic switch at the cap as the phone choice and returns the persisted config.
   final Future<CustomSttConfig> Function(CustomSttConfig config) adoptPhoneChoice;
 
+  /// Whether the phone takes over by itself at the cap ([FreeLimitSheetExperiment.phoneTakesOver]).
+  final Future<bool> Function() phoneTakesOverReader;
+
   SttModeResolver({
     bool Function()? flagReader,
     TranscriptionAllowanceSnapshot? Function()? allowanceReader,
@@ -102,10 +109,12 @@ class SttModeResolver {
     void Function({String? language})? prepareOnDevice,
     bool Function()? pinnedReader,
     Future<CustomSttConfig> Function(CustomSttConfig config)? adoptPhoneChoice,
+    Future<bool> Function()? phoneTakesOverReader,
   })  : flagReader = flagReader ?? _defaultFlag,
         pinnedReader = pinnedReader ?? (() => PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil())),
         adoptPhoneChoice =
             adoptPhoneChoice ?? ((config) => PhoneTranscriptionChoice.adopt(config, SharedPreferencesUtil())),
+        phoneTakesOverReader = phoneTakesOverReader ?? FreeLimitSheetExperiment.phoneTakesOver,
         killSwitchReader = killSwitchReader ?? FreeTierOnDeviceSttFlag.killed,
         prepareOnDevice = prepareOnDevice ?? OnDeviceSttPreparer.prepare,
         allowanceReader = allowanceReader ?? _defaultAllowance,
@@ -157,6 +166,9 @@ class SttModeResolver {
     if (pinned && !freeTierOn) persistedCustomStt = CustomSttConfig.defaultConfig;
     final flag = freeTierOn && !persistedCustomStt.isEnabled;
     final allowance = allowanceReader();
+    if (flag && wantsOnDevice(allowance) && !await phoneTakesOverReader()) {
+      return const SttModeDecision(path: SttResolvedPath.managed, reason: reasonWaitsForPro);
+    }
     if ((persistedCustomStt.provider == SttProvider.onDeviceWhisper &&
             !kIsWeb &&
             defaultTargetPlatform == TargetPlatform.iOS) ||

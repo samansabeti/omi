@@ -15253,6 +15253,59 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String freeLimitUsed(int used, int limit) {
+    return 'تم استخدام $used س من $limit س';
+  }
+
+  @override
+  String get freeLimitThisMonth => 'هذا الشهر';
+
+  @override
+  String get freeLimitKeepGoing => 'واصل التفريغ مع Omi Pro';
+
+  @override
+  String get freeLimitProDetail => 'يعرف من قال ماذا. يلتقط كلمات أكثر.';
+
+  @override
+  String get freeLimitPhoneDetail => 'لا يميّز الأصوات. تفوته كلمات أكثر.';
+
+  @override
+  String get freeLimitWithoutIt => 'من دونه';
+
+  @override
+  String get freeLimitWaitDetail => 'التسجيلات الجديدة تنتظر حتى تقوم بالترقية.';
+
+  @override
+  String freeLimitDaysFree(int days) {
+    return '$days أيام مجانًا';
+  }
+
+  @override
+  String freeLimitThenPrice(String price) {
+    return 'ثم $price.';
+  }
+
+  @override
+  String freeLimitStartTrial(int days) {
+    return 'ابدأ تجربتك المجانية لمدة $days أيام';
+  }
+
+  @override
+  String get freeLimitExampleFirstName => 'Maya';
+
+  @override
+  String get freeLimitExampleFirstLine => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get freeLimitExampleSecondName => 'Leo';
+
+  @override
+  String get freeLimitExampleSecondLine => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get freeLimitExamplePhoneLine => 'let’s ship the better on Friday I’ll have the fix is in by Thursday';
+
+  @override
   String get freeCapBody => 'توقف النسخ السحابي المجاني مؤقتًا.';
 
   @override
