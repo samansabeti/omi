@@ -18,7 +18,7 @@ The full-screen "Try free for 7 days" paywall, built with Superwall Framework. I
 | Code | React, TypeScript and plain CSS. No other libraries. Don't rebuild it in the visual editor |
 | Finished screen | [All pictures](../../.agent-artifacts/ui-evidence/superwall-trial-paywall), and [Android](preview/android.png) |
 | Fonts | None bundled. It uses the phone's own font: SF Pro on iOS, Roboto on Android |
-| Images | None. Omi's ring, the demo and the grain are drawn in code |
+| Images | No separate files. Omi's ring and the demo are drawn in code, and the fine grain is a small PNG inside `theme.css` |
 | Reduced motion | Built in. The same code shows the finished screen, still. No separate file |
 | Hidden preload | Handled in `lib/motion.ts`: the first frame holds until Superwall sends `paywall_open` |
 | Prices | No amount is in the code. `lib/offer.ts` reads the `omi_*` values the app already sends |
