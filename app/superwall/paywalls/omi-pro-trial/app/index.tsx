@@ -1,7 +1,9 @@
 import * as React from "react";
-import { useActions, useHaptics, usePurchase, useTranslation, useVariables } from "superwall/hooks";
+import { useActions, useHaptics, useTranslation, useVariables } from "superwall/hooks";
 import { Demo } from "../components/Demo";
+import { Fit } from "../components/Fit";
 import { Ring } from "../components/Ring";
+import { useBuy } from "../lib/buy";
 import { useMotion } from "../lib/motion";
 import { useOffer } from "../lib/offer";
 import { BILLED_LINE } from "../lib/options";
@@ -22,9 +24,9 @@ const MOMENTS = [
 ] as const;
 
 /** The billed line, with the amount in bold when the large version is on. */
-const billed = (line: string, amount: string) => {
+const billed = (line: string, amount: string, large: boolean) => {
   const at = line.indexOf(amount);
-  if (BILLED_LINE !== "large" || at < 0) return line;
+  if (!large || at < 0) return line;
   return (
     <>
       {line.slice(0, at)}
@@ -40,13 +42,14 @@ const enter = (delay: number) => ({ "--d": delay }) as React.CSSProperties;
 export default function Index() {
   const { t } = useTranslation();
   const { close, restore, openUrl } = useActions();
-  const { purchase } = usePurchase();
+  const { buy: checkout, android } = useBuy();
   const { params } = useVariables();
   const haptics = useHaptics();
   const offer = useOffer();
   const motion = useMotion();
-  const stage = useStage();
+  const stage = useStage(android);
   const [picked, setPicked] = React.useState<"yearly" | "monthly">("yearly");
+  const large = BILLED_LINE[android ? "android" : "ios"] === "large";
   const lastBuy = React.useRef(0);
 
   // Every presentation starts on Yearly.
@@ -67,12 +70,17 @@ export default function Index() {
     if (Date.now() - lastBuy.current < 1000) return;
     lastBuy.current = Date.now();
     haptics.medium();
-    void motion.duringCheckout(() => purchase(plan));
+    void motion.duringCheckout(() => checkout(plan), !android);
   };
 
   const link = (run: () => void) => () => {
     haptics.light();
     run();
+  };
+
+  const leave = () => {
+    motion.forgetCheckout();
+    void close();
   };
 
   return (
@@ -104,7 +112,7 @@ export default function Index() {
 
         {/* The app hides the close control for a hard paywall; it only does so at sign-up. */}
         {params.omi_hard === true ? null : (
-          <button type="button" className="ab x in" style={enter(0)} aria-label={t("close")} onClick={link(() => void close())}>
+          <button type="button" className="ab x in" style={enter(0)} aria-label={t("close")} onClick={link(leave)}>
             <span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M2 2 12 12M12 2 2 12" />
@@ -199,23 +207,31 @@ export default function Index() {
           </div>
         ) : null}
 
-        <div className={`ab price up${BILLED_LINE === "large" ? " billed-large" : ""}`} style={enter(460)}>
-          <div className="big">{offer.zero ? t("price.today", { zero: offer.zero }) : t("price.nothing")}</div>
+        <div className={`ab price up${large ? " billed-large" : ""}`} style={enter(460)}>
+          <div className="big">
+            <Fit>{offer.zero ? t("price.today", { zero: offer.zero }) : t("price.nothing")}</Fit>
+          </div>
           {offer.yearly ? (
             <div className="sw oy" aria-hidden={plan !== "yearly"}>
               <p>
-                {t("price.then")} {offer.yearlyPerMonth && offer.monthly ? <s>{offer.monthly}</s> : null}{" "}
-                <b>{offer.yearlyPerMonth ?? offer.yearly}</b>
-                {t(offer.yearlyPerMonth ? "plan.perMonth" : "plan.perYear")}
+                <Fit>
+                  {t("price.then")} {offer.yearlyPerMonth && offer.monthly ? <s>{offer.monthly}</s> : null}{" "}
+                  <b>{offer.yearlyPerMonth ?? offer.yearly}</b>
+                  {t(offer.yearlyPerMonth ? "plan.perMonth" : "plan.perYear")}
+                </Fit>
               </p>
-              <p className="billed">{billed(t("price.yearly", { price: offer.yearly }), offer.yearly)}</p>
+              <p className="billed">
+                <Fit>{billed(t("price.yearly", { price: offer.yearly }), offer.yearly, large)}</Fit>
+              </p>
             </div>
           ) : null}
           {offer.monthly ? (
             <div className="sw om" aria-hidden={plan !== "monthly"}>
               <p>
-                {t("price.then")} <b>{offer.monthly}</b>
-                {t("plan.perMonth")}
+                <Fit>
+                  {t("price.then")} <b>{offer.monthly}</b>
+                  {t("plan.perMonth")}
+                </Fit>
               </p>
               <p className="billed">{t("price.monthly")}</p>
             </div>

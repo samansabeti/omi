@@ -732,8 +732,8 @@ body {
 }
 
 .npw .price {
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   top: calc(620px - var(--lift));
   height: 91px;
   text-align: center;
@@ -745,6 +745,15 @@ body {
   line-height: 46px;
   font-weight: 700;
   letter-spacing: -1.2px;
+}
+
+/* components/Fit.tsx scales it down when a price is too long. */
+.npw .fit {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  transform-origin: left;
+  white-space: nowrap;
 }
 
 .npw .price p {

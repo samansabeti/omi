@@ -7,7 +7,8 @@ The full-screen "Try free for 7 days" paywall, built with Superwall Framework. I
 | Path | What it is |
 |---|---|
 | `paywalls/omi-pro-trial/` | The paywall. `messages/en.ts` holds the copy, `lib/offer.ts` the prices, `lib/motion.ts` the timing |
-| `paywalls/omi-pro-trial/lib/options.ts` | One switch: the size of the billed line |
+| `paywalls/omi-pro-trial/lib/options.ts` | One switch per platform: the size of the billed line |
+| `paywalls/omi-pro-trial-android/` | The Android copy: same screen and source, its own settings. **Ready, not decided** |
 | `editor-backup/background.mp4` | The same motion as a video, for the visual editor. Only needed if the account can't use Framework paywalls |
 
 ## Launch
@@ -18,7 +19,7 @@ Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/
 
 1. `npm ci`, then `npx superwall login`.
 2. `npx superwall dev` opens the preview. Prices are blank until the attributes below are added under Variables.
-3. `npx superwall push -m "Omi Pro trial"`. Choose the iOS app, **58032**. This saves a version and does not change production. Commit the `superwall.lock` it writes.
+3. `npx superwall push --id omi-pro-trial -m "Omi Pro trial"`. `--id` keeps the Android copy out. Choose the iOS app, **58032**. This saves a version and does not change production. Commit the `superwall.lock` it writes.
 4. In the dashboard, open the paywall on a test iPhone and run the phone checks below.
 5. `npx superwall promote --id omi-pro-trial` makes that version the paywall's live one.
 6. Add the audience filters below.
@@ -35,11 +36,34 @@ The app sends Superwall no attribute for either group, so each needs one set on 
 
 ### Larger billed line
 
-Ready if Nik wants US$269.91 easier to see. In `lib/options.ts` set `BILLED_LINE` to `"large"`, then push. The line goes from 14 to 17 px with the amount in black. Nothing else moves. Left is the approved design, right is the option.
+Ready if Nik wants US$269.91 easier to see. In `lib/options.ts` set `ios` or `android` in `BILLED_LINE` to `"large"`, then push. The line goes from 14 to 17 px with the amount in black. Nothing else moves. Left is the approved design, right is the option.
 
 ![Approved, and with the larger billed line](preview/billed-line-approved-and-larger.png)
 
 Roll back: set the variant's share to 0, or `npx superwall promote --id omi-pro-trial --version <n>`. No app release.
+
+## Android: ready, pending a decision
+
+Nothing here is part of the iOS launch. The design is the same; the text is in the phone's own font.
+
+![Android: approved design, larger billed line, prices in rupees](preview/android.png)
+
+| | iOS | Android |
+|---|---|---|
+| Paywall | `omi-pro-trial` | `omi-pro-trial-android` |
+| Superwall app | 58032 | 62018 |
+| Buy buttons | purchase of `omi_pro_yearly`, `omi_pro_monthly` | custom actions `omi_buy_yearly`, `omi_buy_monthly` |
+| Superwall records | who saw which design, and who bought | who saw which design. Buyers are matched through Stripe |
+| Leaving the yearly checkout | shows a monthly offer | that offer is off |
+
+Launch steps, for Omi's side:
+
+1. `npx superwall push --id omi-pro-trial-android -m "Omi Pro trial, Android"`. Choose the Android app, **62018**.
+2. Make a test purchase on a real Android phone, both plans. Check that the close button clears the status bar and the links clear the navigation bar.
+3. `npx superwall promote --id omi-pro-trial-android`.
+4. Turn on the in-app slot (`omi_paywall`) in the Android app, with this design against a copy of today's screen. The copy of today's screen isn't in this package.
+
+Prices are never typed in, so local prices come from Omi's server. A line that is too long for the phone shrinks to fit. Checked on both platforms with all 138 currencies in `backend/config/checkout_currency_format.json`, at realistic or larger amounts: none leaves the screen, and `₹24,993.67` fits at full size.
 
 ## Placements
 
@@ -62,8 +86,8 @@ The app already sends all of these, as placement params and as user attributes. 
 | "Billed yearly at US$269.91" | omi_yearly_price | US$269.91 |
 | "Save 25%" | omi_yearly_saving_percent | 25 |
 | "for 7 days", day labels | omi_trial_days | 7 |
-| Start 7-Day Free Trial, Yearly | purchase of product `omi_pro_yearly` | Omi's Stripe checkout |
-| Start 7-Day Free Trial, Monthly | purchase of product `omi_pro_monthly` | Omi's Stripe checkout |
+| Start 7-Day Free Trial, Yearly | purchase of product `omi_pro_yearly` (Android: action `omi_buy_yearly`) | Omi's Stripe checkout |
+| Start 7-Day Free Trial, Monthly | purchase of product `omi_pro_monthly` (Android: action `omi_buy_monthly`) | Omi's Stripe checkout |
 | Close | Superwall close (hidden if `omi_hard` is true) | |
 | Restore | Superwall restore | Omi's own restore |
 | Terms, Privacy | omi.me/pages/terms-of-service, omi.me/pages/privacy | |

@@ -7,6 +7,9 @@ const CONTENT = 772;
 /** Short phones drop the brand row and the second line of each benefit. */
 const COMPACT_SAVES = 78;
 const MAX_SCALE = 1.3;
+/** Keeps clear of Android's status bar and three-button bar if the app reports no insets. */
+const ANDROID_TOP = 40;
+const ANDROID_BOTTOM = 48;
 
 export type Stage = { compact: boolean; style: React.CSSProperties };
 
@@ -31,7 +34,7 @@ const fit = (width: number, height: number, inset: number, bottom: number): Stag
 };
 
 /** Fits the stage to the screen it is on. Put `probe` on an empty element: it measures the top and bottom insets. */
-export const useStage = () => {
+export const useStage = (android: boolean) => {
   const probe = React.useRef<HTMLDivElement>(null);
   const mark = React.useRef<HTMLDivElement>(null);
   const [stage, setStage] = React.useState<Stage>(() => fit(WIDTH, 874, TOP, 34));
@@ -44,7 +47,14 @@ export const useStage = () => {
       // The mark's place depends on the width of "Omi Pro" in the phone's own font.
       if (mark.current) setCenter(WIDTH / 2 - mark.current.offsetLeft - mark.current.offsetWidth / 2);
       if (window.innerWidth > 0 && window.innerHeight > 0)
-        setStage(fit(window.innerWidth, window.innerHeight, Math.max(insets?.height ?? 0, 16), insets?.width ?? 0));
+        setStage(
+          fit(
+            window.innerWidth,
+            window.innerHeight,
+            Math.max(insets?.height ?? 0, android ? ANDROID_TOP : 16),
+            Math.max(insets?.width ?? 0, android ? ANDROID_BOTTOM : 0),
+          ),
+        );
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -54,7 +64,7 @@ export const useStage = () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [android]);
 
   return { probe, mark, compact: stage.compact, style: { ...stage.style, "--mx": `${center}px` } as React.CSSProperties };
 };

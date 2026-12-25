@@ -38,7 +38,7 @@ export const useMotion = () => {
   const { paywall } = useSuperwallSnapshot();
   const [state, setState] = React.useState<State>({ scene: STILL, run: 0, phase: "wait", first: false });
   const timers = React.useRef<{ first?: number; loop?: number }>({});
-  const checkout = React.useRef({ open: false, until: 0 });
+  const checkout = React.useRef({ open: false, settles: true, until: 0 });
 
   const stop = React.useCallback(() => {
     window.clearTimeout(timers.current.first);
@@ -65,12 +65,17 @@ export const useMotion = () => {
     }, FIRST_SCENE_MS);
   }, [still, stop, loop]);
 
+  const endCheckout = React.useCallback(() => {
+    checkout.current = { open: false, settles: true, until: Date.now() + CHECKOUT_RETURN_MS };
+  }, []);
+
   // `paywall` is a new object for every paywall_open and undefined until the first.
   React.useEffect(() => {
     if (paywall === undefined) return;
+    if (checkout.current.open && !checkout.current.settles) return endCheckout();
     if (checkout.current.open || Date.now() < checkout.current.until) return;
     open();
-  }, [paywall, open]);
+  }, [paywall, open, endCheckout]);
 
   React.useEffect(() => {
     if (paywall !== undefined) return;
@@ -103,14 +108,26 @@ export const useMotion = () => {
     [still, stop, loop],
   );
 
-  /** Run a purchase without the paywall treating its own checkout as a close and a new opening. */
-  const duringCheckout = React.useCallback(async <T,>(run: () => Promise<T>): Promise<T> => {
-    checkout.current.open = true;
-    try {
-      return await run();
-    } finally {
-      checkout.current = { open: false, until: Date.now() + CHECKOUT_RETURN_MS };
-    }
+  /**
+   * Run a purchase without the paywall treating its own checkout as a close and a new opening.
+   * `settles`: whether `run` ends with the checkout. Android's doesn't, so there the checkout ends when
+   * Superwall reports the paywall open again, or when the reader closes it.
+   */
+  const duringCheckout = React.useCallback(
+    async <T,>(run: () => Promise<T>, settles: boolean): Promise<T> => {
+      checkout.current = { open: true, settles, until: 0 };
+      try {
+        return await run();
+      } finally {
+        if (settles) endCheckout();
+      }
+    },
+    [endCheckout],
+  );
+
+  /** The reader closes the paywall: what follows is a close, not a checkout. */
+  const forgetCheckout = React.useCallback(() => {
+    if (!checkout.current.settles) checkout.current = { open: false, settles: true, until: 0 };
   }, []);
 
   return {
@@ -118,5 +135,6 @@ export const useMotion = () => {
     className: `s${state.scene} ${state.phase}${state.first ? " first" : ""}`,
     show,
     duringCheckout,
+    forgetCheckout,
   };
 };
