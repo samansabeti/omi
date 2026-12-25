@@ -18,7 +18,7 @@ Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/
 3. `npx superwall push -m "Omi Pro trial"`. Choose the iOS app, **58032**. This saves a version and does not change production. Commit the `superwall.lock` it writes.
 4. In the dashboard, open the paywall on a test iPhone and run the phone checks below.
 5. `npx superwall promote --id omi-pro-trial` makes that version the paywall's live one.
-6. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set the share Nik approved. **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
+6. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control. **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
 
 Roll back: set the variant's share to 0, or `npx superwall promote --id omi-pro-trial --version <n>`. No app release.
 
