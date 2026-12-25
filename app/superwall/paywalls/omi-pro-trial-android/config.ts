@@ -12,6 +12,7 @@ export default definePaywall({
   platforms: ["android"],
   presentation: { style: "fullscreen" },
   background: "#050609",
+  featureGating: "nonGated",
   insets: "none",
   scrollEnabled: false,
 });

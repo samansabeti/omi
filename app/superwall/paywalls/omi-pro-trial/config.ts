@@ -8,6 +8,8 @@ export default definePaywall({
 
   presentation: { style: "fullscreen" },
   background: "#050609",
+  /** Same as the current control (309317). */
+  featureGating: "nonGated",
 
   /** Full bleed: lib/stage.ts places the content inside the safe area itself. */
   insets: "none",

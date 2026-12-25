@@ -21,7 +21,7 @@ in-app paywall?
 **Why.** Today's in-app paywall leads with the trial timeline and does not show what Pro does. Every in-app opener
 shares the placement `omi_paywall`, so one design covers all of them without an app release.
 
-**Arms** (Superwall campaign 124075, inside the `superwall-paywalls` share):
+**Arms** (Superwall campaign 126677, inside the `superwall-paywalls` share):
 - `control`: proposed, a frozen copy of "Omi Pro · Native trial · v1", the control in the agency's test. Nik confirms.
 - `treatment`: paywall `omi-pro-trial`, source in [`app/superwall/`](../../app/superwall/README.md). Same prices, same
   7-day trial, same Stripe checkout. Yearly is selected and shown per month first.
@@ -35,8 +35,12 @@ group exactly today, so both need a user attribute first:
 - readers in the sign-up paywall test, since Dec 22;
 - readers who turned down the trial before that. They are reserved for another test.
 
-The baseline has to leave out the same two groups, or the before-and-after compares different readers. Accounts
-sent the US$199 first-year offers while this runs also stay out of both arms or are reported apart.
+The baseline has to leave out the same two groups, or the before-and-after compares different readers.
+
+**US$199 offers.** A popup with a year of Pro for US$199 starts Dec 26, and another runs Jan 1 to 5. Anyone who got a
+US$199 offer stays out of both arms, or is counted separately.
+
+**Not alongside Free minutes.** This test runs first. The Free minutes test (`home-balance-card`) starts after it ends.
 
 **Primary metric.** Paid within 14 days of the first in-app paywall view, per exposed account. The result is judged on
 this. 14 days matches Omi's own window.
@@ -62,10 +66,10 @@ holiday sign-ups differ, and the baseline mixes several paywall designs.
 smaller gain still ships under the shared rules. Equal or lower: keep today's paywall. Stop early only for harm: broken
 checkout, failed Pro grants, or trial starts below the baseline with the 95% interval entirely below zero.
 
-**Rollback.** Set the treatment's share to 0 in campaign 124075. No app release.
+**Rollback.** Set the treatment's share to 0 in campaign 126677. No app release.
 
 **Needs Nik before it starts**
-1. The slot in campaign 124075. The agency's three-design test holds all of it, and two tests can't share it.
+1. The slot in campaign 126677. The agency's three-design test holds all of it, and two tests can't share it.
 2. The dark design. Omi's paywalls are light only today.
 3. The price layout. "US$0 due today" is the largest line, then US$22.49/month, then "Billed yearly at
    US$269.91" in small type. [`superwall-paywalls.md`](superwall-paywalls.md) keeps the billed amount most prominent for

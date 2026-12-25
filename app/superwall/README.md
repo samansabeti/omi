@@ -28,7 +28,7 @@ Prices and the buy button are already connected, from reading the app code. Neit
 
 ## Launch
 
-Omi's bot does these steps in Omi's own Superwall project, once Nik has approved the design and freed the slot: the agency's three-design test holds campaign 124075 today.
+Omi's bot does these steps in Omi's own Superwall project, once Nik has approved the design and freed the slot: the agency's three-design test holds campaign 126677 today.
 
 Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/`.
 
@@ -38,7 +38,7 @@ Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/
 4. In the dashboard, open the paywall on a test iPhone and run the phone checks below.
 5. `npx superwall promote --id omi-pro-trial` makes that version the paywall's live one.
 6. Add the audience filters below.
-7. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control: proposed, a frozen copy of "Omi Pro · Native trial · v1". **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
+7. In campaign **126677** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control: proposed, a frozen copy of "Omi Pro · Native trial · v1". **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
 
 ### Audience filters
 
