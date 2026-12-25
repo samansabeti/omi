@@ -2,6 +2,19 @@
 
 **Status: proposed 2026-12-25.** Not in Superwall, no share, nobody enrolled. Nik has not approved it.
 
+**Summary**
+
+| | |
+|---|---|
+| Audience | iOS readers on Free who can still get a trial, buy through Stripe and read English, less the two groups under Exclusions |
+| Where | Every in-app opener of `omi_paywall`, first summary included. Not sign-up |
+| Smallest lift that counts | +15% relative in paid |
+| Judged on | Paid within 14 days of the first in-app paywall view |
+| Split | 90% `treatment`, 10% `control` |
+| Start date | Omi to fill in |
+| Read date | Omi to fill in |
+| Blocked by | The agency's three-design test, which holds this paywall slot. Nik has to free it |
+
 **Question.** Does a paywall that leads with "free" and shows Pro working get more free readers to pay than today's
 in-app paywall?
 
@@ -15,10 +28,20 @@ shares the placement `omi_paywall`, so one design covers all of them without an 
 
 **Audience.** iOS readers on Free who can still get a trial, buy through Stripe and read English. In-app openers only.
 Not the paywall after sign-up, which test 7 owns.
+Superwall can't tell who owns an Omi, so everyone eligible sees it and owners are read separately in PostHog.
 
-**Exclusions.** Accounts sent the US$199 first-year offers while this runs: leave them out of both arms or report them apart.
+**Exclusions.** Superwall audience filters, added by Omi's bot when it pushes the paywall. Superwall can't pick out either
+group exactly today, so both need a user attribute first:
+- readers in the sign-up paywall test, since Dec 22;
+- readers who turned down the trial before that. They are reserved for another test.
 
-**Primary metric.** Paid within 9 days of the first in-app paywall view, per exposed account.
+The baseline has to leave out the same two groups, or the before-and-after compares different readers. Accounts
+sent the US$199 first-year offers while this runs also stay out of both arms or are reported apart.
+
+**Primary metric.** Paid within 14 days of the first in-app paywall view, per exposed account. The result is judged on
+this. 14 days matches Omi's own window.
+
+**Omi's standard read.** Trial starts plus purchases within 14 days, per exposed account. Report both, side by side.
 
 **Early read.** Trial started. **Guardrails.** Refunds, cancellations in the first 24 h, failed Pro grants,
 `Superwall Paywall Fallback` under 5%.
@@ -35,17 +58,19 @@ other than the paywall changed. The baseline is in the test spec, not in this pu
 **Watch.** What else can move the read: the sign-up paywall without a close button changes who reaches the in-app one,
 holiday sign-ups differ, and the baseline mixes several paywall designs.
 
-**Decision rule.** Paid above the baseline, and `control` did not rise as much: ship to everyone, as the shared rules
-say. Equal or lower: keep today's paywall. Stop early only for harm: broken checkout, failed Pro grants, or trial starts
-below the baseline with the 95% interval entirely below zero.
+**Decision rule.** Paid +15% or more over the baseline, and `control` did not rise as much: a win, ship to everyone. A
+smaller gain still ships under the shared rules. Equal or lower: keep today's paywall. Stop early only for harm: broken
+checkout, failed Pro grants, or trial starts below the baseline with the 95% interval entirely below zero.
 
 **Rollback.** Set the treatment's share to 0 in campaign 124075. No app release.
 
 **Needs Nik before it starts**
-1. The design and the price layout. "US$0 due today" is the largest line, then US$22.49/month, then "Billed yearly at
+1. The slot in campaign 124075. The agency's three-design test holds all of it, and two tests can't share it.
+2. The dark design. Omi's paywalls are light only today.
+3. The price layout. "US$0 due today" is the largest line, then US$22.49/month, then "Billed yearly at
    US$269.91" in small type. [`superwall-paywalls.md`](superwall-paywalls.md) keeps the billed amount most prominent for
-   App Review 3.1.2, so this needs an explicit yes.
-2. Which current design is control.
-3. The agency's slot in campaign 124075, so two tests don't share it.
+   App Review 3.1.2, so this needs an explicit yes. A version with only the billed line larger is
+   ready: `BILLED_LINE` in `app/superwall/paywalls/omi-pro-trial/lib/options.ts`.
+4. Which current design is control.
 
 **Owner.** Goal: Conversion. Created 2026-12-25.

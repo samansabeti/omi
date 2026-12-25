@@ -7,9 +7,12 @@ The full-screen "Try free for 7 days" paywall, built with Superwall Framework. I
 | Path | What it is |
 |---|---|
 | `paywalls/omi-pro-trial/` | The paywall. `messages/en.ts` holds the copy, `lib/offer.ts` the prices, `lib/motion.ts` the timing |
+| `paywalls/omi-pro-trial/lib/options.ts` | One switch: the size of the billed line |
 | `editor-backup/background.mp4` | The same motion as a video, for the visual editor. Only needed if the account can't use Framework paywalls |
 
 ## Launch
+
+Omi's bot does these steps in Omi's own Superwall project, once Nik has approved the design and freed the slot: the agency's three-design test holds campaign 124075 today.
 
 Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/`.
 
@@ -18,7 +21,23 @@ Needs Node and a login to Omi's Superwall organization. Run from `app/superwall/
 3. `npx superwall push -m "Omi Pro trial"`. Choose the iOS app, **58032**. This saves a version and does not change production. Commit the `superwall.lock` it writes.
 4. In the dashboard, open the paywall on a test iPhone and run the phone checks below.
 5. `npx superwall promote --id omi-pro-trial` makes that version the paywall's live one.
-6. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control. **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
+6. Add the audience filters below.
+7. In campaign **124075** (`omi_paywall`), add this paywall as a variant and set its share to 90%, with 10% on the control. **This is the step that shows it to people.** Adding a campaign's first variant without a share gives it 100%.
+
+### Audience filters
+
+Keep `omi_locale == "en"`: this paywall is English only. Leave out:
+
+- readers in the sign-up paywall test, since Dec 22;
+- readers who turned down the trial before that.
+
+The app sends Superwall no attribute for either group, so each needs one set on the user first. Superwall doesn't know who owns an Omi: show the paywall to everyone eligible and read owners separately in PostHog.
+
+### Larger billed line
+
+Ready if Nik wants US$269.91 easier to see. In `lib/options.ts` set `BILLED_LINE` to `"large"`, then push. The line goes from 14 to 17 px with the amount in black. Nothing else moves. Left is the approved design, right is the option.
+
+![Approved, and with the larger billed line](preview/billed-line-approved-and-larger.png)
 
 Roll back: set the variant's share to 0, or `npx superwall promote --id omi-pro-trial --version <n>`. No app release.
 
@@ -30,8 +49,6 @@ Roll back: set the variant's share to 0, or `npx superwall promote --id omi-pro-
 | `omi_onboarding_paywall` | No | After sign-up. It has its own test |
 | `omi_checkout_abandoned` | No | After leaving the yearly checkout |
 | `omi_cancel` | No | Cancel flow |
-
-Keep the campaign's `omi_locale == "en"` filter. This paywall is English only.
 
 ## What each part is wired to
 
@@ -72,7 +89,7 @@ The app already sends all of these, as placement params and as user attributes. 
 | Monthly / Yearly | 566, 40 | 316 wide, #f2f2f7, white thumb 154 x 32. "Save 25%" badge: 22 high, #ffd9a3, 13 semibold #2b1a00 |
 | US$0 due today | 620, 46 | 40 bold, tracking -1.2 |
 | Price line | 668, 22 | 17 regular #636366, price semibold black, old price crossed out |
-| Billed line | 693, 18 | 14 regular #636366 |
+| Billed line | 693, 18 | 14 regular #636366. Larger option: 691, 22, 17 regular, amount semibold black |
 | Start 7-Day Free Trial | 731, 56 | side margins 16, black, radius 28, 17 semibold white |
 | Renews automatically until cancelled in Settings. | 798, 16 | 12 regular #636366 |
 | Terms, Privacy, Restore | 819, 16 | 12 regular #636366 |
@@ -81,7 +98,7 @@ The app already sends all of these, as placement params and as user attributes. 
 
 What it loses: tapping a benefit, the button and price joining the opening, Reduce Motion, and exact fit on iPhone SE. The trial dates and benefits are pixels in the video, so changing them means a new video. Lottie isn't included: it would need every text line redrawn as shapes, and the video is already exact.
 
-## Phone checks before step 6
+## Phone checks before step 7
 
 1. Open from Settings. The ring plays from its first frame and the motion is smooth.
 2. Prices match the app's Plans page, Yearly and Monthly.

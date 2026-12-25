@@ -779,6 +779,12 @@ body {
   line-height: 18px;
 }
 
+.npw .price.billed-large .billed {
+  margin-top: 1px;
+  font-size: 17px;
+  line-height: 22px;
+}
+
 .npw .buy {
   left: 16px;
   right: 16px;

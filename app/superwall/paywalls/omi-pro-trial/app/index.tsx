@@ -4,6 +4,7 @@ import { Demo } from "../components/Demo";
 import { Ring } from "../components/Ring";
 import { useMotion } from "../lib/motion";
 import { useOffer } from "../lib/offer";
+import { BILLED_LINE } from "../lib/options";
 import { useStage } from "../lib/stage";
 
 const TERMS_URL = "https://www.omi.me/pages/terms-of-service";
@@ -19,6 +20,19 @@ const MOMENTS = [
   { id: "remind", day: (trial: number) => trial - REMIND_DAYS_BEFORE },
   { id: "billing", day: (trial: number) => trial },
 ] as const;
+
+/** The billed line, with the amount in bold when the large version is on. */
+const billed = (line: string, amount: string) => {
+  const at = line.indexOf(amount);
+  if (BILLED_LINE !== "large" || at < 0) return line;
+  return (
+    <>
+      {line.slice(0, at)}
+      <b>{amount}</b>
+      {line.slice(at + amount.length)}
+    </>
+  );
+};
 
 /** Its place in the opening's wave, in ms. */
 const enter = (delay: number) => ({ "--d": delay }) as React.CSSProperties;
@@ -185,7 +199,7 @@ export default function Index() {
           </div>
         ) : null}
 
-        <div className="ab price up" style={enter(460)}>
+        <div className={`ab price up${BILLED_LINE === "large" ? " billed-large" : ""}`} style={enter(460)}>
           <div className="big">{offer.zero ? t("price.today", { zero: offer.zero }) : t("price.nothing")}</div>
           {offer.yearly ? (
             <div className="sw oy" aria-hidden={plan !== "yearly"}>
@@ -194,7 +208,7 @@ export default function Index() {
                 <b>{offer.yearlyPerMonth ?? offer.yearly}</b>
                 {t(offer.yearlyPerMonth ? "plan.perMonth" : "plan.perYear")}
               </p>
-              <p className="billed">{t("price.yearly", { price: offer.yearly })}</p>
+              <p className="billed">{billed(t("price.yearly", { price: offer.yearly }), offer.yearly)}</p>
             </div>
           ) : null}
           {offer.monthly ? (
