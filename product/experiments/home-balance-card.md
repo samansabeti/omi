@@ -99,9 +99,10 @@ audience and the trial and price in the sheet, with each screen shown first.
   `free_cap` in `control`. `Free Cap Sheet Choice` counts the choice in both arms (2% sample).
 - **Detail:** `Plan Balance Card Shown` and `Plan Balance Sheet Choice` carry the balance state. They stay
   at the 2% sample until David Zhang signs a keep-list row in `contracts/analytics/posthog.json`.
-- **Size:** the baseline and sample size are in the spec.
-- **Duration:** enrol for 30 days and read paid on day 39, about 6 weeks in all, for direction only. A reliable
-  read on trial starts takes 4 to 5 months.
+- **Size:** the baseline is in the spec.
+- **Read:** a before-and-after comparison, the `test` period against the measured baseline, with the 10%
+  `control` as a concurrent check. Volume is too low for a true A/B test, and anything else that launches in
+  the period moves the result too.
 - **One arm:** the card, the limit sheet and the push ship together, so a win does not say which of them did
   it; the sources above show where checkouts started.
 
