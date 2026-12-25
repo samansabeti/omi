@@ -77,13 +77,14 @@ checkout, failed Pro grants, or trial starts below the baseline with the 95% int
    ready: `BILLED_LINE` in `app/superwall/paywalls/omi-pro-trial/lib/options.ts`.
 4. The control: a frozen copy of "Omi Pro · Native trial · v1", as Omi's bot suggests.
 
-**Android: ready, not decided.** The plan above is iOS only. Omi's bot suggests Android first, because no test holds its
-in-app slot. The Android copy is built (`app/superwall/paywalls/omi-pro-trial-android`), same design. If it goes ahead:
+**Android goes first.** No test holds its in-app slot, so it doesn't wait for the agency's test. The plan above is for iOS;
+this is what differs. The Android copy is `app/superwall/paywalls/omi-pro-trial-android`, same design.
 - **Setup.** Turn on the in-app slot in Superwall's Android app 62018, with this design against a copy of today's screen.
   Omi's side makes a test purchase on a real Android phone first.
 - **Buyers.** Superwall records who saw which design on Android, but not who bought. Match buyers through Stripe.
-- **Prices.** They come from Omi's server, in local currency in 32 countries. The full yearly amount has to be clearly
-  visible next to the per-month price. It sits right under it in small type; the larger line is one switch, per platform.
+- **Prices.** They come from Omi's server, in local currency in 32 countries. The line above the button
+  gives the full amount and the charge date at the size of the per-month price: "US$269.91 on Jan 1, then yearly. Cancel
+  anytime." Monthly has the same line with its own price.
 - **Home.** The Home trial page uses the same slot, and on iOS it overlaps the sign-up test. Leave it out of the main read
   and read it separately (`source = home_next_launch`).
 - **Platforms.** Leaving checkout shows iOS readers a monthly offer that is off on Android. Read the two platforms

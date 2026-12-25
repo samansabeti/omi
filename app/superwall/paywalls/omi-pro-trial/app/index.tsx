@@ -4,6 +4,7 @@ import { Demo } from "../components/Demo";
 import { Fit } from "../components/Fit";
 import { Ring } from "../components/Ring";
 import { useBuy } from "../lib/buy";
+import { chargeDate } from "../lib/charge";
 import { useMotion } from "../lib/motion";
 import { useOffer } from "../lib/offer";
 import { BILLED_LINE } from "../lib/options";
@@ -59,6 +60,8 @@ export default function Index() {
   const plan = offer.yearly || !offer.monthly ? picked : "monthly";
   const both = offer.yearly !== undefined && offer.monthly !== undefined;
   const { days } = offer;
+  // Read on every render, and every opening renders again, so a paywall loaded yesterday is right today.
+  const date = chargeDate(days);
 
   const pick = (next: "yearly" | "monthly") => {
     if (next !== plan) haptics.selection();
@@ -70,17 +73,12 @@ export default function Index() {
     if (Date.now() - lastBuy.current < 1000) return;
     lastBuy.current = Date.now();
     haptics.medium();
-    void motion.duringCheckout(() => checkout(plan), !android);
+    void (android ? checkout(plan) : motion.duringCheckout(() => checkout(plan)));
   };
 
   const link = (run: () => void) => () => {
     haptics.light();
     run();
-  };
-
-  const leave = () => {
-    motion.forgetCheckout();
-    void close();
   };
 
   return (
@@ -112,7 +110,7 @@ export default function Index() {
 
         {/* The app hides the close control for a hard paywall; it only does so at sign-up. */}
         {params.omi_hard === true ? null : (
-          <button type="button" className="ab x in" style={enter(0)} aria-label={t("close")} onClick={link(leave)}>
+          <button type="button" className="ab x in" style={enter(0)} aria-label={t("close")} onClick={link(() => void close())}>
             <span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M2 2 12 12M12 2 2 12" />
@@ -221,7 +219,15 @@ export default function Index() {
                 </Fit>
               </p>
               <p className="billed">
-                <Fit>{billed(t("price.yearly", { price: offer.yearly }), offer.yearly, large)}</Fit>
+                <Fit>
+                  {billed(
+                    android
+                      ? t("price.chargeYearly", { price: offer.yearly, date })
+                      : t("price.yearly", { price: offer.yearly }),
+                    offer.yearly,
+                    large,
+                  )}
+                </Fit>
               </p>
             </div>
           ) : null}
@@ -233,7 +239,13 @@ export default function Index() {
                   {t("plan.perMonth")}
                 </Fit>
               </p>
-              <p className="billed">{t("price.monthly")}</p>
+              <p className="billed">
+                <Fit>
+                  {android
+                    ? billed(t("price.chargeMonthly", { price: offer.monthly, date }), offer.monthly, large)
+                    : t("price.monthly")}
+                </Fit>
+              </p>
             </div>
           ) : null}
         </div>

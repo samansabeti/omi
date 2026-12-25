@@ -23,6 +23,9 @@ export default {
     then: "then",
     yearly: "Billed yearly at {price}. Cancel anytime.",
     monthly: "Billed monthly. Cancel anytime.",
+    /** Android: the first charge and its date. */
+    chargeYearly: "{price} on {date}, then yearly. Cancel anytime.",
+    chargeMonthly: "{price} on {date}, then monthly. Cancel anytime.",
   },
   renews: "Renews automatically until cancelled in Settings.",
   legal: { terms: "Terms", privacy: "Privacy", restore: "Restore" },

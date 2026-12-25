@@ -8,7 +8,7 @@ The full-screen "Try free for 7 days" paywall, built with Superwall Framework. I
 |---|---|
 | `paywalls/omi-pro-trial/` | The paywall. `messages/en.ts` holds the copy, `lib/offer.ts` the prices, `lib/motion.ts` the timing |
 | `paywalls/omi-pro-trial/lib/options.ts` | One switch per platform: the size of the billed line |
-| `paywalls/omi-pro-trial-android/` | The Android copy: same screen and source, its own settings. **Ready, not decided** |
+| `paywalls/omi-pro-trial-android/` | The Android copy: same screen and source, its own settings. **Launches first** |
 | `editor-backup/background.mp4` | The same motion as a video, for the visual editor. Only needed if the account can't use Framework paywalls |
 
 ## Handoff
@@ -51,17 +51,17 @@ The app sends Superwall no attribute for either group, so each needs one set on 
 
 ### Larger billed line
 
-Ready if Nik wants US$269.91 easier to see. In `lib/options.ts` set `ios` or `android` in `BILLED_LINE` to `"large"`, then push. The line goes from 14 to 17 px with the amount in black. Nothing else moves. Left is the approved design, right is the option.
+Ready if Nik wants US$269.91 easier to see. In `lib/options.ts` set `ios` in `BILLED_LINE` to `"large"`, then push. Android already has it on. The line goes from 14 to 17 px with the amount in black. Nothing else moves. Left is the approved design, right is the option.
 
 ![Approved, and with the larger billed line](preview/billed-line-approved-and-larger.png)
 
 Roll back: set the variant's share to 0, or `npx superwall promote --id omi-pro-trial --version <n>`. No app release.
 
-## Android: ready, pending a decision
+## Android: launches first
 
-Nothing here is part of the iOS launch. The design is the same; the text is in the phone's own font.
+The design is the same as iOS, in the phone's own font. One line differs: above the button it gives the amount, the charge date and the renewal, at the larger size.
 
-![Android: approved design, larger billed line, prices in rupees](preview/android.png)
+![Android, Yearly and Monthly, opened on Dec 25](preview/android.png)
 
 | | iOS | Android |
 |---|---|---|
@@ -69,16 +69,18 @@ Nothing here is part of the iOS launch. The design is the same; the text is in t
 | Superwall app | 58032 | 62018 |
 | Buy buttons | purchase of `omi_pro_yearly`, `omi_pro_monthly` | custom actions `omi_buy_yearly`, `omi_buy_monthly` |
 | Superwall records | who saw which design, and who bought | who saw which design. Buyers are matched through Stripe |
+| Above the button | "Billed yearly at US$269.91. Cancel anytime." | "US$269.91 on Jan 1, then yearly. Cancel anytime." The date is today plus `omi_trial_days`, worked out at each opening (`lib/charge.ts`) |
 | Leaving the yearly checkout | shows a monthly offer | that offer is off |
 
 Launch steps, for Omi's side:
 
 1. `npx superwall push --id omi-pro-trial-android -m "Omi Pro trial, Android"`. Choose the Android app, **62018**.
 2. Make a test purchase on a real Android phone, both plans. Check that the close button clears the status bar and the links clear the navigation bar.
-3. `npx superwall promote --id omi-pro-trial-android`.
-4. Turn on the in-app slot (`omi_paywall`) in the Android app, with this design against a copy of today's screen. The copy of today's screen isn't in this package.
+3. Leave checkout, press the back button to close the paywall, and open it again: the intro plays and Yearly is selected.
+4. `npx superwall promote --id omi-pro-trial-android`.
+5. Turn on the in-app slot (`omi_paywall`) in the Android app, with this design against a copy of today's screen. The copy of today's screen isn't in this package.
 
-Prices are never typed in, so local prices come from Omi's server. A line that is too long for the phone shrinks to fit. Checked on both platforms with all 138 currencies in `backend/config/checkout_currency_format.json`, at realistic or larger amounts: none leaves the screen, and `₹24,993.67` fits at full size.
+Prices are never typed in, so local prices come from Omi's server. A line that is too long for the phone shrinks to fit. Checked on both platforms with all 138 currencies in `backend/config/checkout_currency_format.json`, at realistic or larger amounts: none leaves the screen, and `₹24,993.00` fits at full size.
 
 ## Placements
 
@@ -112,7 +114,7 @@ The app already sends all of these, as placement params and as user attributes. 
 ## Behavior
 
 - Superwall loads paywalls early and hidden. The motion waits until Superwall reports the paywall open.
-- Coming back from the Stripe checkout doesn't replay the opening. A new visit does, and starts on Yearly.
+- Coming back from the Stripe checkout doesn't replay the opening. A new visit does, and starts on Yearly, also after closing with Android's back button.
 - Reduce Motion shows the finished screen, still.
 - Scales to every iPhone. On the SE the headline takes one line, and the logo and the benefit sublines are left out.
 
