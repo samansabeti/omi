@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-ios-today-paywall-yearly.png",
+      "platform": "mobile-ios",
+      "description": "Today: the in-app paywall opened from Settings, Yearly selected",
+      "captured_by": "human",
+      "source": "screencapture"
+    },
+    {
+      "file": "002-mobile-ios-today-paywall-monthly.png",
+      "platform": "mobile-ios",
+      "description": "Today: the same paywall, Monthly selected",
+      "captured_by": "human",
+      "source": "screencapture"
+    },
+    {
+      "file": "003-mobile-ios-new-paywall-yearly.png",
+      "platform": "mobile-ios",
+      "description": "New paywall, Yearly selected",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-ios-new-paywall-monthly.png",
+      "platform": "mobile-ios",
+      "description": "New paywall, Monthly selected",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "005-mobile-ios-benefit-transcription.png",
+      "platform": "mobile-ios",
+      "description": "New paywall, unlimited transcription",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "006-mobile-ios-benefit-summary.png",
+      "platform": "mobile-ios",
+      "description": "New paywall, a summary of every conversation",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "007-mobile-ios-benefit-ask-omi.png",
+      "platform": "mobile-ios",
+      "description": "New paywall, Ask Omi",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "008-mobile-ios-iphone-sizes.png",
+      "platform": "mobile-ios",
+      "description": "New paywall on seven screen sizes: 17 Pro, 16 Pro Max, 15, mini, Air, SE and iPad",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}
