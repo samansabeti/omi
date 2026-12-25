@@ -27027,6 +27027,312 @@ abstract class AppLocalizations {
   /// **'Your free cloud transcription has paused.'**
   String get freeCapBody;
 
+  /// Title of the sheet that offers one free week of Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'A week of Omi Pro.\nNo card needed.'**
+  String get proWeekGiftTitle;
+
+  /// Small line above the title of the free week sheet, during the holidays.
+  ///
+  /// In en, this message translates to:
+  /// **'A holiday gift from Omi'**
+  String get proWeekHoliday;
+
+  /// Heading of the table that compares Free with the free Pro week.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get proWeekWhatYouGet;
+
+  /// Column heading: the free week of Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro week'**
+  String get proWeekName;
+
+  /// Omi's cloud transcription, a product name.
+  ///
+  /// In en, this message translates to:
+  /// **'Omi Cloud'**
+  String get proWeekOmiCloud;
+
+  /// Free plan's Omi Cloud time in the table.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h a month'**
+  String proWeekHoursAMonth(int hours);
+
+  /// Omi Cloud time in the Pro week, in the table.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get proWeekUnlimited;
+
+  /// Table row: people whose voice the reader names.
+  ///
+  /// In en, this message translates to:
+  /// **'Voices you name'**
+  String get proWeekVoices;
+
+  /// On Free a voice is named in every recording again.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time'**
+  String get proWeekEachTime;
+
+  /// In the Pro week a named voice is recognized later.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered'**
+  String get proWeekRemembered;
+
+  /// What happens after the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} you’re back on Free. Nothing to cancel.'**
+  String proWeekEndsNote(String date);
+
+  /// Button: starts the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Free Week'**
+  String get proWeekStart;
+
+  /// Home line for a free week that has not started.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free Pro week'**
+  String get proWeekYourFree;
+
+  /// Next to Start on the Home line.
+  ///
+  /// In en, this message translates to:
+  /// **'No card'**
+  String get proWeekNoCard;
+
+  /// Home line during the free week; count is 2 to 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days of Pro left'**
+  String proWeekDaysLeft(int count);
+
+  /// Home line on the last day of the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of Pro'**
+  String get proWeekLastDay;
+
+  /// Home line's action on the last day.
+  ///
+  /// In en, this message translates to:
+  /// **'See Your Week'**
+  String get proWeekSeeWeek;
+
+  /// Title of the sheet about the running free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited minutes'**
+  String get proWeekUnlimitedMinutes;
+
+  /// Under the title: days left and Omi Cloud time used; count is 2 to 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days left. {time} used so far.'**
+  String proWeekDaysUsed(int count, String time);
+
+  /// Label on the Omi Pro card while the free week runs.
+  ///
+  /// In en, this message translates to:
+  /// **'On now'**
+  String get proWeekOnNow;
+
+  /// What Omi Pro adds.
+  ///
+  /// In en, this message translates to:
+  /// **'Knows who said what. Catches more words.'**
+  String get proWeekProDetail;
+
+  /// Heading: what applies from the day the free week ends.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String proWeekFrom(String date);
+
+  /// What Free has after the week.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours a month. You name each voice.'**
+  String proWeekFreeDetail(int hours);
+
+  /// Button: buys Omi Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Omi Pro'**
+  String get proWeekKeep;
+
+  /// Under a large time, such as 6h 40m.
+  ///
+  /// In en, this message translates to:
+  /// **'in Omi Cloud this week'**
+  String get proWeekInCloud;
+
+  /// Last day of the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow you’re back to {hours} hours a month.'**
+  String proWeekTomorrow(int hours);
+
+  /// Last hours of the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Later today you’re back to {hours} hours a month.'**
+  String proWeekToday(int hours);
+
+  /// Closes the last day page without buying.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back to Free'**
+  String get proWeekGoBack;
+
+  /// The free week is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on Free'**
+  String get proWeekBackOnFree;
+
+  /// Home line's action after the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Pro'**
+  String get proWeekGetPro;
+
+  /// Button: buys Omi Pro after the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Omi Pro'**
+  String get proWeekGetOmiPro;
+
+  /// Above a large time in the recap of the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pro week'**
+  String get proWeekYours;
+
+  /// Under a large time in the recap of the free week.
+  ///
+  /// In en, this message translates to:
+  /// **'in Omi Cloud in 7 days'**
+  String get proWeekInCloudSevenDays;
+
+  /// Table row.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker names'**
+  String get proWeekSpeakerNames;
+
+  /// Speaker names in the Pro week.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get proWeekAutomatic;
+
+  /// Speaker names on Free.
+  ///
+  /// In en, this message translates to:
+  /// **'By hand'**
+  String get proWeekByHand;
+
+  /// Title of the free week sheet opened from recordings that wait for a plan.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Unlock it with a free week of Omi Pro} other{Unlock all {count} with a free week of Omi Pro}}'**
+  String proWeekUnlock(int count);
+
+  /// Total length of the waiting recordings.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, kept safe.'**
+  String proWeekKeptSafe(String time);
+
+  /// After 'No card needed.'
+  ///
+  /// In en, this message translates to:
+  /// **'Ends by itself after 7 days.'**
+  String get proWeekEndsByItself;
+
+  /// Bold, before 'Ends by itself after 7 days.'
+  ///
+  /// In en, this message translates to:
+  /// **'No card needed.'**
+  String get proWeekNoCardNeeded;
+
+  /// Card above a transcript this phone wrote, which has no speakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Who said what?'**
+  String get proWeekWhoSaidWhat;
+
+  /// Under 'Who said what?'.
+  ///
+  /// In en, this message translates to:
+  /// **'Omi Cloud can tell you'**
+  String get proWeekCloudCanTell;
+
+  /// Button on that card: opens the free week sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Free'**
+  String get proWeekTryFree;
+
+  /// Title of the free week sheet opened from a phone transcript.
+  ///
+  /// In en, this message translates to:
+  /// **'See who said what in your next recording'**
+  String get proWeekSeeWho;
+
+  /// Under that title.
+  ///
+  /// In en, this message translates to:
+  /// **'Name a voice once and Omi remembers it.'**
+  String get proWeekNameOnce;
+
+  /// Example line Maya says.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s ship the beta on Friday.'**
+  String get proWeekExampleMaya;
+
+  /// Example line Leo says.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll have the fixes in by Thursday.'**
+  String get proWeekExampleLeo;
+
+  /// Example line Dana says.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday works if the copy is final.'**
+  String get proWeekExampleDana;
+
+  /// Example line the reader says.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll have it Tuesday night.'**
+  String get proWeekExampleYou;
+
+  /// Example line Marcus says.
+  ///
+  /// In en, this message translates to:
+  /// **'I still have two comments.'**
+  String get proWeekExampleMarcus;
+
+  /// First names in the example lines.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, maya{Maya} leo{Leo} dana{Dana} marcus{Marcus} other{}}'**
+  String proWeekExampleNames(String who);
+
   /// Product name of the paid plan; keep the brand name
   ///
   /// In en, this message translates to:

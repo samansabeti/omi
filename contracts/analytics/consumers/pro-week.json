@@ -1,0 +1,20 @@
+{
+  "id": "pro-week",
+  "kind": "question",
+  "owner": "Subscription",
+  "question": "In the test arm of pro-week, how many free device owners see each screen of the free week and what do they choose? Shown emits when a screen opens: the offer (app_open, home_row, waiting_recording, phone_transcript), the week, the last day or back_on_free. Choice emits when it closes: start_week only after the server gave the week, checkout when the reader tapped Keep or Get Omi Pro, else dismissed. Neither proves a purchase: read Checkout Opened, Billing Subscription Started and Stripe for that. The exact number of weeks given is users/{uid}.pro_week in Firestore. Both events are sampled at the 2% default until contracts/analytics/posthog.json lists them.",
+  "query": "contracts/analytics/consumers/pro-week-presence.sql",
+  "events": [
+    "proWeekShown",
+    "proWeekChoice"
+  ],
+  "namespace_property": "$app_namespace",
+  "dimensions": [
+    "git_sha",
+    "build_number",
+    "surface",
+    "choice"
+  ],
+  "zero_policy": "Zero is expected before this build and while the pro-week rule is absent, inactive or at 0%.",
+  "outcomes_query": "contracts/analytics/consumers/pro-week.sql"
+}

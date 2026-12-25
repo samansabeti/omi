@@ -15339,6 +15339,197 @@ class AppLocalizationsFa extends AppLocalizations {
   String get freeCapBody => 'رونویسی رایگان شما در فضای ابری موقتاً متوقف شده است.';
 
   @override
+  String get proWeekGiftTitle => 'A week of Omi Pro.\nNo card needed.';
+
+  @override
+  String get proWeekHoliday => 'A holiday gift from Omi';
+
+  @override
+  String get proWeekWhatYouGet => 'What you get';
+
+  @override
+  String get proWeekName => 'Pro week';
+
+  @override
+  String get proWeekOmiCloud => 'Omi Cloud';
+
+  @override
+  String proWeekHoursAMonth(int hours) {
+    return '${hours}h a month';
+  }
+
+  @override
+  String get proWeekUnlimited => 'Unlimited';
+
+  @override
+  String get proWeekVoices => 'Voices you name';
+
+  @override
+  String get proWeekEachTime => 'Each time';
+
+  @override
+  String get proWeekRemembered => 'Remembered';
+
+  @override
+  String proWeekEndsNote(String date) {
+    return 'On $date you’re back on Free. Nothing to cancel.';
+  }
+
+  @override
+  String get proWeekStart => 'Start Free Week';
+
+  @override
+  String get proWeekYourFree => 'Your free Pro week';
+
+  @override
+  String get proWeekNoCard => 'No card';
+
+  @override
+  String proWeekDaysLeft(int count) {
+    return '$count days of Pro left';
+  }
+
+  @override
+  String get proWeekLastDay => 'Last day of Pro';
+
+  @override
+  String get proWeekSeeWeek => 'See Your Week';
+
+  @override
+  String get proWeekUnlimitedMinutes => 'Unlimited minutes';
+
+  @override
+  String proWeekDaysUsed(int count, String time) {
+    return '$count days left. $time used so far.';
+  }
+
+  @override
+  String get proWeekOnNow => 'On now';
+
+  @override
+  String get proWeekProDetail => 'Knows who said what. Catches more words.';
+
+  @override
+  String proWeekFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String proWeekFreeDetail(int hours) {
+    return '$hours hours a month. You name each voice.';
+  }
+
+  @override
+  String get proWeekKeep => 'Keep Omi Pro';
+
+  @override
+  String get proWeekInCloud => 'in Omi Cloud this week';
+
+  @override
+  String proWeekTomorrow(int hours) {
+    return 'Tomorrow you’re back to $hours hours a month.';
+  }
+
+  @override
+  String proWeekToday(int hours) {
+    return 'Later today you’re back to $hours hours a month.';
+  }
+
+  @override
+  String get proWeekGoBack => 'Go Back to Free';
+
+  @override
+  String get proWeekBackOnFree => 'Back on Free';
+
+  @override
+  String get proWeekGetPro => 'Get Pro';
+
+  @override
+  String get proWeekGetOmiPro => 'Get Omi Pro';
+
+  @override
+  String get proWeekYours => 'Your Pro week';
+
+  @override
+  String get proWeekInCloudSevenDays => 'in Omi Cloud in 7 days';
+
+  @override
+  String get proWeekSpeakerNames => 'Speaker names';
+
+  @override
+  String get proWeekAutomatic => 'Automatic';
+
+  @override
+  String get proWeekByHand => 'By hand';
+
+  @override
+  String proWeekUnlock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Unlock all $count with a free week of Omi Pro',
+      one: 'Unlock it with a free week of Omi Pro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String proWeekKeptSafe(String time) {
+    return '$time, kept safe.';
+  }
+
+  @override
+  String get proWeekEndsByItself => 'Ends by itself after 7 days.';
+
+  @override
+  String get proWeekNoCardNeeded => 'No card needed.';
+
+  @override
+  String get proWeekWhoSaidWhat => 'Who said what?';
+
+  @override
+  String get proWeekCloudCanTell => 'Omi Cloud can tell you';
+
+  @override
+  String get proWeekTryFree => 'Try Free';
+
+  @override
+  String get proWeekSeeWho => 'See who said what in your next recording';
+
+  @override
+  String get proWeekNameOnce => 'Name a voice once and Omi remembers it.';
+
+  @override
+  String get proWeekExampleMaya => 'Let’s ship the beta on Friday.';
+
+  @override
+  String get proWeekExampleLeo => 'I’ll have the fixes in by Thursday.';
+
+  @override
+  String get proWeekExampleDana => 'Friday works if the copy is final.';
+
+  @override
+  String get proWeekExampleYou => 'You’ll have it Tuesday night.';
+
+  @override
+  String get proWeekExampleMarcus => 'I still have two comments.';
+
+  @override
+  String proWeekExampleNames(String who) {
+    String _temp0 = intl.Intl.selectLogic(
+      who,
+      {
+        'maya': 'Maya',
+        'leo': 'Leo',
+        'dana': 'Dana',
+        'marcus': 'Marcus',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get omiProPlanName => 'Omi Pro';
 
   @override

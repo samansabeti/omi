@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-ios-home-not-started.png",
+      "platform": "mobile-ios",
+      "description": "Home after Not Now, week not started",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "002-mobile-ios-gift-sheet.png",
+      "platform": "mobile-ios",
+      "description": "Gift sheet, opens once on app open",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "003-mobile-ios-home-in-the-week.png",
+      "platform": "mobile-ios",
+      "description": "Home during the week",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-ios-week-sheet.png",
+      "platform": "mobile-ios",
+      "description": "Week sheet opened from the Home line",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "005-mobile-ios-home-last-day.png",
+      "platform": "mobile-ios",
+      "description": "Home on the last day",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "006-mobile-ios-last-day.png",
+      "platform": "mobile-ios",
+      "description": "Last-day page",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "007-mobile-ios-last-day-nothing-recorded.png",
+      "platform": "mobile-ios",
+      "description": "Last-day page with nothing recorded",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "008-mobile-ios-home-back-on-free.png",
+      "platform": "mobile-ios",
+      "description": "Home after the week",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "009-mobile-ios-back-on-free.png",
+      "platform": "mobile-ios",
+      "description": "Back on Free sheet",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "010-mobile-ios-waiting-recordings.png",
+      "platform": "mobile-ios",
+      "description": "Gift sheet opened from waiting recordings",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "011-mobile-ios-phone-transcript-card.png",
+      "platform": "mobile-ios",
+      "description": "Card above a phone transcript",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "012-mobile-ios-phone-transcript.png",
+      "platform": "mobile-ios",
+      "description": "Gift sheet opened from a phone transcript",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "013-mobile-ios-gift-sheet-dark.png",
+      "platform": "mobile-ios",
+      "description": "Gift sheet, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "014-mobile-ios-home-in-the-week-dark.png",
+      "platform": "mobile-ios",
+      "description": "Home during the week, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "015-mobile-ios-week-sheet-dark.png",
+      "platform": "mobile-ios",
+      "description": "Week sheet, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "016-mobile-ios-back-on-free-dark.png",
+      "platform": "mobile-ios",
+      "description": "Back on Free sheet, dark",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}

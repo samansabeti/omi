@@ -2849,7 +2849,8 @@ enum PaywallOpenedSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  proWeek("pro_week");
   const PaywallOpenedSource(this.wireName);
   final String wireName;
 }
@@ -2943,7 +2944,8 @@ enum UpgradePlanSelectedSource {
   heldRecording("held_recording"),
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
-  heldAudio("held_audio");
+  heldAudio("held_audio"),
+  proWeek("pro_week");
   const UpgradePlanSelectedSource(this.wireName);
   final String wireName;
 }
@@ -3015,7 +3017,8 @@ enum CheckoutOpenedSource {
   freeMinutesWarning("free_minutes_warning"),
   settings("settings"),
   mobileChat("mobile_chat"),
-  onDeviceOverflow("on_device_overflow");
+  onDeviceOverflow("on_device_overflow"),
+  proWeek("pro_week");
   const CheckoutOpenedSource(this.wireName);
   final String wireName;
 }
@@ -3589,7 +3592,8 @@ enum PaywallVariantShownSource {
   heldRecordingDetail("held_recording_detail"),
   freeMinutesWarning("free_minutes_warning"),
   heldAudio("held_audio"),
-  homeNextLaunch("home_next_launch");
+  homeNextLaunch("home_next_launch"),
+  proWeek("pro_week");
   const PaywallVariantShownSource(this.wireName);
   final String wireName;
 }
@@ -4235,6 +4239,57 @@ final class PlanMinutesWarningDismissed extends RegisteredEvent {
   String get wireName => "Plan Minutes Warning Dismissed";
   @override
   Map<String, Object> get properties => {"threshold": threshold};
+}
+
+enum ProWeekShownSurface {
+  appOpen("app_open"),
+  homeRow("home_row"),
+  waitingRecording("waiting_recording"),
+  phoneTranscript("phone_transcript"),
+  week("week"),
+  lastDay("last_day"),
+  backOnFree("back_on_free");
+  const ProWeekShownSurface(this.wireName);
+  final String wireName;
+}
+
+final class ProWeekShown extends RegisteredEvent {
+  const ProWeekShown({required this.surface});
+  final ProWeekShownSurface surface;
+  @override
+  String get wireName => "Pro Week Shown";
+  @override
+  Map<String, Object> get properties => {"surface": surface.wireName};
+}
+
+enum ProWeekChoiceSurface {
+  appOpen("app_open"),
+  homeRow("home_row"),
+  waitingRecording("waiting_recording"),
+  phoneTranscript("phone_transcript"),
+  week("week"),
+  lastDay("last_day"),
+  backOnFree("back_on_free");
+  const ProWeekChoiceSurface(this.wireName);
+  final String wireName;
+}
+
+enum ProWeekChoiceChoice {
+  startWeek("start_week"),
+  checkout("checkout"),
+  dismissed("dismissed");
+  const ProWeekChoiceChoice(this.wireName);
+  final String wireName;
+}
+
+final class ProWeekChoice extends RegisteredEvent {
+  const ProWeekChoice({required this.surface, required this.choice});
+  final ProWeekChoiceSurface surface;
+  final ProWeekChoiceChoice choice;
+  @override
+  String get wireName => "Pro Week Choice";
+  @override
+  Map<String, Object> get properties => {"surface": surface.wireName, "choice": choice.wireName};
 }
 
 final class MobileDeviceHealthDailyRingRead extends RegisteredEvent {

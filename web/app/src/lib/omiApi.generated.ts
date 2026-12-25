@@ -4697,6 +4697,13 @@ export interface PrivateCloudSyncResponse {
   private_cloud_sync_enabled: boolean;
 }
 
+export interface ProWeekResponse {
+  ends_at?: number | null;
+  started_at?: number | null;
+  state: "unavailable" | "available" | "active" | "ended" | "kept";
+  transcription_seconds?: number | null;
+}
+
 export interface ProactiveMaterializationDeferral {
   code: "tail_question" | "streaming_tail";
   intent_id: string;
@@ -6008,6 +6015,10 @@ export interface SpellingItem {
   context?: SpellingContext | null;
   options: Array<string>;
   term_id: string;
+}
+
+export interface StartProWeekRequest {
+  source: "app_open" | "home_row" | "waiting_recording" | "phone_transcript";
 }
 
 export interface StatusResponse {
@@ -7859,6 +7870,7 @@ export interface OmiApiSchemas {
   "PluginResult": PluginResult;
   "PricingOption": PricingOption;
   "PrivateCloudSyncResponse": PrivateCloudSyncResponse;
+  "ProWeekResponse": ProWeekResponse;
   "ProactiveMaterializationDeferral": ProactiveMaterializationDeferral;
   "ProactiveMaterializationReceipt": ProactiveMaterializationReceipt;
   "ProactiveMaterializationReceiptOutcome": ProactiveMaterializationReceiptOutcome;
@@ -8037,6 +8049,7 @@ export interface OmiApiSchemas {
   "SpellingContext": SpellingContext;
   "SpellingContextSegment": SpellingContextSegment;
   "SpellingItem": SpellingItem;
+  "StartProWeekRequest": StartProWeekRequest;
   "StatusResponse": StatusResponse;
   "StoreMeetingRequest": StoreMeetingRequest;
   "StoreMeetingResponse": StoreMeetingResponse;
@@ -12906,6 +12919,26 @@ export interface OmiApiPaths {
       operationId: "get_user_paywall_status_v1_users_me_paywall_get";
       responses: {
         "200": PaywallStatusResponse;
+        "401": void;
+        "422": HTTPValidationError;
+      };
+    };
+  };
+  "/v1/users/me/pro-week": {
+    get: {
+      operationId: "get_pro_week_v1_users_me_pro_week_get";
+      responses: {
+        "200": ProWeekResponse;
+        "401": void;
+        "422": HTTPValidationError;
+      };
+    };
+  };
+  "/v1/users/me/pro-week/start": {
+    post: {
+      operationId: "start_pro_week_v1_users_me_pro_week_start_post";
+      responses: {
+        "200": ProWeekResponse;
         "401": void;
         "422": HTTPValidationError;
       };
@@ -23302,6 +23335,46 @@ export async function get_user_paywall_status_v1_users_me_paywall_get(query: { p
       ...(header.X_Device_Id_Hash !== undefined ? { "X-Device-Id-Hash": String(header.X_Device_Id_Hash) } : {}),
       ...(header.X_App_Version !== undefined ? { "X-App-Version": String(header.X_App_Version) } : {}),
     },
+  });
+  if (!_res.ok) throw new OmiApiError(_res.status, _res);
+  return _res.status === 204 ? (undefined as any) : await _res.json();
+}
+
+export async function get_pro_week_v1_users_me_pro_week_get(header: { authorization?: string, X_App_Platform?: string, X_Device_Id_Hash?: string, X_App_Version?: string }, init?: OmiApiClientInit): Promise<ProWeekResponse> {
+  const _base = init?.baseURL ?? "";
+  const _path = `/v1/users/me/pro-week`;
+  const _search = "";
+  const _res = await fetch(`${_base}${_path}${_search}`, {
+    method: "GET",
+    headers: {
+      ...(init?.token ? { Authorization: `Bearer ${init.token}` } : {}),
+      ...init?.headers,
+      ...(header.authorization !== undefined ? { "authorization": String(header.authorization) } : {}),
+      ...(header.X_App_Platform !== undefined ? { "X-App-Platform": String(header.X_App_Platform) } : {}),
+      ...(header.X_Device_Id_Hash !== undefined ? { "X-Device-Id-Hash": String(header.X_Device_Id_Hash) } : {}),
+      ...(header.X_App_Version !== undefined ? { "X-App-Version": String(header.X_App_Version) } : {}),
+    },
+  });
+  if (!_res.ok) throw new OmiApiError(_res.status, _res);
+  return _res.status === 204 ? (undefined as any) : await _res.json();
+}
+
+export async function start_pro_week_v1_users_me_pro_week_start_post(header: { authorization?: string, X_App_Platform?: string, X_Device_Id_Hash?: string, X_App_Version?: string }, body: StartProWeekRequest, init?: OmiApiClientInit): Promise<ProWeekResponse> {
+  const _base = init?.baseURL ?? "";
+  const _path = `/v1/users/me/pro-week/start`;
+  const _search = "";
+  const _res = await fetch(`${_base}${_path}${_search}`, {
+    method: "POST",
+    headers: {
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(init?.token ? { Authorization: `Bearer ${init.token}` } : {}),
+      ...init?.headers,
+      ...(header.authorization !== undefined ? { "authorization": String(header.authorization) } : {}),
+      ...(header.X_App_Platform !== undefined ? { "X-App-Platform": String(header.X_App_Platform) } : {}),
+      ...(header.X_Device_Id_Hash !== undefined ? { "X-Device-Id-Hash": String(header.X_Device_Id_Hash) } : {}),
+      ...(header.X_App_Version !== undefined ? { "X-App-Version": String(header.X_App_Version) } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
   });
   if (!_res.ok) throw new OmiApiError(_res.status, _res);
   return _res.status === 204 ? (undefined as any) : await _res.json();

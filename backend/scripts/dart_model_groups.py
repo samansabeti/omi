@@ -621,6 +621,10 @@ SCHEMA_GROUPS = {
         'output': DEFAULT_OUTPUT_DIR / 'experiments_wire.g.dart',
         'schemas': ('ExperimentAssignment', 'ExperimentAssignmentsResponse'),
     },
+    'pro_week': {
+        'output': DEFAULT_OUTPUT_DIR / 'pro_week_wire.g.dart',
+        'schemas': ('ProWeekResponse',),
+    },
     'flags': {
         'output': DEFAULT_OUTPUT_DIR / 'flags_wire.g.dart',
         'schemas': ('ClientFlag', 'ClientFlagsResponse'),

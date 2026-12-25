@@ -18814,6 +18814,319 @@
     "@freeCapBody": {
         "description": "Explain that free cloud transcription has paused. Do not imply recording is active."
     },
+    "proWeekGiftTitle": "A week of Omi Pro.\nNo card needed.",
+    "@proWeekGiftTitle": {
+        "description": "Title of the sheet that offers one free week of Omi Pro.",
+        "allowEnglishFallback": true
+    },
+    "proWeekHoliday": "A holiday gift from Omi",
+    "@proWeekHoliday": {
+        "description": "Small line above the title of the free week sheet, during the holidays.",
+        "allowEnglishFallback": true
+    },
+    "proWeekWhatYouGet": "What you get",
+    "@proWeekWhatYouGet": {
+        "description": "Heading of the table that compares Free with the free Pro week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekName": "Pro week",
+    "@proWeekName": {
+        "description": "Column heading: the free week of Omi Pro.",
+        "allowEnglishFallback": true
+    },
+    "proWeekOmiCloud": "Omi Cloud",
+    "@proWeekOmiCloud": {
+        "description": "Omi's cloud transcription, a product name.",
+        "allowEnglishFallback": true
+    },
+    "proWeekHoursAMonth": "{hours}h a month",
+    "@proWeekHoursAMonth": {
+        "description": "Free plan's Omi Cloud time in the table.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekUnlimited": "Unlimited",
+    "@proWeekUnlimited": {
+        "description": "Omi Cloud time in the Pro week, in the table.",
+        "allowEnglishFallback": true
+    },
+    "proWeekVoices": "Voices you name",
+    "@proWeekVoices": {
+        "description": "Table row: people whose voice the reader names.",
+        "allowEnglishFallback": true
+    },
+    "proWeekEachTime": "Each time",
+    "@proWeekEachTime": {
+        "description": "On Free a voice is named in every recording again.",
+        "allowEnglishFallback": true
+    },
+    "proWeekRemembered": "Remembered",
+    "@proWeekRemembered": {
+        "description": "In the Pro week a named voice is recognized later.",
+        "allowEnglishFallback": true
+    },
+    "proWeekEndsNote": "On {date} you’re back on Free. Nothing to cancel.",
+    "@proWeekEndsNote": {
+        "description": "What happens after the free week.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "proWeekStart": "Start Free Week",
+    "@proWeekStart": {
+        "description": "Button: starts the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekYourFree": "Your free Pro week",
+    "@proWeekYourFree": {
+        "description": "Home line for a free week that has not started.",
+        "allowEnglishFallback": true
+    },
+    "proWeekNoCard": "No card",
+    "@proWeekNoCard": {
+        "description": "Next to Start on the Home line.",
+        "allowEnglishFallback": true
+    },
+    "proWeekDaysLeft": "{count} days of Pro left",
+    "@proWeekDaysLeft": {
+        "description": "Home line during the free week; count is 2 to 7.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekLastDay": "Last day of Pro",
+    "@proWeekLastDay": {
+        "description": "Home line on the last day of the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekSeeWeek": "See Your Week",
+    "@proWeekSeeWeek": {
+        "description": "Home line's action on the last day.",
+        "allowEnglishFallback": true
+    },
+    "proWeekUnlimitedMinutes": "Unlimited minutes",
+    "@proWeekUnlimitedMinutes": {
+        "description": "Title of the sheet about the running free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekDaysUsed": "{count} days left. {time} used so far.",
+    "@proWeekDaysUsed": {
+        "description": "Under the title: days left and Omi Cloud time used; count is 2 to 7.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "proWeekOnNow": "On now",
+    "@proWeekOnNow": {
+        "description": "Label on the Omi Pro card while the free week runs.",
+        "allowEnglishFallback": true
+    },
+    "proWeekProDetail": "Knows who said what. Catches more words.",
+    "@proWeekProDetail": {
+        "description": "What Omi Pro adds.",
+        "allowEnglishFallback": true
+    },
+    "proWeekFrom": "From {date}",
+    "@proWeekFrom": {
+        "description": "Heading: what applies from the day the free week ends.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "proWeekFreeDetail": "{hours} hours a month. You name each voice.",
+    "@proWeekFreeDetail": {
+        "description": "What Free has after the week.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekKeep": "Keep Omi Pro",
+    "@proWeekKeep": {
+        "description": "Button: buys Omi Pro.",
+        "allowEnglishFallback": true
+    },
+    "proWeekInCloud": "in Omi Cloud this week",
+    "@proWeekInCloud": {
+        "description": "Under a large time, such as 6h 40m.",
+        "allowEnglishFallback": true
+    },
+    "proWeekTomorrow": "Tomorrow you’re back to {hours} hours a month.",
+    "@proWeekTomorrow": {
+        "description": "Last day of the free week.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekToday": "Later today you’re back to {hours} hours a month.",
+    "@proWeekToday": {
+        "description": "Last hours of the free week.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekGoBack": "Go Back to Free",
+    "@proWeekGoBack": {
+        "description": "Closes the last day page without buying.",
+        "allowEnglishFallback": true
+    },
+    "proWeekBackOnFree": "Back on Free",
+    "@proWeekBackOnFree": {
+        "description": "The free week is over.",
+        "allowEnglishFallback": true
+    },
+    "proWeekGetPro": "Get Pro",
+    "@proWeekGetPro": {
+        "description": "Home line's action after the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekGetOmiPro": "Get Omi Pro",
+    "@proWeekGetOmiPro": {
+        "description": "Button: buys Omi Pro after the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekYours": "Your Pro week",
+    "@proWeekYours": {
+        "description": "Above a large time in the recap of the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekInCloudSevenDays": "in Omi Cloud in 7 days",
+    "@proWeekInCloudSevenDays": {
+        "description": "Under a large time in the recap of the free week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekSpeakerNames": "Speaker names",
+    "@proWeekSpeakerNames": {
+        "description": "Table row.",
+        "allowEnglishFallback": true
+    },
+    "proWeekAutomatic": "Automatic",
+    "@proWeekAutomatic": {
+        "description": "Speaker names in the Pro week.",
+        "allowEnglishFallback": true
+    },
+    "proWeekByHand": "By hand",
+    "@proWeekByHand": {
+        "description": "Speaker names on Free.",
+        "allowEnglishFallback": true
+    },
+    "proWeekUnlock": "{count, plural, =1{Unlock it with a free week of Omi Pro} other{Unlock all {count} with a free week of Omi Pro}}",
+    "@proWeekUnlock": {
+        "description": "Title of the free week sheet opened from recordings that wait for a plan.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "proWeekKeptSafe": "{time}, kept safe.",
+    "@proWeekKeptSafe": {
+        "description": "Total length of the waiting recordings.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "proWeekEndsByItself": "Ends by itself after 7 days.",
+    "@proWeekEndsByItself": {
+        "description": "After 'No card needed.'",
+        "allowEnglishFallback": true
+    },
+    "proWeekNoCardNeeded": "No card needed.",
+    "@proWeekNoCardNeeded": {
+        "description": "Bold, before 'Ends by itself after 7 days.'",
+        "allowEnglishFallback": true
+    },
+    "proWeekWhoSaidWhat": "Who said what?",
+    "@proWeekWhoSaidWhat": {
+        "description": "Card above a transcript this phone wrote, which has no speakers.",
+        "allowEnglishFallback": true
+    },
+    "proWeekCloudCanTell": "Omi Cloud can tell you",
+    "@proWeekCloudCanTell": {
+        "description": "Under 'Who said what?'.",
+        "allowEnglishFallback": true
+    },
+    "proWeekTryFree": "Try Free",
+    "@proWeekTryFree": {
+        "description": "Button on that card: opens the free week sheet.",
+        "allowEnglishFallback": true
+    },
+    "proWeekSeeWho": "See who said what in your next recording",
+    "@proWeekSeeWho": {
+        "description": "Title of the free week sheet opened from a phone transcript.",
+        "allowEnglishFallback": true
+    },
+    "proWeekNameOnce": "Name a voice once and Omi remembers it.",
+    "@proWeekNameOnce": {
+        "description": "Under that title.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleMaya": "Let’s ship the beta on Friday.",
+    "@proWeekExampleMaya": {
+        "description": "Example line Maya says.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleLeo": "I’ll have the fixes in by Thursday.",
+    "@proWeekExampleLeo": {
+        "description": "Example line Leo says.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleDana": "Friday works if the copy is final.",
+    "@proWeekExampleDana": {
+        "description": "Example line Dana says.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleYou": "You’ll have it Tuesday night.",
+    "@proWeekExampleYou": {
+        "description": "Example line the reader says.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleMarcus": "I still have two comments.",
+    "@proWeekExampleMarcus": {
+        "description": "Example line Marcus says.",
+        "allowEnglishFallback": true
+    },
+    "proWeekExampleNames": "{who, select, maya{Maya} leo{Leo} dana{Dana} marcus{Marcus} other{}}",
+    "@proWeekExampleNames": {
+        "description": "First names in the example lines.",
+        "allowEnglishFallback": true,
+        "placeholders": {
+            "who": {
+                "type": "String"
+            }
+        }
+    },
     "omiProPlanName": "Omi Pro",
     "@omiProPlanName": {
         "description": "Product name of the paid plan; keep the brand name"

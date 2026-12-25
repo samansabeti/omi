@@ -2822,6 +2822,14 @@
    "identified": true,
    "purpose": "debug"
   },
+  "Pro Week Shown": {
+   "est_events_per_day": 300,
+   "identified": true
+  },
+  "Pro Week Choice": {
+   "est_events_per_day": 300,
+   "identified": true
+  },
   "WAL Speech Retention Observed": {
    "est_events_per_day": 550,
    "identified": true,

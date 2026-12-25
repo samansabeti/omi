@@ -39,6 +39,7 @@ import 'package:omi/pages/conversations/widgets/conversation_list_item.dart';
 import 'package:omi/pages/conversations/widgets/date_list_item.dart';
 import 'package:omi/pages/conversations/widgets/day_summary_link.dart';
 import 'package:omi/pages/conversations/widgets/empty_conversations.dart';
+import 'package:omi/pages/pro_week/pro_week_line.dart';
 import 'package:omi/pages/conversations/widgets/recording_list_item.dart';
 import 'package:omi/pages/episodes/episode_presentation.dart';
 import 'package:omi/pages/held_audio/held_audio_views.dart';
@@ -1121,6 +1122,7 @@ class _ConversationsPageState extends State<ConversationsPage>
           controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            if (defaultView) const SliverToBoxAdapter(child: ProWeekSlot()),
             // Keep the one prompt under Today, after live/finishing and before saved conversations.
             if (defaultView)
               SliverToBoxAdapter(

@@ -433,6 +433,8 @@ def experiment_config(stored_payload: str | None, args: argparse.Namespace, now:
             audience['first_connection_within_days'] = days
     if args.plans is not None:
         audience['plans'] = args.plans
+    if args.never_subscribed is not None:
+        audience['never_subscribed'] = args.never_subscribed
     if args.min_build is not None:
         audience['min_build'] = {
             platform: int(_number(build, '--min-build'))
@@ -631,6 +633,11 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument('--audience', choices=AUDIENCES, help='default all: every account that asks')
         command.add_argument('--days', type=int, help='wearers: recorded within N days; new-owners: first N days')
         command.add_argument('--plans', nargs='*', choices=flag_experiments.PLANS)
+        command.add_argument(
+            '--never-subscribed',
+            action=argparse.BooleanOptionalAction,
+            help='only accounts that never had a trial, a plan, a code or an order grant',
+        )
         command.add_argument('--min-build', nargs='*', metavar='PLATFORM=BUILD')
         command.add_argument('--start', metavar='now|ISO-8601', help='nobody is enrolled before it')
         command.add_argument('--override', nargs='+', metavar='UID=ARM', help='QA: shown that arm, never counted')

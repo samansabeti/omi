@@ -9,7 +9,9 @@ import 'package:omi/pages/conversations/home/home_row_shell.dart';
 import 'package:omi/pages/held_audio/held_audio_views.dart';
 import 'package:omi/pages/home/widgets/plan_choice_row.dart';
 import 'package:omi/pages/paywall/value_moment_paywall.dart';
+import 'package:omi/pages/pro_week/pro_week_gift_sheet.dart';
 import 'package:omi/providers/usage_provider.dart';
+import 'package:omi/services/pro_week/pro_week.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/widgets/freemium_switch_dialog.dart';
@@ -49,6 +51,8 @@ class _HomeLockedRowViewState extends State<HomeLockedRowView> {
       // for a declined first charge instead of starting another purchase.
       if (PlanChoice.of(context.read<UsageProvider?>())?.trialChargeDeclined == true) {
         await FreemiumSwitchHandler.openHeldRecordingUpgrade(context, source: 'held_audio');
+      } else if (ProWeekController.instance.available) {
+        await showProWeekGift(context, ProWeekGiftSource.waitingRecording, waiting: widget.row);
       } else {
         await openHeldAudioPlansAsync(context);
       }

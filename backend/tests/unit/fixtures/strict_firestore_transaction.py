@@ -39,6 +39,8 @@ from typing import Any
 from google.cloud.firestore_v1.transforms import SERVER_TIMESTAMP, Increment
 from google.cloud.firestore_v1.field_path import FieldPath
 
+from database import pro_week
+
 
 class ReadAfterWriteError(RuntimeError):
     """Raised when a transaction performs a read after staging a write."""
@@ -213,6 +215,8 @@ class StrictFirestoreDocument:
                     'wal_duplicate_merge_target_v1',
                 ],
                 ['subscription'],
+                ['pro_week'],
+                pro_week.FIELDS,
                 ['subscription', 'stripe_renewal_state'],
                 ['subscription', 'stripe_renewal_state', 'stripe_customer_id'],
                 ['subscription', 'stripe_renewal_state', 'subscription_promo'],

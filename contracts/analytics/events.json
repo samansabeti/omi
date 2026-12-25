@@ -4282,7 +4282,8 @@
             "held_recording_detail",
             "free_minutes_warning",
             "held_audio",
-            "home_next_launch"
+            "home_next_launch",
+            "pro_week"
           ]
         },
         "currentPlan": {
@@ -4390,7 +4391,8 @@
             "held_recording",
             "held_recording_detail",
             "free_minutes_warning",
-            "held_audio"
+            "held_audio",
+            "pro_week"
           ]
         }
       },
@@ -4468,7 +4470,8 @@
             "free_minutes_warning",
             "settings",
             "mobile_chat",
-            "on_device_overflow"
+            "on_device_overflow",
+            "pro_week"
           ]
         },
         "provider": {
@@ -5231,7 +5234,8 @@
             "held_recording_detail",
             "free_minutes_warning",
             "held_audio",
-            "home_next_launch"
+            "home_next_launch",
+            "pro_week"
           ]
         }
       },
@@ -6243,6 +6247,69 @@
       },
       "consumers": [
         "plan-minutes-warning"
+      ],
+      "correlation": null
+    },
+    {
+      "id": "proWeekShown",
+      "wire_name": "Pro Week Shown",
+      "status": "active",
+      "replaced_by": null,
+      "phase": "point",
+      "intent": null,
+      "properties": {
+        "surface": {
+          "type": "enum",
+          "wire_name": "surface",
+          "values": [
+            "app_open",
+            "home_row",
+            "waiting_recording",
+            "phone_transcript",
+            "week",
+            "last_day",
+            "back_on_free"
+          ]
+        }
+      },
+      "consumers": [
+        "pro-week"
+      ],
+      "correlation": null
+    },
+    {
+      "id": "proWeekChoice",
+      "wire_name": "Pro Week Choice",
+      "status": "active",
+      "replaced_by": null,
+      "phase": "point",
+      "intent": null,
+      "properties": {
+        "surface": {
+          "type": "enum",
+          "wire_name": "surface",
+          "values": [
+            "app_open",
+            "home_row",
+            "waiting_recording",
+            "phone_transcript",
+            "week",
+            "last_day",
+            "back_on_free"
+          ]
+        },
+        "choice": {
+          "type": "enum",
+          "wire_name": "choice",
+          "values": [
+            "start_week",
+            "checkout",
+            "dismissed"
+          ]
+        }
+      },
+      "consumers": [
+        "pro-week"
       ],
       "correlation": null
     },

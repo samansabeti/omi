@@ -69,6 +69,11 @@ KNOWN_RAW = {
         'Shopify prepaid grant claim for a signed-in user with no profile yet: merge-set of subscription_promo '
         'only, in the same read-first claim transaction; writes no privacy, deletion or Stripe field.',
     ),
+    ('database/pro_week.py', 'start._start', 'users', 'update'): (
+        1,
+        'Free Pro week: writes only pro_week and subscription_promo on an existing profile, in the transaction '
+        'that reads it first and refuses a payer, a former payer, any earlier promo and a second week.',
+    ),
     ('database/play_subscriptions.py', 'set_user_fields', 'users', 'update'): (
         1,
         'Exists-only update of the Google Play purchase pointer, pending token and customer flag.',

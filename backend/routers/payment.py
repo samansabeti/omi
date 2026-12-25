@@ -41,6 +41,7 @@ from database import (
     memories as memories_db,
     action_items as action_items_db,
     promotion_redemptions as redemptions_db,
+    pro_week as pro_week_db,
 )
 from database.locked_content import has_recoverable_locked_content
 from database.redis_db import claim_payment_recovery_notification, set_credits_invalidation_signal
@@ -1158,7 +1159,10 @@ def create_checkout_session_endpoint(
     # subscriber promised something this checkout cannot give, so refuse rather than charge at once.
     # Checked before either reactivation path: a stale free-trial button must never undo a scheduled
     # cancellation (reactivation clears cancel_at_period_end); a plain resubscribe sends no trial.
-    if request.trial_days and (users_db.get_stripe_customer_id(uid) or play_subscriptions_db.is_play_customer(uid)):
+    # The free Pro week was this account's trial: a card trial on top would make it 14 free days.
+    if request.trial_days and (
+        users_db.get_stripe_customer_id(uid) or play_subscriptions_db.is_play_customer(uid) or pro_week_db.had_week(uid)
+    ):
         raise HTTPException(status_code=400, detail="trial_unavailable")
     # Trial-terms experiment: a reader assigned yearly-only gets free days on the yearly plan alone.
     if request.trial_days and paywall_tests.monthly_trial_refused(
@@ -3253,7 +3257,8 @@ def get_paypal_payment_details_endpoint(uid: str = Depends(auth.get_current_user
 @router.get("/v1/payments/success", response_class=HTMLResponse)
 def stripe_success(session_id: str = Query(...)):
     # The subscription is updated via webhook. This page is just for user feedback.
-    return HTMLResponse(content="""
+    return HTMLResponse(
+        content="""
         <html>
             <head><title>Success</title></head>
             <body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; flex-direction: column;">
@@ -3261,12 +3266,14 @@ def stripe_success(session_id: str = Query(...)):
                 <p>Your subscription is now active. You can close this window and return to the app.</p>
             </body>
         </html>
-    """)
+    """
+    )
 
 
 @router.get("/v1/payments/cancel", response_class=HTMLResponse)
 def stripe_cancel():
-    return HTMLResponse(content="""
+    return HTMLResponse(
+        content="""
         <html>
             <head><title>Cancelled</title></head>
             <body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; flex-direction: column;">
@@ -3274,7 +3281,8 @@ def stripe_cancel():
                 <p>Your payment process was cancelled. You can return to the app.</p>
             </body>
         </html>
-    """)
+    """
+    )
 
 
 def _customer_has_prepaid_subscription(customer_id: str) -> bool:
@@ -3343,7 +3351,8 @@ def create_customer_portal_endpoint(uid: str = Depends(auth.get_current_user_uid
 
 @router.get("/v1/payments/portal-return", response_class=HTMLResponse)
 def portal_return():
-    return HTMLResponse(content="""
+    return HTMLResponse(
+        content="""
         <html>
             <head><title>Portal Complete</title></head>
             <body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; flex-direction: column;">
@@ -3351,7 +3360,8 @@ def portal_return():
                 <p>Your payment settings have been updated. You can close this window and return to the app.</p>
             </body>
         </html>
-    """)
+    """
+    )
 
 
 @router.get("/v1/payment-methods/status", response_model=PaymentMethodStatusResponse)

@@ -17,10 +17,21 @@ from typing import Any, Optional
 
 from google.cloud.firestore_v1 import transactional
 
+from config.subscription_promo import PROMO_FIELD
 from database._client import get_firestore_client, run_transactional
+from database.play_subscriptions import HISTORY_FIELDS
 
 USER_FIELD = 'flag_experiments'
-_USER_FIELDS = [USER_FIELD, 'subscription', 'first_device_paired_at', 'paired_pendants']
+# What an audience may ask of the account document (``utils.flag_experiments.Facts``).
+AUDIENCE_FIELDS = [
+    'subscription',
+    'first_device_paired_at',
+    'paired_pendants',
+    'stripe_customer_id',
+    PROMO_FIELD,
+    *HISTORY_FIELDS,
+]
+_USER_FIELDS = [USER_FIELD, *AUDIENCE_FIELDS]
 READ_TIMEOUT_SECONDS = 3.0
 
 

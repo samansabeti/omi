@@ -4727,6 +4727,10 @@ FIELD_SITES = {
     'utils/processing_backlog.py': [
         ('allowance_increased.limit', 'status', "'active'", ('current_period_end', 'status'))
     ],
+    # Free Pro week: subscription_promo status. No conversation lifecycle.
+    'database/pro_week.py': [
+        ('start._start', 'status', "'active'", ('expires_at', 'granted_at', 'plan', 'source', 'status')),
+    ],
     # Shopify prepaid grant (SCA-9589): grant-document and subscription_promo status, webhook replies and the
     # claim response. None writes a conversation lifecycle.
     'database/shopify_prepaid_grants.py': [

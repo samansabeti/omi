@@ -30,6 +30,7 @@ import 'package:omi/pages/conversation_detail/widgets/speaker_labeling_session_b
 import 'package:omi/pages/conversation_detail/widgets/speaker_quick_picker.dart';
 import 'package:omi/pages/conversation_detail/widgets/speaker_summary_action.dart';
 import 'package:omi/pages/conversation_detail/widgets/speaker_tag_outcome.dart';
+import 'package:omi/pages/pro_week/pro_week_speakers_card.dart';
 import 'package:omi/providers/connectivity_provider.dart';
 import 'package:omi/providers/conversations_v3_provider.dart';
 import 'package:omi/providers/people_provider.dart';
@@ -723,6 +724,7 @@ class _TranscriptWidgetsState extends State<TranscriptWidgets> with AutomaticKee
               const Padding(
                   padding: EdgeInsets.only(bottom: OmiSpacing.sm), child: OmiSpinner(size: OmiSpinnerSize.small)),
             ),
+          if (onDevice) ('pro-week-speakers', const ProWeekSpeakersCard()),
           if (segments.isNotEmpty)
             (
               'transcript-heading',

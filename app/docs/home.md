@@ -22,6 +22,11 @@ the slot may hold the quiet-payer row ("No recordings in 5 days", `QuietPayerRow
 decides for itself. Behind `mobile-home-quiet-owner-row-v2` the same row also shows to half of the other
 owners in the same situation ([test](../../product/experiments/home-quiet-owner-row.md)).
 
+Behind the server-assigned `pro-week` test, `ProWeekSlot` puts one 48pt line above Today: the free week to
+start, the days left, the last day, or "Back on Free" ([test](../../product/experiments/pro-week.md)). It is not
+a prompt: it never takes the slot. The offer and the last-day page also open by themselves once each, through
+the prompt queue (`ProWeekPrompt`).
+
 The free-minutes row (`FreeMinutesRow`, "150 of 300 free minutes used") shows to a free Omi
 owner at 50% and again at 70% of the month's cloud minutes. It is a plain row on the page, not a
 card. The server decides who sees it and what it says: the subscription read carries an optional

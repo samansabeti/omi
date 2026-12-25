@@ -75,6 +75,7 @@ from routers import (
     play_billing,
     superwall,
     redeem_code,
+    pro_week,
     shopify_prepaid,
     storefront,
     integration,
@@ -279,6 +280,7 @@ ROUTER_MOUNTS: tuple[Mount, ...] = (
     Mount(superwall),  # the app's transaction id and the Cloud Task of a held first report
     Mount(redeem_code),
     Mount(shopify_prepaid),
+    Mount(pro_week),
     Mount(storefront),
     Mount(api_key_management, attr='mcp_router'),
     Mount(mcp),

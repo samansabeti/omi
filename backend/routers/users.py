@@ -90,6 +90,7 @@ from config import prepaid_code_redeem as prepaid_code_config
 from config import shopify_prepaid_grant as shopify_grant_config
 from utils import shopify_prepaid_grants, subscription_mutation
 import database.play_subscriptions as play_subscriptions_db
+import database.pro_week as pro_week_db
 from config.daily_summary_depth import DEFAULT_DAILY_SUMMARY_DEPTH, DailySummaryDepth
 from utils.sync.held_audio_summary import attach_subscription_batch_held_audio, attach_subscription_held_audio
 from config.stt_cap_dispatch import any_execution_admission_enabled as funded_processing_enabled
@@ -1541,12 +1542,16 @@ def _read_subscription_usage(uid: str, already_read: dict[str, Any]) -> Any:
 
 
 def _never_subscribed(uid: str) -> bool:
-    """No Stripe customer and no Play subscription ever: the only readers a trial may be promised to.
+    """No Stripe customer, no Play subscription and no free Pro week ever: the only readers a trial may be promised to.
 
     Fails closed: when a lookup is unavailable the client must not promise a trial checkout refuses.
     """
     try:
-        return not users_db.get_stripe_customer_id(uid) and not play_subscriptions_db.is_play_customer(uid)
+        return not (
+            users_db.get_stripe_customer_id(uid)
+            or play_subscriptions_db.is_play_customer(uid)
+            or pro_week_db.had_week(uid)
+        )
     except Exception:  # noqa: BLE001 - eligibility is a promotion hint, never worth a 500
         return False
 

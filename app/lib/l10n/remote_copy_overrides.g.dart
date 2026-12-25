@@ -3173,6 +3173,46 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'privateLabel',
     'privateMemories',
     'pro',
+    'proWeekAutomatic',
+    'proWeekBackOnFree',
+    'proWeekByHand',
+    'proWeekCloudCanTell',
+    'proWeekEachTime',
+    'proWeekEndsByItself',
+    'proWeekExampleDana',
+    'proWeekExampleLeo',
+    'proWeekExampleMarcus',
+    'proWeekExampleMaya',
+    'proWeekExampleYou',
+    'proWeekGetOmiPro',
+    'proWeekGetPro',
+    'proWeekGiftTitle',
+    'proWeekGoBack',
+    'proWeekHoliday',
+    'proWeekInCloud',
+    'proWeekInCloudSevenDays',
+    'proWeekKeep',
+    'proWeekLastDay',
+    'proWeekName',
+    'proWeekNameOnce',
+    'proWeekNoCard',
+    'proWeekNoCardNeeded',
+    'proWeekOmiCloud',
+    'proWeekOnNow',
+    'proWeekProDetail',
+    'proWeekRemembered',
+    'proWeekSeeWeek',
+    'proWeekSeeWho',
+    'proWeekSpeakerNames',
+    'proWeekStart',
+    'proWeekTryFree',
+    'proWeekUnlimited',
+    'proWeekUnlimitedMinutes',
+    'proWeekVoices',
+    'proWeekWhatYouGet',
+    'proWeekWhoSaidWhat',
+    'proWeekYourFree',
+    'proWeekYours',
     'proceedAnyway',
     'process',
     'processAudio',
@@ -4986,6 +5026,15 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'preparingModel': ['model'],
     'previewImageLabel': ['index', 'total'],
     'privateAppsCount': ['count'],
+    'proWeekDaysLeft': ['count'],
+    'proWeekDaysUsed': ['count', 'time'],
+    'proWeekEndsNote': ['date'],
+    'proWeekFreeDetail': ['hours'],
+    'proWeekFrom': ['date'],
+    'proWeekHoursAMonth': ['hours'],
+    'proWeekKeptSafe': ['time'],
+    'proWeekToday': ['hours'],
+    'proWeekTomorrow': ['hours'],
     'processingEstimate': ['hours', 'percent'],
     'processingOnServerProgress': ['current', 'total'],
     'processingWaiting': ['duration', 'percent'],
@@ -5232,6 +5281,8 @@ const remoteCopyCatalog = RemoteCopyCatalog(
     'phoneRecordingsSelected',
     'phoneRecordingsSendTitle',
     'prepaidCodeResult',
+    'proWeekExampleNames',
+    'proWeekUnlock',
     'processingCount',
     'reviewChangeConversationCount',
     'reviewChangePlaceCount',
@@ -18489,6 +18540,172 @@ mixin RemoteCopyOverrides on AppLocalizations {
 
   @override
   String get pro => RemoteCopy.active?.text('pro', localeName) ?? super.pro;
+
+  @override
+  String get proWeekAutomatic => RemoteCopy.active?.text('proWeekAutomatic', localeName) ?? super.proWeekAutomatic;
+
+  @override
+  String get proWeekBackOnFree => RemoteCopy.active?.text('proWeekBackOnFree', localeName) ?? super.proWeekBackOnFree;
+
+  @override
+  String get proWeekByHand => RemoteCopy.active?.text('proWeekByHand', localeName) ?? super.proWeekByHand;
+
+  @override
+  String get proWeekCloudCanTell =>
+      RemoteCopy.active?.text('proWeekCloudCanTell', localeName) ?? super.proWeekCloudCanTell;
+
+  @override
+  String proWeekDaysLeft(int count) =>
+      RemoteCopy.active?.format('proWeekDaysLeft', localeName, [count]) ?? super.proWeekDaysLeft(count);
+
+  @override
+  String proWeekDaysUsed(int count, String time) =>
+      RemoteCopy.active?.format('proWeekDaysUsed', localeName, [count, time]) ?? super.proWeekDaysUsed(count, time);
+
+  @override
+  String get proWeekEachTime => RemoteCopy.active?.text('proWeekEachTime', localeName) ?? super.proWeekEachTime;
+
+  @override
+  String get proWeekEndsByItself =>
+      RemoteCopy.active?.text('proWeekEndsByItself', localeName) ?? super.proWeekEndsByItself;
+
+  @override
+  String proWeekEndsNote(String date) =>
+      RemoteCopy.active?.format('proWeekEndsNote', localeName, [date]) ?? super.proWeekEndsNote(date);
+
+  @override
+  String get proWeekExampleDana =>
+      RemoteCopy.active?.text('proWeekExampleDana', localeName) ?? super.proWeekExampleDana;
+
+  @override
+  String get proWeekExampleLeo => RemoteCopy.active?.text('proWeekExampleLeo', localeName) ?? super.proWeekExampleLeo;
+
+  @override
+  String get proWeekExampleMarcus =>
+      RemoteCopy.active?.text('proWeekExampleMarcus', localeName) ?? super.proWeekExampleMarcus;
+
+  @override
+  String get proWeekExampleMaya =>
+      RemoteCopy.active?.text('proWeekExampleMaya', localeName) ?? super.proWeekExampleMaya;
+
+  @override
+  String get proWeekExampleYou => RemoteCopy.active?.text('proWeekExampleYou', localeName) ?? super.proWeekExampleYou;
+
+  @override
+  String proWeekFreeDetail(int hours) =>
+      RemoteCopy.active?.format('proWeekFreeDetail', localeName, [hours]) ?? super.proWeekFreeDetail(hours);
+
+  @override
+  String proWeekFrom(String date) =>
+      RemoteCopy.active?.format('proWeekFrom', localeName, [date]) ?? super.proWeekFrom(date);
+
+  @override
+  String get proWeekGetOmiPro => RemoteCopy.active?.text('proWeekGetOmiPro', localeName) ?? super.proWeekGetOmiPro;
+
+  @override
+  String get proWeekGetPro => RemoteCopy.active?.text('proWeekGetPro', localeName) ?? super.proWeekGetPro;
+
+  @override
+  String get proWeekGiftTitle => RemoteCopy.active?.text('proWeekGiftTitle', localeName) ?? super.proWeekGiftTitle;
+
+  @override
+  String get proWeekGoBack => RemoteCopy.active?.text('proWeekGoBack', localeName) ?? super.proWeekGoBack;
+
+  @override
+  String get proWeekHoliday => RemoteCopy.active?.text('proWeekHoliday', localeName) ?? super.proWeekHoliday;
+
+  @override
+  String proWeekHoursAMonth(int hours) =>
+      RemoteCopy.active?.format('proWeekHoursAMonth', localeName, [hours]) ?? super.proWeekHoursAMonth(hours);
+
+  @override
+  String get proWeekInCloud => RemoteCopy.active?.text('proWeekInCloud', localeName) ?? super.proWeekInCloud;
+
+  @override
+  String get proWeekInCloudSevenDays =>
+      RemoteCopy.active?.text('proWeekInCloudSevenDays', localeName) ?? super.proWeekInCloudSevenDays;
+
+  @override
+  String get proWeekKeep => RemoteCopy.active?.text('proWeekKeep', localeName) ?? super.proWeekKeep;
+
+  @override
+  String proWeekKeptSafe(String time) =>
+      RemoteCopy.active?.format('proWeekKeptSafe', localeName, [time]) ?? super.proWeekKeptSafe(time);
+
+  @override
+  String get proWeekLastDay => RemoteCopy.active?.text('proWeekLastDay', localeName) ?? super.proWeekLastDay;
+
+  @override
+  String get proWeekName => RemoteCopy.active?.text('proWeekName', localeName) ?? super.proWeekName;
+
+  @override
+  String get proWeekNameOnce => RemoteCopy.active?.text('proWeekNameOnce', localeName) ?? super.proWeekNameOnce;
+
+  @override
+  String get proWeekNoCard => RemoteCopy.active?.text('proWeekNoCard', localeName) ?? super.proWeekNoCard;
+
+  @override
+  String get proWeekNoCardNeeded =>
+      RemoteCopy.active?.text('proWeekNoCardNeeded', localeName) ?? super.proWeekNoCardNeeded;
+
+  @override
+  String get proWeekOmiCloud => RemoteCopy.active?.text('proWeekOmiCloud', localeName) ?? super.proWeekOmiCloud;
+
+  @override
+  String get proWeekOnNow => RemoteCopy.active?.text('proWeekOnNow', localeName) ?? super.proWeekOnNow;
+
+  @override
+  String get proWeekProDetail => RemoteCopy.active?.text('proWeekProDetail', localeName) ?? super.proWeekProDetail;
+
+  @override
+  String get proWeekRemembered => RemoteCopy.active?.text('proWeekRemembered', localeName) ?? super.proWeekRemembered;
+
+  @override
+  String get proWeekSeeWeek => RemoteCopy.active?.text('proWeekSeeWeek', localeName) ?? super.proWeekSeeWeek;
+
+  @override
+  String get proWeekSeeWho => RemoteCopy.active?.text('proWeekSeeWho', localeName) ?? super.proWeekSeeWho;
+
+  @override
+  String get proWeekSpeakerNames =>
+      RemoteCopy.active?.text('proWeekSpeakerNames', localeName) ?? super.proWeekSpeakerNames;
+
+  @override
+  String get proWeekStart => RemoteCopy.active?.text('proWeekStart', localeName) ?? super.proWeekStart;
+
+  @override
+  String proWeekToday(int hours) =>
+      RemoteCopy.active?.format('proWeekToday', localeName, [hours]) ?? super.proWeekToday(hours);
+
+  @override
+  String proWeekTomorrow(int hours) =>
+      RemoteCopy.active?.format('proWeekTomorrow', localeName, [hours]) ?? super.proWeekTomorrow(hours);
+
+  @override
+  String get proWeekTryFree => RemoteCopy.active?.text('proWeekTryFree', localeName) ?? super.proWeekTryFree;
+
+  @override
+  String get proWeekUnlimited => RemoteCopy.active?.text('proWeekUnlimited', localeName) ?? super.proWeekUnlimited;
+
+  @override
+  String get proWeekUnlimitedMinutes =>
+      RemoteCopy.active?.text('proWeekUnlimitedMinutes', localeName) ?? super.proWeekUnlimitedMinutes;
+
+  @override
+  String get proWeekVoices => RemoteCopy.active?.text('proWeekVoices', localeName) ?? super.proWeekVoices;
+
+  @override
+  String get proWeekWhatYouGet => RemoteCopy.active?.text('proWeekWhatYouGet', localeName) ?? super.proWeekWhatYouGet;
+
+  @override
+  String get proWeekWhoSaidWhat =>
+      RemoteCopy.active?.text('proWeekWhoSaidWhat', localeName) ?? super.proWeekWhoSaidWhat;
+
+  @override
+  String get proWeekYourFree => RemoteCopy.active?.text('proWeekYourFree', localeName) ?? super.proWeekYourFree;
+
+  @override
+  String get proWeekYours => RemoteCopy.active?.text('proWeekYours', localeName) ?? super.proWeekYours;
 
   @override
   String get proceedAnyway => RemoteCopy.active?.text('proceedAnyway', localeName) ?? super.proceedAnyway;

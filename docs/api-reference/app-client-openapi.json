@@ -29633,6 +29633,63 @@
         "title": "PrivateCloudSyncResponse",
         "type": "object"
       },
+      "ProWeekResponse": {
+        "properties": {
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Unix seconds",
+            "title": "Ends At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Unix seconds",
+            "title": "Started At"
+          },
+          "state": {
+            "description": "available: may be started. kept: the account has a paid plan now.",
+            "enum": [
+              "unavailable",
+              "available",
+              "active",
+              "ended",
+              "kept"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "transcription_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cloud transcription in the week so far",
+            "title": "Transcription Seconds"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "ProWeekResponse",
+        "type": "object"
+      },
       "ProactiveMaterializationDeferral": {
         "additionalProperties": false,
         "description": "A fetched intent the kernel intentionally left behind a transcript tail.",
@@ -37268,6 +37325,26 @@
           "allow_custom"
         ],
         "title": "SpellingItem",
+        "type": "object"
+      },
+      "StartProWeekRequest": {
+        "properties": {
+          "source": {
+            "description": "Where the reader accepted the week",
+            "enum": [
+              "app_open",
+              "home_row",
+              "waiting_recording",
+              "phone_transcript"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "StartProWeekRequest",
         "type": "object"
       },
       "StatusResponse": {
@@ -86402,6 +86479,166 @@
         "tags": [
           "users"
         ]
+      }
+    },
+    "/v1/users/me/pro-week": {
+      "get": {
+        "description": "The week as this reader has it now. Never starts one.",
+        "operationId": "get_pro_week_v1_users_me_pro_week_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "title": "Authorization",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App-Platform",
+            "required": false,
+            "schema": {
+              "title": "X-App-Platform",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Device-Id-Hash",
+            "required": false,
+            "schema": {
+              "title": "X-Device-Id-Hash",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App-Version",
+            "required": false,
+            "schema": {
+              "title": "X-App-Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProWeekResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "firebaseBearer": []
+          }
+        ],
+        "summary": "Get Pro Week"
+      }
+    },
+    "/v1/users/me/pro-week/start": {
+      "post": {
+        "description": "Start the reader's one free week. Repeating it returns the running week.",
+        "operationId": "start_pro_week_v1_users_me_pro_week_start_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "title": "Authorization",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App-Platform",
+            "required": false,
+            "schema": {
+              "title": "X-App-Platform",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Device-Id-Hash",
+            "required": false,
+            "schema": {
+              "title": "X-Device-Id-Hash",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-App-Version",
+            "required": false,
+            "schema": {
+              "title": "X-App-Version",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartProWeekRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProWeekResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "firebaseBearer": []
+          }
+        ],
+        "summary": "Start Pro Week"
       }
     },
     "/v1/users/me/subscription": {

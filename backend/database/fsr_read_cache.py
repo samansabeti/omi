@@ -24,6 +24,7 @@ from typing import Any
 import redis
 
 from config.firestore_read_levers import lever_enabled
+from config.pro_week import USER_FIELD as PRO_WEEK
 from config.subscription_promo import PROMO_FIELD
 from database import redis_db
 from database.firestore_cache_metrics import record_request
@@ -146,7 +147,14 @@ def user_snapshot(uid, client, fields=None):
             key = (uid, ('user_snapshot', plane_id(client)))
             if key not in holder.values:
                 _event('request_read_dedupe', 'snapshot_miss')
-                projection = ['subscription', 'byok', 'stripe_customer_id', 'stripe_renewal_state', PROMO_FIELD]
+                projection = [
+                    'subscription',
+                    'byok',
+                    'stripe_customer_id',
+                    'stripe_renewal_state',
+                    PROMO_FIELD,
+                    PRO_WEEK,
+                ]
                 if observe:
                     projection.extend(
                         ['cloud_admission_grace', 'support_transcription_credit', 'first_device_paired_at']

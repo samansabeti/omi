@@ -8,7 +8,7 @@ with one ``omi_flags.py`` write and no app build:
         "arms": {"control": 50, "test": 50},
         "payloads": {"test": {"title": "Wear Omi today"}},
         "audience": {"owner": true, "wore_within_days": 7, "first_connection_within_days": 7,
-                     "plans": ["free", "trial", "paying"], "min_build": {"ios": 1800, "android": 1801}},
+                     "never_subscribed": true, "plans": ["free", "trial", "paying"], "min_build": {"ios": 1800, "android": 1801}},
         "start": "2026-12-22T00:00:00Z",
         "overrides": {"<uid>": "test"}
     }}
@@ -47,10 +47,12 @@ from uuid import NAMESPACE_URL, uuid5
 
 import database.flag_experiments as store
 import database.notifications as notification_db
+import database.play_subscriptions as play_subscriptions
 import database.skip_day_silence_push_claims as first_pendant_cache
 import database.wear_reactivation as pendant_db
 import utils.other.first_week_silence_push as first_week
 from config.plan_catalog import PAID_PLAN_IDS
+from config.subscription_promo import PROMO_FIELD
 from models.pre_pairing_quarantine import utc_datetime
 from utils import omi_flags
 from utils.experiments import ArmSpec, assigned_variant
@@ -80,6 +82,8 @@ class Audience:
     owner: bool = False
     wore_within_days: Optional[int] = None
     first_connection_within_days: Optional[int] = None
+    # No Stripe customer, Google Play history, code or order grant, ever: a first trial is still open.
+    never_subscribed: bool = False
     plans: frozenset[str] = frozenset()
     min_build: Mapping[str, int] = field(default_factory=dict)
 
@@ -121,13 +125,23 @@ def _audience(raw: Any) -> Audience:
         return Audience()
     if not isinstance(raw, dict):
         raise InvalidExperimentConfig('audience must be an object')
-    unknown = set(raw) - {'owner', 'wore_within_days', 'first_connection_within_days', 'plans', 'min_build'}
+    unknown = set(raw) - {
+        'owner',
+        'wore_within_days',
+        'first_connection_within_days',
+        'never_subscribed',
+        'plans',
+        'min_build',
+    }
     if unknown:
         # A misspelled condition would silently widen the audience.
         raise InvalidExperimentConfig(f'audience has unknown conditions: {sorted(unknown)}')
     owner = raw.get('owner', False)
     if not isinstance(owner, bool):
         raise InvalidExperimentConfig('audience.owner must be true or false')
+    never_subscribed = raw.get('never_subscribed', False)
+    if not isinstance(never_subscribed, bool):
+        raise InvalidExperimentConfig('audience.never_subscribed must be true or false')
     plans = raw.get('plans') or []
     if not isinstance(plans, list) or any(plan not in PLANS for plan in plans):
         raise InvalidExperimentConfig(f'audience.plans must be a list of {", ".join(PLANS)}')
@@ -141,6 +155,7 @@ def _audience(raw: Any) -> Audience:
         owner=owner,
         wore_within_days=_days(raw.get('wore_within_days'), 'wore_within_days'),
         first_connection_within_days=_days(raw.get('first_connection_within_days'), 'first_connection_within_days'),
+        never_subscribed=never_subscribed,
         plans=frozenset(plans),
         min_build=dict(builds),
     )
@@ -286,6 +301,14 @@ class Facts:
         return 'trial' if trial_end > self._now.timestamp() else 'paying'
 
     @cached_property
+    def never_subscribed(self) -> bool:
+        return not (
+            self._user.get('stripe_customer_id')
+            or self._user.get(PROMO_FIELD)
+            or play_subscriptions.has_play_history(self._user)
+        )
+
+    @cached_property
     def _paired_at(self) -> Optional[datetime]:
         stamps = [utc_datetime(self._user.get('first_device_paired_at'))]
         pendants = self._user.get('paired_pendants')
@@ -327,6 +350,8 @@ class Facts:
 def admits(audience: Audience, facts: Facts, now: datetime) -> bool:
     """Cheapest condition first: the plan is on the account document already read."""
     if audience.plans and facts.plan not in audience.plans:
+        return False
+    if audience.never_subscribed and not facts.never_subscribed:
         return False
     if audience.needs_pendant and not facts.owner:
         return False
@@ -459,6 +484,23 @@ def assignments(
             continue
         served.append(Assignment(rule.key, arm, config.payloads.get(arm)))
     return served
+
+
+def served_arm(
+    uid: str,
+    key: str,
+    user: Mapping[str, Any],
+    *,
+    rules: Optional[Mapping[str, omi_flags.FlagRule]] = None,
+) -> Optional[str]:
+    """The arm ``assignments`` serves this account today, for a server route that acts on it. Never
+    assigns: ``user`` is the account document with ``flag_experiments``."""
+    rule = (omi_flags.snapshot().rules if rules is None else rules).get(key)
+    config = _config(rule) if rule is not None else None
+    if rule is None or config is None or not rule.active or uid in rule.deny_uids:
+        return None
+    records = user.get(store.USER_FIELD)
+    return config.overrides.get(uid) or _stored_arm(records.get(key) if isinstance(records, dict) else None, config)
 
 
 def _degraded(step: str, error: Exception) -> None:

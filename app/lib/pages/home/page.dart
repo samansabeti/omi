@@ -51,6 +51,7 @@ import 'package:omi/pages/home/plan_refresh_on_resume.dart';
 import 'package:omi/pages/home/shortcut_refresh.dart';
 import 'package:omi/pages/phone_calls/active_call_banner.dart';
 import 'package:omi/pages/home/widgets/recap_notification_sheet.dart';
+import 'package:omi/pages/pro_week/pro_week_line.dart';
 import 'package:omi/pages/settings/connect_agent/settings_gear_hint.dart';
 import 'package:omi/pages/settings/daily_summary_detail_page.dart';
 import 'package:omi/pages/settings/settings_drawer.dart';
@@ -71,6 +72,7 @@ import 'package:omi/providers/task_integration_provider.dart';
 import 'package:omi/services/integrations/apple_reminders_sync_service.dart';
 import 'package:omi/services/integrations/device_calendar_service.dart';
 import 'package:omi/services/notifications/recap_notification_ask.dart';
+import 'package:omi/services/pro_week/pro_week.dart';
 import 'package:omi/services/quick_actions_service.dart';
 import 'package:omi/utils/device.dart';
 import 'package:omi/utils/platform/platform_service.dart';
@@ -601,6 +603,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
   void _checkForAnnouncements() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      ProWeekController.instance.addListener(_maybeOpenProWeek);
       _promptGate.attach(
         capture: Provider.of<CaptureProvider>(context, listen: false),
         device: Provider.of<DeviceProvider>(context, listen: false),
@@ -684,6 +687,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
 
   Future<void> _maybeOfferHomePrompts() async {
     _maybeOpenCloudWindowPage();
+    _maybeOpenProWeek();
     await _maybeAskPersonaSources();
     await _maybeAskRecapNotifications();
     // Already queued from an earlier open that Home was covered for: try them again now.
@@ -695,6 +699,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
   void _maybeOpenCloudWindowPage() {
     if (!mounted) return;
     CloudWindowEnding.openOnce(
+      context,
+      canShowNow: _homeIsVisible,
+      onShown: () => _homePromptShownThisOpen = true,
+    );
+  }
+
+  /// The free Pro week opens its offer, and later its last day, once each ([ProWeekPrompt]). The
+  /// week is read after Home is up, so its answer calls this again.
+  void _maybeOpenProWeek() {
+    if (!mounted) return;
+    ProWeekPrompt.openOnce(
       context,
       canShowNow: _homeIsVisible,
       onShown: () => _homePromptShownThisOpen = true,
@@ -1213,6 +1228,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
     if (_homeForNewest?.onShowNewest == _showNewest) _homeForNewest?.onShowNewest = null;
     HomeNavigation.unregister(_openRoute);
     _promptGate.detach();
+    ProWeekController.instance.removeListener(_maybeOpenProWeek);
     // These prompts close over this Home; a later Home (after sign-out and sign-in) enqueues its own.
     for (final id in const [
       'home-announcements',
@@ -1220,6 +1236,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
       'firmware-announcements',
       'recap-notifications',
       CloudWindowEnding.promptId,
+      ProWeekPrompt.promptId,
       PersonaSourcesAsk.promptId,
       PendantStopQuestion.promptId,
     ]) {

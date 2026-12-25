@@ -24,6 +24,7 @@ from typing import Any, Callable, Iterable, Optional
 
 import database.new_owner_offers as new_owner_offers_db
 import database.play_subscriptions as play_subscriptions_db
+import database.pro_week as pro_week_db
 import database.users as users_db
 from models.users import PlanType
 from utils import local_currency
@@ -304,11 +305,12 @@ def reader_for(uid: str) -> Reader:
         play_history = play_subscriptions_db.is_play_customer(uid) or play_subscriptions_db.has_play_history(
             play_subscriptions_db.get_user_fields(uid)
         )
+        had_pro_week = pro_week_db.had_week(uid)
     except Exception:  # noqa: BLE001 - eligibility is a promotion, never worth a 500
-        stripe_customer, play_history = True, True
+        stripe_customer, play_history, had_pro_week = True, True, True
     return Reader(
         plan_is_free=plan_is_free,
         stripe_customer=stripe_customer,
         play_history=play_history,
-        trial_eligible=plan_is_free and not stripe_customer and not play_history,
+        trial_eligible=plan_is_free and not stripe_customer and not play_history and not had_pro_week,
     )
